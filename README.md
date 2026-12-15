@@ -18,11 +18,12 @@ Inspired by MiroFish's simulation approach, not its social-agent physiology. Sci
 | [Project checklist](docs/project-checklist.md) | Original project task inventory |
 | [Phase 1 — scientific foundation](docs/research/phase-01-scientific-foundation.md) | Recovery physiology, candidate models and validation |
 | [Phase 2 — datasets and recovery parameters](docs/research/phase-02-datasets-and-recovery-parameters.md) | Dataset leads, numerical trajectories, exploratory fits and acquisition plan |
-| [Codex handoff](docs/codex-handoff.md) | Current Phase 3 task: biomechanics, muscle mapping and animated anatomy |
+| [Phase 3 — biomechanics and anatomy](docs/research/phase-03-biomechanics-and-anatomy.md) | Exercise exposure mapping, evidence, asset licences and tested visual workflows |
+| [Codex handoff](docs/codex-handoff.md) | Phase 3 brief: biomechanics, muscle mapping and animated anatomy |
 
 ## Current status
 
-Initial research documentation is available. The next assignment is Phase 3; individual-level raw data acquisition and empirical validation are still pending. No production engine, validated prediction model, final technology stack or licence has been selected. Prior research and proposed equations are starting points to independently verify, not fixed specifications.
+Research reports and Phase 3 feasibility tests are available. Individual-level raw data acquisition and empirical validation are still pending. No production engine, validated prediction model, final technology stack or licence has been selected. Prior research and proposed equations are starting points to independently verify, not fixed specifications.
 
 ## Development
 

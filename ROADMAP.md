@@ -6,7 +6,7 @@ Research-first, with iterative implementation and validation. Stages below indic
 | --- | --- | --- |
 | 1. Scientific foundation | Literature review, recovery targets, modelling and validation concepts | Initial report available; evidence audit ongoing |
 | 2. Data and parameters | Dataset inventory, numerical trajectories, baseline fits, acquisition manifest | Initial report available; raw data inspection and calibration pending |
-| 3. Biomechanics and visuals | Defensible exercise-to-muscle exposure mapping; anatomy and animation asset/workflow audit; implementation-ready recommendation | Next |
+| 3. Biomechanics and visuals | Defensible exercise-to-muscle exposure mapping; anatomy and animation asset/workflow audit; implementation-ready recommendation | [Research and feasibility probes complete](docs/research/phase-03-biomechanics-and-anatomy.md), empirical validation pending |
 | 4. Open-source audit | Code-level assessment of useful upstream projects, licences and reusable components | Pending |
 | 5. Computational methods | Evaluate inference, simulation, personal calibration and implementation options; choose minimal viable model | Pending |
 | 6. Technical specification | Integrate research, resolve architecture choices, define validation gates and interfaces | Pending |

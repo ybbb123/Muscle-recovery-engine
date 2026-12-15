@@ -1,0 +1,37 @@
+{
+  "version": "phase3.1",
+  "variant": "press.incline.dumbbell",
+  "scope": "synthetic bilateral example, 30 degrees from horizontal, pronated",
+  "evidence": ["10.3390/ijerph17197339", "10.1080/02640414.2010.543916"],
+  "status": "hypothesis, transferred across equipment and angle",
+  "links": [
+    {
+      "id": "pectoralis_major",
+      "actions": ["shoulder.horizontal_adduction", "shoulder.flexion"],
+      "display": "primary",
+      "regions": {
+        "clavicular": {"R": "FMA34690", "L": "FMA34691"},
+        "sternocostal": {"R": "FMA79979", "L": "FMA79980"},
+        "abdominal": {"R": "FMA45874", "L": "FMA45875"}
+      }
+    },
+    {
+      "id": "deltoid.anterior",
+      "actions": ["shoulder.flexion", "shoulder.horizontal_adduction"],
+      "display": "secondary",
+      "regions": {
+        "clavicular": {"R": "FMA34680", "L": "FMA34681"}
+      }
+    },
+    {
+      "id": "triceps_brachii",
+      "actions": ["elbow.extension"],
+      "display": "secondary",
+      "regions": {
+        "long": {"R": "FMA37699", "L": "FMA37700"},
+        "medial": {"R": "FMA37695", "L": "FMA37696"},
+        "lateral": {"R": "FMA37697", "L": "FMA37698"}
+      }
+    }
+  ]
+}
