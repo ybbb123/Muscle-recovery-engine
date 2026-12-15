@@ -1,0 +1,32 @@
+# Local secrets and personal/restricted data
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+credentials.local.*
+data/raw/
+data/private/
+data/interim/
+data/processed/
+artifacts/local/
+
+# Local editor / OS files
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# Common generated files (not a commitment to any language)
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+node_modules/
+dist/
+build/
+coverage/
+*.log
