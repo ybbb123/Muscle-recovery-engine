@@ -1,0 +1,24 @@
+# Codex handoff — Phase 3
+
+We are creating an open-source, research-driven, self-learning muscle recovery simulation engine: a personalised physiological digital twin for resistance training, inspired by MiroFish's simulation approach. It should predict measurable exercise performance, infer muscle-specific readiness with uncertainty, learn from longitudinal observations and simulate hypothetical workouts. It is not a generic fitness tracker or an arbitrary recovery timer.
+
+Read the [scientific foundation](research/phase-01-scientific-foundation.md) and [dataset and recovery parameter research](research/phase-02-datasets-and-recovery-parameters.md). Both are preliminary research snapshots, not validated specifications. The major remaining scientific challenge is usable individual-level data and identifiability of muscle states.
+
+## Current task
+
+Conduct Phase 3: exercise-to-muscle biomechanics and load mapping. Investigate the best scientifically defensible way to estimate primary and secondary muscle involvement, exercise-specific loading, joint mechanics, exercise variations and individual variation. Determine how to translate these into uncertain muscle exposure inputs for a recovery model.
+
+The eventual visual experience must include:
+- An interactive front/back full-body anatomical recovery map with muscle-specific highlights and uncertainty-aware forecasts.
+- Premium animated anatomical exercise demonstrations, with clean figures, accurate motion and equipment, and dynamically highlighted primary and secondary muscles. Use the reference image supplied in the Codex session, if available; the image is not currently in this repository.
+- A shared muscle ontology and mapping between scientific data, prediction engine and visual assets. Distinguish muscle involvement from directly measured activation, force or recovery.
+
+Explore the strongest available literature, datasets, musculoskeletal tools, anatomical assets and animation workflows. Investigate reusable open-source or legally suitable models, rigs, animations and code at the appropriate level of detail. Test promising approaches where feasible, including a small proof of feasibility if valuable. Consider alternatives beyond those mentioned in existing research. Verify licences and practical integration, distinguish EMG from force and fatigue, and avoid invented weights or unsupported activation claims.
+
+## Deliverable
+
+Produce an implementation-ready Phase 3 report in docs/research/phase-03-biomechanics-and-anatomy.md with verified references, evidence boundaries, practical recommendation and alternatives, asset/data provenance, interfaces or example mappings as appropriate, limitations and next steps. Show any experiments and validation actually performed. Choose your own investigative process and tools. Do not build the full engine or commit to a technology stack prematurely.
+
+## Suggested kickoff prompt
+
+Read AGENTS.md and docs/codex-handoff.md, along with the existing research. Independently complete Phase 3 to the highest scientific and technical standard. Make useful concrete progress, verify your findings, and document your results and blockers in the repository. Use the attached anatomical exercise reference if supplied. Challenge our assumptions rather than treating them as fixed architecture.
