@@ -16,10 +16,14 @@ https://github.com/makehumancommunity/mpfb2/tree/80919fa4682335c41847f761a4d79dc
 https://creativecommons.org/publicdomain/zero/1.0/
 
 Catalogue clips and posters are unmodified. Labels, indexes and sample sheets
-select, arrange and resize material from this snapshot. The separate Blender study
-adapts the figure, atlas shading, arm trajectory, hand orientation and timing. It
-uses newly modelled equipment, lights and camera. Retain attribution and licence
-links and identify further changes when sharing. No endorsement is implied.
+select, arrange and resize material from this snapshot. The new incline press images
+and animated study adapt the figure and anatomical atlas. They use a new motion
+path, hand grip, surface relief, equipment, lighting, camera and timing. Source
+frame 36 supplies the initial skeleton conventions and torso orientation. The new
+movement and teaching colours were authored for this experiment.
+
+Retain attribution, source and licence links. Identify further changes when
+sharing. No endorsement is implied.
 
 Muscle highlights are illustrative. They do not measure activation, recovery or
 individual technique. The generated concept illustration is a separate visual

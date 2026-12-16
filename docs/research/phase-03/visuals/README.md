@@ -6,9 +6,11 @@ Research snapshot · 16 December 2026 · [Phase 3](../../phase-03-biomechanics-a
 
 [Original 52 KB loop](ten-original.mp4) · [Upstream poster](https://github.com/vladokuskov/tenset/blob/1b6b6b046a91b71f819d3a78652b57800d68b792/public/media/posters/102-6a488f129030.webp) · [Exercise record](https://github.com/vladokuskov/tenset/blob/1b6b6b046a91b71f819d3a78652b57800d68b792/data/exercises/102-incline-dumbbell-press.json) · [Motion data](https://github.com/vladokuskov/tenset/blob/1b6b6b046a91b71f819d3a78652b57800d68b792/src/features/figure/motion/baked/102-incline-dumbbell-press.json)
 
+**Full-size studies** · [Lowered](incline-press.png) · [Midpoint](incline-press-mid.png) · [Raised](incline-press-top.png) · [Small still](review.png)
+
 ![Lowered position of the incline dumbbell press with orange upper chest, shoulder and triceps highlights.](review.png)
 
-*New 3D study.* The figure and surface atlas are adapted from Tenset, Vladyslav Okuskov and BodyParts3D, © The Database Center for Life Science, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). I changed the posing, timing, muscle relief, shading and camera and built new equipment. See [credits](CREDITS.txt).
+*New 3D study.* The figure and surface atlas are adapted from Tenset, Vladyslav Okuskov and BodyParts3D, © The Database Center for Life Science, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). I changed the posing, timing, muscle relief, shading and camera and built new equipment. The lowered poster uses a closer view. The wider moving view keeps the weights and face visible through the press. See [credits](CREDITS.txt).
 
 ## What matched the reference
 
