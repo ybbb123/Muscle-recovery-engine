@@ -1,0 +1,26 @@
+Incline dumbbell press | Media credits and reuse
+
+Exercise records, movement data, body.glb, posters and MP4 loops from
+Tenset © 2026 Vladyslav Okuskov. Licensed under CC BY 4.0.
+https://github.com/vladokuskov/tenset/tree/1b6b6b046a91b71f819d3a78652b57800d68b792
+https://github.com/vladokuskov/tenset/blob/1b6b6b046a91b71f819d3a78652b57800d68b792/ATTRIBUTION.md
+https://creativecommons.org/licenses/by/4.0/
+
+BodyParts3D, © The Database Center for Life Science licensed under CC Attribution 4.0 International
+https://dbarchive.biosciencedbc.jp/en/bodyparts3d/ (Release 4.0)
+https://creativecommons.org/licenses/by/4.0/
+Tenset registered, projected and relabelled the anatomical regions, with adjustments
+and original relief, on the MakeHuman figure. The base figure, targets, skeleton and
+skinning weights come from MakeHuman / MPFB2 v2.0.17, MakeHuman Team, CC0 1.0.
+https://github.com/makehumancommunity/mpfb2/tree/80919fa4682335c41847f761a4d79dcad4124732
+https://creativecommons.org/publicdomain/zero/1.0/
+
+Catalogue clips and posters are unmodified. Labels, indexes and sample sheets
+select, arrange and resize material from this snapshot. The separate Blender study
+adapts the figure, atlas shading, arm trajectory, hand orientation and timing. It
+uses newly modelled equipment, lights and camera. Retain attribution and licence
+links and identify further changes when sharing. No endorsement is implied.
+
+Muscle highlights are illustrative. They do not measure activation, recovery or
+individual technique. The generated concept illustration is a separate visual
+study and is outside the above source-media licence.
