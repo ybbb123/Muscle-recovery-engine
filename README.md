@@ -19,11 +19,19 @@ Inspired by MiroFish's simulation approach, not its social-agent physiology. Sci
 | [Phase 1 — scientific foundation](docs/research/phase-01-scientific-foundation.md) | Recovery physiology, candidate models and validation |
 | [Phase 2 — datasets and recovery parameters](docs/research/phase-02-datasets-and-recovery-parameters.md) | Dataset leads, numerical trajectories, exploratory fits and acquisition plan |
 | [Phase 3 — biomechanics and anatomy](docs/research/phase-03-biomechanics-and-anatomy.md) | Exercise exposure mapping, evidence, asset licences and tested visual workflows |
-| [Codex handoff](docs/codex-handoff.md) | Phase 3 brief: biomechanics, muscle mapping and animated anatomy |
+| [Phase 4 — source audit](docs/research/phase-04-open-source.md) | Six codebases, exact revisions, dependencies, licence and reuse decisions |
+| [Phase 5 — modelling](docs/research/phase-05-modelling.md) | Participant-level data, replication, holdouts and personal-learning failures |
+| [Reproduce the studies](docs/research/phase-05/README.md) | Pinned sources, research scripts and aggregate results |
+| [Phase 6 — technical specification](docs/technical-specification.md) | Implementation contracts, scientific gates and release decisions |
+| [Hevy Labs](docs/spec/hevy.md) | Competition requirements, OAuth and provider data boundaries |
+| [Visual study](docs/spec/study.html) | Open the local HTML to compare cohorts and explore press involvement |
+| [Codex handoff](docs/codex-handoff.md) | Next increment and archived Phase 3 brief |
 
 ## Current status
 
-Research reports and Phase 3 feasibility tests are available. Individual-level raw data acquisition and empirical validation are still pending. No production engine, validated prediction model, final technology stack or licence has been selected. Prior research and proposed equations are starting points to independently verify, not fixed specifications.
+Phases 1–6 now include exploratory benchmarks on 53 participants from three studies. Earlier measurements improved some knee forecasts and worsened some elbow forecasts. The first implementation should forecast a named test and show exercise involvement separately. Numerical muscle recovery, transfer to routine gym logs and prospective personal improvement remain unverified. Hevy data must stay outside the research learner.
+
+No production engine, validated prediction model, final technology stack or licence has been selected. Prior research and proposed equations are starting points to independently verify, not fixed specifications.
 
 ## Development
 

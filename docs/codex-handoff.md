@@ -1,10 +1,14 @@
-# Codex handoff — Phase 3
+# Codex handoff · after Phase 6
+
+Read the [technical specification](technical-specification.md), [source audit](research/phase-04-open-source.md), [experiments](research/phase-05-modelling.md) and [Hevy constraints](spec/hevy.md) before the next implementation assignment. The next increment is Phase 7A, a standalone replay and test forecast reference with synthetic and authorised research inputs. The benchmark estimates are exploratory. Do not initialise a general gym model from them. Keep provider inputs outside the learner and withhold unsupported local scores. Production implementation, app registration, live integration and submission are separate tasks.
+
+## Archived Phase 3 brief
 
 We are creating an open-source, research-driven, self-learning muscle recovery simulation engine: a personalised physiological digital twin for resistance training, inspired by MiroFish's simulation approach. It should predict measurable exercise performance, infer muscle-specific readiness with uncertainty, learn from longitudinal observations and simulate hypothetical workouts. It is not a generic fitness tracker or an arbitrary recovery timer.
 
 Read the [scientific foundation](research/phase-01-scientific-foundation.md) and [dataset and recovery parameter research](research/phase-02-datasets-and-recovery-parameters.md). Both are preliminary research snapshots, not validated specifications. The major remaining scientific challenge is usable individual-level data and identifiability of muscle states.
 
-## Current task
+## Original task
 
 Conduct Phase 3: exercise-to-muscle biomechanics and load mapping. Investigate the best scientifically defensible way to estimate primary and secondary muscle involvement, exercise-specific loading, joint mechanics, exercise variations and individual variation. Determine how to translate these into uncertain muscle exposure inputs for a recovery model.
 
