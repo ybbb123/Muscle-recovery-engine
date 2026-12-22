@@ -109,6 +109,8 @@ Join the [Phase 2 inventory](phase-02-datasets-and-recovery-parameters.md#priori
 
 ## 4. Visual feasibility
 
+**Follow-up, 16 December 2026.** The [exercise media audit and incline press study](phase-03/visuals/README.md) found an editable, attributed figure and 298 decodable video entries, including one duplicate pair. Use that review for the latest asset decision. The linkage below remains a separate mechanics test. Neither study establishes anatomical or clinical validation.
+
 ### Map and anatomy
 
 ![Front and back torso study. Coral pectoralis major, amber anterior deltoid and triceps. Neutral grey context.](phase-03/regions.jpg)
@@ -131,7 +133,7 @@ I rendered and inspected both full-length orthographic views with Blender 4.3.2.
 
 - Created a 30° back pad, fixed shoulder axis, paired rigid links and horizontal dumbbells. Exported 73 sampled poses including the repeated endpoint over three seconds at 24 fps. The initial scene export produced ten clips. On reimport grip travel was zero and maximum joint mismatch reached 0.401 m. Setting `export_anim_scene_split_object=False` produced one 96,852-byte GLB. Reimported, checked every frame and rendered frames 1, 19 and 37. Maximum joint mismatch was about 7.03 × 10⁻⁸ m, minimum lateral bell clearance 0.127 m and vertical grip travel 0.294 m. These checks assess transform consistency under symmetry, not anatomical plausibility.
 - For the same three frames, horizontal hand offsets relative to the shoulder were 0.300, 0.166 and 0.026 m, and relative to the elbow 0, 0.053 and 0 m. These are external levers in synthetic poses, distinct from the internal moment arms above. With a constant downward force the moment changes even though mass and rep count are fixed. The inward forearm tilt was authored, not observed. Never substitute this curve for a person's mechanics.
-- Missing tests include skinning, scapulohumeral motion, anatomical joint limits, contact through the full cycle, continuous collision, mobile performance and dynamic masking on moving tissue. No single asset was verified as both an anatomically reviewed press rig and a cleared motion library.
+- Missing tests include skinning, scapulohumeral motion, anatomical joint limits, contact through the full cycle, continuous collision, mobile performance and dynamic masking on moving tissue. The later media review found a licensed rig and exercise library. Independent validation of its technique remains open.
 
 **Production candidate, gated on a single reviewed clip**
 
