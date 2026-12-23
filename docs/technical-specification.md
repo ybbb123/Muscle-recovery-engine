@@ -1,6 +1,6 @@
-# Phase 6 · Muscle Recovery Engine, technical specification v0.1
+# Phase 6 · Muscle Recovery Engine, technical specification v0.2
 
-19 December 2026 · Research decision for the next implementation increment. No release approval. [Audit](research/phase-04-open-source.md) · [Experiments](research/phase-05-modelling.md) · [Hevy contract](spec/hevy.md) · [Visual study](spec/study.html)
+23 December 2026 · [Phases 1–6 audit](research/audit/README.md). Research specification only. No release approval. [Audit](research/phase-04-open-source.md) · [Experiments](research/phase-05-modelling.md) · [Hevy contract](spec/hevy.md) · [Visual study](spec/study.html)
 
 ## 1. Output contract and scope
 
@@ -9,12 +9,15 @@ A user should be able to ask which lifts shared a movement, what a named test is
 | Capability | Minimum input | Permitted result now | Promotion requirement |
 |---|---|---|---|
 | History | Dated set and reviewed mapping | Distinct sets, sides, roles, last observation and gaps | Exercise and anatomical review before user display |
+| Everyday forecast | First working set, time, variant, comparable history, planned load and stopping instruction | Descriptive history and offline comparisons | Future sessions in independent routine training, calibrated count intervals and practical benefit |
 | Test forecast | Comparable baseline, target, horizon, supported population and protocol | Offline benchmark only | Independent calibration and improvement over strong simple rules |
 | Personal update | Prior comparable tests with time of availability and permitted use | Research only | Future-session improvement, uncertainty and drift gates |
 | Muscle inference | Independent local probes with known sensitivity | Unknown with reason | Stable identification and external validation for that resolution |
 | What-if | Snapshot, future schedule, common assumptions | Exact changes to recorded features, model deltas only in supported research conditions | Interventional evidence for any causal claim |
 
-**First target for the product pilot.** Mean concentric velocity in m/s over three standardised submaximal reps at the same absolute bench load, equipment, technique, device, warm-up and intended velocity as the reference. Forecast changes at 24 and 48 h from end, with logged actual test time and a predeclared timing tolerance. Do not interpolate unsupported gaps. The load and protocol must be feasible and appropriate for the participant. Treat the test as a subsequent exposure. No extra damaging exercise prescribed. The independent data here support elbow and knee test research, not this pilot's deployment. Until adequate velocity data exist, make the product useful through the overlap map and transparent missing evidence.
+**Primary target for routine use.** Predict completed repetitions on the first comparable work set at a planned time, load and effort instruction. [Manual entry and optional Hevy](spec/prediction.md) supply history under the same comparability rules. Preserve provenance. Manual operation requires no account, device or network. A change of plan creates a new issue. Missing intent, unsupported conditions or unavailable calibration give a reason and no numerical forecast. Distinguish an observed count from maximum possible repetitions.
+
+**Secondary standardised target.** Mean concentric velocity in m/s over three standardised submaximal reps at the same absolute bench load, equipment, technique, device, warm-up and intended velocity as the reference. Forecast changes at 24 and 48 h from end, with logged actual test time and a predeclared timing tolerance. Do not interpolate unsupported gaps. The load and protocol must be feasible and appropriate for the participant. Treat the test as a subsequent exposure. No extra damaging exercise prescribed. The elbow and knee studies support offline test research only. Until adequate velocity data exist, make the product useful through the overlap map and transparent missing evidence.
 
 ## 2. System boundaries
 
@@ -82,7 +85,7 @@ All reads are partition-scoped. Return a structured error for a domain violation
 
 ## 5. Numerical kernel and learning
 
-**Stage A.** Match test, population, protocol, time bin and baseline method. Estimate the baseline from eligible prior rested, comparable tests using a frozen robust location with recorded scatter and count, or the actual pre-test in paired experiments. Mark the method explicitly. Do not use all-time best. Keep absolute performance as the primary product label, with difference and ratio when justified. Allow above-baseline performance. For velocity and torque enforce physical support via a validated positive observation distribution, e.g. log-scale regression with small-value checks. Keep count and signed change models separate. Planned reps stopped short of failure are censored capacity, never an uncensored maximum.
+**Stage A.** For everyday counts follow the [first-set contract](spec/prediction.md), with explicit endpoint and eligibility. For standardised measurements match test, population, protocol, time bin and baseline method. Estimate the baseline from eligible prior rested, comparable tests using a frozen robust location with recorded scatter and count, or the actual pre-test in paired experiments. Mark the method explicitly. Do not use all-time best. Keep absolute performance as the primary product label, with difference and ratio when justified. Allow above-baseline performance. For velocity and torque enforce physical support via a validated positive observation distribution, e.g. log-scale regression with small-value checks. Keep count and signed change models separate. Planned reps stopped short of failure are censored capacity, never an uncensored maximum.
 
 Start with frozen mean/median, a zero-change rule and last comparable performance. Where earlier compatible probes exist compare offset and shrinkage conditioning as defined in [Phase 5](research/phase-05-modelling.md#2-experimental-design). Marginalise missing dimensions by selecting the observed covariance block. Use stable solves with regularisation. Singular or unsupported profiles fall back to a validated simpler rule or abstain. Never interpolate a longer horizon from a well-scoring short interval by default.
 

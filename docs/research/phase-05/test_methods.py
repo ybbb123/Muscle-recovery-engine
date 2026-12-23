@@ -1,8 +1,9 @@
 """Synthetic checks. No workout log or external dataset required."""
 import unittest
+from unittest.mock import patch
 
 import numpy as np
-from benchmark import conditional, curve, forecast, random_intercept
+from benchmark import conditional, curve, rolling, random_intercept
 
 
 class Methods(unittest.TestCase):
@@ -34,15 +35,20 @@ class Methods(unittest.TestCase):
 
     def test_forecast_uses_only_earlier_personal_history(self):
         rng = np.random.default_rng(12)
-        train = rng.normal(size=(10,4))
+        strength = rng.uniform(50,100,size=(10,5))
         pain = rng.normal(size=(10,4))
-        subject = rng.normal(size=4)
         def issue():
-            return forecast(train,subject[:2],pain,np.zeros(2),[0,24,72,168])
+            with patch("benchmark.report") as capture:
+                rolling("synthetic",[0,24,72,168],strength,pain)
+            # First person's three forecasts from the complete rolling pipeline.
+            return capture.call_args_list[0].args[2][:3]
         before = issue()
-        subject[2:] += 999
-        pain[:,2:] += 999
-        self.assertEqual(issue(),before)
+        strength[0,3:] += 10
+        pain[0,2:] += 10
+        after = issue()
+        self.assertEqual(after[:2],before[:2])
+        self.assertNotEqual(after[2]["last"],before[2]["last"])
+        self.assertNotEqual(after[2]["soreness"],before[2]["soreness"])
 
 
 if __name__ == "__main__":

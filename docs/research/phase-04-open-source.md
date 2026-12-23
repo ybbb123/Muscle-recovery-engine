@@ -1,5 +1,7 @@
 # Phase 4 · Source audit and reuse decisions
 
+**Audit update.** The [replication log](audit/reproduce.md) covers the 35 pinned files, source boundaries and numerical checks.
+
 19 December 2026 · [File pins and exact links](upstream.tsv) · [Experiments](phase-05/README.md) · [Decision record](../technical-specification.md)
 
 Use small, independently implemented numerical kernels and a versioned scenario record. Keep simulation of motion outside the forecast path. None of the six projects supplies a validated translation from logged sets to multi-day, individual performance. **No upstream code, motion package, raw data or new runtime dependency is bundled.** The audit covers the execution paths below, with tests where stated. It does not clear every dependency of an entire distribution.

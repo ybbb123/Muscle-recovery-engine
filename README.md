@@ -10,6 +10,8 @@ Inspired by MiroFish's simulation approach, not its social-agent physiology. Sci
 
 ## Start here
 
+**[Phases 1–6 audit](docs/research/audit/README.md)** · [Claim checks](docs/research/audit/evidence.md) · [Reproduction log](docs/research/audit/reproduce.md) · [Manual and optional Hevy inputs](docs/spec/prediction.md)
+
 | Document | Purpose |
 | --- | --- |
 | [AGENTS.md](AGENTS.md) | Repository-wide agent guidance and scientific standards |
@@ -29,7 +31,9 @@ Inspired by MiroFish's simulation approach, not its social-agent physiology. Sci
 
 ## Current status
 
-Phases 1–6 now include exploratory benchmarks on 53 participants from three studies. Earlier measurements improved some knee forecasts and worsened some elbow forecasts. The first implementation should forecast a named test and show exercise involvement separately. Numerical muscle recovery, transfer to routine gym logs and prospective personal improvement remain unverified. Hevy data must stay outside the research learner.
+Phase 6 remains the stopping point. The first research target for everyday use is a comparable first working set at a planned load and stopping rule. Manual history is sufficient. Hevy is optional and excluded from training and evaluation. Standardised tests remain a separate path.
+
+Benchmarks cover 53 people across three recovery studies and a separate 26-person study of repeated sets. Neither validates predictions in ordinary gym use. Report exercise involvement separately from measured performance. Individual muscle recovery percentages remain unsupported.
 
 No production engine, validated prediction model, final technology stack or licence has been selected. Prior research and proposed equations are starting points to independently verify, not fixed specifications.
 

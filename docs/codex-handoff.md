@@ -1,6 +1,6 @@
 # Codex handoff · after Phase 6
 
-Read the [technical specification](technical-specification.md), [source audit](research/phase-04-open-source.md), [experiments](research/phase-05-modelling.md) and [Hevy constraints](spec/hevy.md) before the next implementation assignment. The next increment is Phase 7A, a standalone replay and test forecast reference with synthetic and authorised research inputs. The benchmark estimates are exploratory. Do not initialise a general gym model from them. Keep provider inputs outside the learner and withhold unsupported local scores. Production implementation, app registration, live integration and submission are separate tasks.
+Read the [technical specification](technical-specification.md), [source audit](research/phase-04-open-source.md), [experiments](research/phase-05-modelling.md) and [Hevy constraints](spec/hevy.md) before the next implementation assignment. The [audit](research/audit/README.md) stops at Phase 6. Read the [everyday target and manual input cases](spec/prediction.md) before any separately assigned implementation. Keep standardised tests available as a second path. The benchmark estimates are exploratory. Do not initialise a general gym model from them. Keep provider inputs outside the learner and withhold unsupported local scores. Production implementation, app registration, live integration and submission are separate tasks.
 
 ## Archived Phase 3 brief
 

@@ -1,5 +1,7 @@
 # Hevy Labs · Integration and submission contract
 
+**Optional provider path.** The [manual contract](prediction.md) stands alone. The following competition plan is conditional. The audit verified the public schema and synthetic fixtures only. No connection is needed to log or study independent manual data.
+
 Checked 19 December 2026. This is an engineering reading of the public rules. Recheck immediately before accepting terms, connecting users or submitting. No app registered, terms accepted, user records retrieved, judge slots consumed or submission made.
 
 ## What to enter

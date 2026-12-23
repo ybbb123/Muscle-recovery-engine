@@ -15,7 +15,11 @@ def files(folder, download=False):
         for row in csv.DictReader(f, delimiter="\t"):
             path = folder / row["file"]
             if download and not path.exists():
-                with urlopen(base + row["supplement"], timeout=90) as response:
+                url = base + row["supplement"]
+                if row["supplement"] == "0189323.s002":
+                    # The publisher blocked the type-first query for this workbook.
+                    url = url.replace("type=supplementary&", "") + "&type=supplementary"
+                with urlopen(url, timeout=90) as response:
                     raw = response.read(500000)
                 if sha256(raw).hexdigest() != row["sha256"]:
                     raise ValueError(f"unexpected download for {path.name}")

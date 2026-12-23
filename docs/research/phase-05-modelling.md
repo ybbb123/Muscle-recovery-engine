@@ -1,5 +1,7 @@
 # Phase 5 · What can actually be predicted?
 
+**Audit update.** See the [audit](audit/README.md) for comparisons against personal offset, predictive interval checks and repeated first sets. Standardised test findings do not transfer automatically to routine training.
+
 19 December 2026 · [Protocol, licences, data locations and reproduction](phase-05/README.md) · [210 aggregate result rows](phase-05/results.csv) · [Integrated specification](../technical-specification.md)
 
 **Decision.** Start with a forecast for a named test, its protocol and a known observation time. Use a matched time-bin population estimate as the frozen comparator. Challenge it first with the person's last comparable measurement plus the mean between-test change. Reserve regularised conditional predictions for targets that beat both. The evidence here supports testing a feedback loop. It does not support shipping learned personal decay constants or a numerical muscle map.

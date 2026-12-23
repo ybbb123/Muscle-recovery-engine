@@ -1,5 +1,7 @@
 # Phase 2 — Datasets & recovery parameters
 
+**Audit update.** The [data reconciliation](audit/README.md) and [extraction ledger](phase-05/README.md) supersede the inventory and figure approximations below.
+
 Imported from the [project Notion page](https://app.notion.com/p/437470d2ef49817a9334ee0ea0a026f8) on 2026-12-15. Historical research snapshot; source claims, citations, reported values, licences and proposed equations must be independently checked before reuse. Raw dataset inspection and physiological validation are not established by this import.
 
 *Phase 02 · Scientific evidence and reproducible data acquisition · 15/12/2026*
