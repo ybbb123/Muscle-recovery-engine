@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "muscle-recovery-engine"
+version = "0.7.0"
+requires-python = ">=3.11"
+dependencies = ["numpy>=1.26,<3"]
+description = "Offline reference engine for resistance training research"
+
+[project.optional-dependencies]
+replication = ["numpy==2.3.5", "scipy==1.17.0", "openpyxl==3.1.5"]
+
+[project.scripts]
+recovery = "recovery.__main__:main"
+
+[tool.setuptools]
+packages = ["recovery"]

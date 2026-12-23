@@ -8,6 +8,19 @@ A personalised physiological digital twin that forecasts exercise-specific perfo
 
 Inspired by MiroFish's simulation approach, not its social-agent physiology. Scientific validity, reproducibility and measurable predictive improvement are the priorities. This is not a clinically validated system or a literal measurement of muscle recovery.
 
+## Run Phase 7
+
+The [offline engine and verification guide](docs/phase-07-engine.md) covers manual entry, exercise overlap, standardised test forecasts and paired what-if experiments. Requires Python 3.11+ and NumPy. In a virtual environment run
+
+```sh
+python -m pip install .
+recovery examples/request.json --manual-csv examples/sets.csv
+recovery examples/simulation.json
+python -m unittest
+```
+
+The first example returns a historical baseline of eight reps. The second uses synthetic assumptions to compare plans. Both are research examples. No tracker account is required.
+
 ## Start here
 
 **[Phases 1–6 audit](docs/research/audit/README.md)** · [Claim checks](docs/research/audit/evidence.md) · [Reproduction log](docs/research/audit/reproduce.md) · [Manual and optional Hevy inputs](docs/spec/prediction.md)
@@ -31,11 +44,11 @@ Inspired by MiroFish's simulation approach, not its social-agent physiology. Sci
 
 ## Current status
 
-Phase 6 remains the stopping point. The first research target for everyday use is a comparable first working set at a planned load and stopping rule. Manual history is sufficient. Hevy is optional and excluded from training and evaluation. Standardised tests remain a separate path.
+Phase 7 now provides a standalone research implementation. The first research target for everyday use is a comparable first working set at a planned load and stopping rule. Manual history is sufficient. Hevy is optional and excluded from training and evaluation. Standardised tests remain a separate path.
 
 Benchmarks cover 53 people across three recovery studies and a separate 26-person study of repeated sets. Neither validates predictions in ordinary gym use. Report exercise involvement separately from measured performance. Individual muscle recovery percentages remain unsupported.
 
-No production engine, validated prediction model, final technology stack or licence has been selected. Prior research and proposed equations are starting points to independently verify, not fixed specifications.
+Prospective validation, production deployment, live integrations and final licence selection remain open. Prior research and proposed equations are starting points to independently verify, not fixed specifications.
 
 ## Development
 

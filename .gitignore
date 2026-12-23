@@ -30,3 +30,7 @@ dist/
 build/
 coverage/
 *.log
+*.egg-info/
+*.sqlite*
+*.db
+*.db-*

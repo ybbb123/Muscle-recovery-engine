@@ -1,0 +1,203 @@
+{
+  "schema": 1,
+  "scope": {
+    "domain": "manual",
+    "partition": "example",
+    "epoch": 0
+  },
+  "as_of": "2026-01-10T12:00:00Z",
+  "revisions": [
+    {
+      "schema": 1,
+      "scope": {
+        "domain": "manual",
+        "partition": "example",
+        "epoch": 0
+      },
+      "id": "s01",
+      "revision": 1,
+      "available_at": "2026-01-01T12:00:00Z",
+      "session": {
+        "id": "s01",
+        "start": "2026-01-01T11:30:00Z",
+        "end": "2026-01-01T12:00:00Z",
+        "timing": "exact",
+        "sets": [
+          {
+            "id": "1",
+            "at": "2026-01-01T12:00:00Z",
+            "kind": "work",
+            "protocol": {
+              "variant": "press.incline.dumbbell",
+              "protocol": "30deg-pronated-first-after-warmup-v1",
+              "side": "both",
+              "basis": "per_hand",
+              "load": 12,
+              "unit": "kg",
+              "metric": "reps",
+              "endpoint": "rir",
+              "target_rir": 2
+            },
+            "status": "completed",
+            "value": 6
+          }
+        ]
+      }
+    },
+    {
+      "schema": 1,
+      "scope": {
+        "domain": "manual",
+        "partition": "example",
+        "epoch": 0
+      },
+      "id": "s05",
+      "revision": 1,
+      "available_at": "2026-01-05T12:00:00Z",
+      "session": {
+        "id": "s05",
+        "start": "2026-01-05T11:30:00Z",
+        "end": "2026-01-05T12:00:00Z",
+        "timing": "exact",
+        "sets": [
+          {
+            "id": "1",
+            "at": "2026-01-05T12:00:00Z",
+            "kind": "work",
+            "protocol": {
+              "variant": "press.incline.dumbbell",
+              "protocol": "30deg-pronated-first-after-warmup-v1",
+              "side": "both",
+              "basis": "per_hand",
+              "load": 12,
+              "unit": "kg",
+              "metric": "reps",
+              "endpoint": "rir",
+              "target_rir": 2
+            },
+            "status": "completed",
+            "value": 9
+          }
+        ]
+      }
+    },
+    {
+      "schema": 1,
+      "scope": {
+        "domain": "manual",
+        "partition": "example",
+        "epoch": 0
+      },
+      "id": "s09",
+      "revision": 1,
+      "available_at": "2026-01-09T12:00:00Z",
+      "session": {
+        "id": "s09",
+        "start": "2026-01-09T11:30:00Z",
+        "end": "2026-01-09T12:00:00Z",
+        "timing": "exact",
+        "sets": [
+          {
+            "id": "1",
+            "at": "2026-01-09T12:00:00Z",
+            "kind": "work",
+            "protocol": {
+              "variant": "press.incline.dumbbell",
+              "protocol": "30deg-pronated-first-after-warmup-v1",
+              "side": "both",
+              "basis": "per_hand",
+              "load": 12,
+              "unit": "kg",
+              "metric": "reps",
+              "endpoint": "rir",
+              "target_rir": 2
+            },
+            "status": "completed",
+            "value": 8
+          }
+        ]
+      }
+    }
+  ],
+  "request": {
+    "mapping": {
+      "version": "phase3.1",
+      "variants": {
+        "press.incline.dumbbell": [
+          {
+            "id": "pectoralis_major",
+            "actions": [
+              "shoulder.horizontal_adduction",
+              "shoulder.flexion"
+            ],
+            "display": "primary",
+            "regions": {
+              "clavicular": {
+                "R": "FMA34690",
+                "L": "FMA34691"
+              },
+              "sternocostal": {
+                "R": "FMA79979",
+                "L": "FMA79980"
+              },
+              "abdominal": {
+                "R": "FMA45874",
+                "L": "FMA45875"
+              }
+            }
+          },
+          {
+            "id": "deltoid.anterior",
+            "actions": [
+              "shoulder.flexion",
+              "shoulder.horizontal_adduction"
+            ],
+            "display": "secondary",
+            "regions": {
+              "clavicular": {
+                "R": "FMA34680",
+                "L": "FMA34681"
+              }
+            }
+          },
+          {
+            "id": "triceps_brachii",
+            "actions": [
+              "elbow.extension"
+            ],
+            "display": "secondary",
+            "regions": {
+              "long": {
+                "R": "FMA37699",
+                "L": "FMA37700"
+              },
+              "medial": {
+                "R": "FMA37695",
+                "L": "FMA37696"
+              },
+              "lateral": {
+                "R": "FMA37697",
+                "L": "FMA37698"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "times": [
+      "2026-01-12T12:00:00Z"
+    ],
+    "target": {
+      "variant": "press.incline.dumbbell",
+      "protocol": "30deg-pronated-first-after-warmup-v1",
+      "side": "both",
+      "basis": "per_hand",
+      "load": 12,
+      "unit": "kg",
+      "metric": "reps",
+      "endpoint": "rir",
+      "target_rir": 2
+    },
+    "tau_hours": 24
+  }
+}
