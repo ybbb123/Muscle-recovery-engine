@@ -8,6 +8,12 @@ A personalised physiological digital twin that forecasts exercise-specific perfo
 
 Inspired by MiroFish's simulation approach, not its social-agent physiology. Scientific validity, reproducibility and measurable predictive improvement are the priorities. This is not a clinically validated system or a literal measurement of muscle recovery.
 
+## Try the Phase 8A prototype
+
+Run `python -m prototype.server` from this checkout after installing the dependencies below. Open [the local muscle coverage chart](http://127.0.0.1:8765/). Tap the illustrated front and back views or open the optional 3D study. Log first sets independently of a tracker. Each first set counts once per linked muscle group. Switch between exercise roles and time since last logged work. Preview colours for 23 groups independently. Only chest, front delts and triceps have pilot exercise links. [Study guide, screenshots and limitations](docs/phase-08a/README.md).
+
+![Muscle coverage chart showing the sample log](docs/phase-08a/atlas.png)
+
 ## Run Phase 7
 
 The [offline engine and verification guide](docs/phase-07-engine.md) covers manual entry, exercise overlap, standardised test forecasts and paired what-if experiments. Requires Python 3.11+ and NumPy. In a virtual environment run

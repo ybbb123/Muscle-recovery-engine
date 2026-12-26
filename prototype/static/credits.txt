@@ -1,0 +1,22 @@
+Illustrated muscle coverage chart
+anterior.png and posterior.png · 887 × 1774 pixels each
+Original illustrations generated for this project with OpenAI Image Generation.
+The anterior drawing served as the visual input for the posterior drawing.
+Custom SVG contours and colour overlays in atlas.js. Independent anatomy review pending.
+
+Optional 3D study only
+Exercise records, movement data, body.glb, posters and MP4 loops from
+Tenset © 2026 Vladyslav Okuskov. Licensed under CC BY 4.0.
+https://github.com/vladokuskov/tenset/tree/1b6b6b046a91b71f819d3a78652b57800d68b792
+https://github.com/vladokuskov/tenset/blob/1b6b6b046a91b71f819d3a78652b57800d68b792/ATTRIBUTION.md
+https://creativecommons.org/licenses/by/4.0/
+
+BodyParts3D, © The Database Center for Life Science licensed under CC Attribution 4.0 International
+https://dbarchive.biosciencedbc.jp/en/bodyparts3d/ (Release 4.0)
+https://creativecommons.org/licenses/by/4.0/
+Tenset registered, projected and relabelled the anatomical regions, with adjustments
+and original relief, on the MakeHuman figure. The base figure, targets, skeleton and
+skinning weights come from MakeHuman / MPFB2 v2.0.17, MakeHuman Team, CC0 1.0.
+https://github.com/makehumancommunity/mpfb2/tree/80919fa4682335c41847f761a4d79dcad4124732
+https://creativecommons.org/publicdomain/zero/1.0/
+Phase 8A adapts the neutral pose, extracts the mesh and adds custom shading, illustrations and interactive region colours. No endorsement implied.

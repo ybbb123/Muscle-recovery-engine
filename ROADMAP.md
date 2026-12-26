@@ -13,7 +13,7 @@ Research-first, with iterative implementation and validation. Stages below indic
 | 5. Computational methods | Evaluate inference, simulation, personal calibration and implementation options; choose minimal viable model | [Exploratory benchmarks complete](docs/research/phase-05-modelling.md), prospective validation pending |
 | 6. Technical specification | Integrate research, resolve architecture choices, define validation gates and interfaces | [Specification v0.2 with manual and optional provider paths](docs/technical-specification.md), reference implementation available |
 | 7. Core engine | Standalone event-based forecasts and scenario simulations, reproducible ingestion, tests and baseline comparisons | [Reference implementation complete](docs/phase-07-engine.md), scientific validation pending |
-| 8. Scientific validation | Fit real data, held-out benchmarks, uncertainty calibration, failure analysis, simplify where necessary | Pending |
+| 8. Scientific validation | Fit real data, held-out benchmarks, uncertainty calibration, failure analysis, simplify where necessary | [8A prototype](docs/phase-08a/README.md) ready for visual review. User testing and scientific validation pending |
 | 9. Personal learning and integration | Prospective feedback loop, tracker-agnostic interfaces and optional Hevy adapter after terms review | Pending |
 | 10. Product experience | Interactive front/back recovery map, animated exercise demonstrations, predictions, comparisons, accessibility | Pending |
 | 11. Release | Licence audit, documentation, reproducible benchmarks, non-personal demo and open-source release when ready | Pending |

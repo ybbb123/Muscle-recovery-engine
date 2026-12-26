@@ -1,3 +1,7 @@
+# Phase 8A visual direction
+
+The [Phase 8A chart](phase-08a/README.md) uses the project's own high-resolution front and back illustrations. Keep the reference screenshot out of the app, exports and repository. Maintain independent SVG paths for the 23 muscle groups. Recheck both views and zoom after artwork changes. Only three groups have pilot exercise links. Keep exploratory colour previews separate from workout records and recovery estimates.
+
 # Codex handoff · after Phase 7
 
 Read the [Phase 7 implementation and verification record](phase-07-engine.md), [technical specification](technical-specification.md), [source audit](research/phase-04-open-source.md), [experiments](research/phase-05-modelling.md) and [Hevy constraints](spec/hevy.md) before future work. The [audit](research/audit/README.md) stops at Phase 6. Read the [everyday target and manual input cases](spec/prediction.md) for supported scenarios and unresolved product cases. Keep standardised tests available as a second path. The benchmark estimates are exploratory. Do not initialise a general gym model from them. Keep provider inputs outside the learner and withhold unsupported local scores. Production implementation, app registration, live integration and submission are separate tasks.
