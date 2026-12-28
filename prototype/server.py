@@ -151,7 +151,7 @@ class Handler(BaseHTTPRequestHandler):
             return self.send_error(403)
         if self.path == "/moves":
             return self.respond(json.dumps(MOVES).encode())
-        file = STATIC / ("index.html" if self.path == "/" else self.path[1:])
+        file = STATIC / ("gym.html" if self.path == "/" else self.path[1:])
         if file.parent != STATIC or not file.is_file() or file.is_symlink():
             return self.send_error(404)
         self.respond(

@@ -4,7 +4,9 @@ Original illustrations generated for this project with OpenAI Image Generation.
 The anterior drawing served as the visual input for the posterior drawing.
 Custom SVG contours and colour overlays in atlas.js. Independent anatomy review pending.
 
-Optional 3D study only
+Exercise catalogue and 3D studies
+Catalogue names, aliases, equipment and units selected from the pinned Tenset snapshot.
+Role hypotheses and three carry entries added locally. Clips 102, 303 and 501 unchanged.
 Exercise records, movement data, body.glb, posters and MP4 loops from
 Tenset © 2026 Vladyslav Okuskov. Licensed under CC BY 4.0.
 https://github.com/vladokuskov/tenset/tree/1b6b6b046a91b71f819d3a78652b57800d68b792

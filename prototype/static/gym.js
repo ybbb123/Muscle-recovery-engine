@@ -1,0 +1,1044 @@
+import { atlas, anatomy } from "./atlas.js";
+import { recency } from "./coverage.js";
+import {
+  empty,
+  save,
+  remove,
+  project,
+  reconcile,
+  reference,
+  lock,
+  settle,
+  sync,
+  disconnect,
+  work,
+  review,
+} from "./journal.js";
+const $ = (id) => document.getElementById(id),
+  content = $("content"),
+  sheet = $("sheet");
+const list = await (await fetch("/catalogue.json")).json(),
+  db = new Map(list.map((m) => [m.id, m]));
+const regions = anatomy.slice(1),
+  area = (id) => regions.find((x) => x.id === id)?.name;
+const label = (i) => area(i.region) || db.get(i.move)?.name || i.custom;
+const day = 86400000,
+  fmt = (t) =>
+    new Date(t).toLocaleString(undefined, {
+      month: "short",
+      day: "numeric",
+      hour: "numeric",
+      minute: "2-digit",
+    });
+const local = (t) =>
+  new Date(t - new Date(t).getTimezoneOffset() * 60000)
+    .toISOString()
+    .slice(0, 16);
+const roles = {
+    primary: "Primary",
+    secondary: "Secondary",
+    mixed: "Mixed",
+    reported: "Reported",
+  },
+  ages = { day: "<24h", two: "24–48h", week: "2–7 days", older: "7+ days" };
+function el(parent, tag, text, cls) {
+  const n = document.createElement(tag);
+  if (text != null) n.textContent = text;
+  if (cls) n.className = cls;
+  parent.append(n);
+  return n;
+}
+const row = (p) => el(p, "div", null, "row"),
+  note = (p, t) => el(p, "p", t);
+function button(p, t, fn, cls) {
+  const b = el(p, "button", t, cls);
+  b.onclick = () => {
+    try {
+      fn();
+    } catch (e) {
+      if (sheet.open) $("error").textContent = e.message;
+      else alert(e.message);
+    }
+  };
+  return b;
+}
+function input(p, t, v = "", type = "text") {
+  const i = el(el(p, "label", t), "input");
+  i.type = type;
+  i.value = v ?? "";
+  if (type === "number") i.min = 0;
+  return i;
+}
+function select(p, t, options, v) {
+  const i = el(el(p, "label", t), "select");
+  for (const [k, s] of Object.entries(options)) i.add(new Option(s, k));
+  if (v != null) i.value = v;
+  return i;
+}
+function modal(title) {
+  content.oninput = null;
+  $("title").textContent = title;
+  content.replaceChildren();
+  $("error").textContent = "";
+  if (!sheet.open) sheet.showModal();
+  sheet.scrollTop = 0;
+}
+$("close").onclick = () => sheet.close();
+let mode = localStorage.formaMode === "mine" ? "mine" : "sample",
+  active = 1,
+  view = "both",
+  zoom = false,
+  focus = "front",
+  state,
+  stored;
+const key = () => "forma.journal.v1." + mode;
+function sample() {
+  const s = empty();
+  for (const [i, reps] of [6, 9, 8].entries())
+    save(s, {
+      id: "press" + i,
+      origin: "manual",
+      at: Date.now() - (6 - i * 2) * day,
+      items: [
+        {
+          move: 102,
+          basis: "per hand",
+          unit: "kg",
+          side: "both",
+          setup: "30° pronated",
+          sets: [reps, 6, 5].map((reps) => ({
+            kind: "normal",
+            load: 12,
+            reps,
+            rir: 2,
+            reason: "target",
+          })),
+        },
+        { move: 715, count: 2 },
+      ],
+    });
+  save(s, {
+    id: "legs",
+    origin: "manual",
+    at: Date.now() - day,
+    items: [
+      { move: 401, count: 3 },
+      { move: 501, count: 3 },
+      { move: 303, count: 4 },
+    ],
+  });
+  return s;
+}
+function load() {
+  stored = localStorage.getItem(key());
+  state = stored ? JSON.parse(stored) : mode === "sample" ? sample() : empty();
+}
+function change(fn) {
+  if (localStorage.getItem(key()) !== stored)
+    throw Error("This journal changed in another tab. Reload before editing.");
+  const next = structuredClone(state);
+  fn(next);
+  const raw = JSON.stringify(next);
+  if (new Blob([raw]).size > 3900000)
+    throw Error(
+      "Journal too large. Export a backup before removing old entries.",
+    );
+  localStorage.setItem(key(), raw);
+  stored = raw;
+  state = next;
+  sheet.close();
+  render();
+}
+load();
+$("mode").onclick = () => {
+  mode = mode === "mine" ? "sample" : "mine";
+  localStorage.formaMode = mode;
+  load();
+  render();
+};
+const paint = atlas($("atlas"), (i, face) => {
+  active = i;
+  focus = face;
+  render();
+});
+regions.forEach((g, i) => $("region").add(new Option(g.name, i + 1)));
+$("region").onchange = (e) => {
+  active = +e.target.value;
+  focus = anatomy[active].front ? "front" : "back";
+  if (view !== "both") view = focus;
+  render();
+};
+for (const b of $("views").children)
+  b.onclick = () => {
+    view = b.textContent.toLowerCase();
+    zoom = false;
+    if (view !== "both") {
+      focus = view;
+      if (!anatomy[active][view]) active = view === "front" ? 1 : 3;
+    }
+    render();
+  };
+$("zoom").onclick = () => {
+  zoom = !zoom;
+  render();
+};
+$("metric").onchange = $("days").onchange = () => render();
+const summary = (r) =>
+  r.items.map((i) => label(i) + " × " + work(i)).join(" · ");
+function render() {
+  const now = Date.now(),
+    { visible, pending, linked } = reconcile(state);
+  $("mode").textContent = mode === "mine" ? "View demo" : "My journal";
+  $("status").textContent =
+    mode === "mine" ? "Personal · Local only" : "Sample journal · Demo";
+  const range = project(visible, db, now - day * +$("days").value, now);
+  const times = $("metric").selectedIndex === 1;
+  const shown = times
+    ? Object.fromEntries(
+        Object.entries(range.groups).map(([id, a]) => [
+          id,
+          recency(new Date(a[0].row.at).toISOString(), now),
+        ]),
+      )
+    : range.roles;
+  paint(active, shown, view, zoom, focus);
+  for (const path of $("atlas").querySelectorAll("path")) {
+    const side = path.dataset.side === "L" ? "left" : "right";
+    const items = (range.groups[path.dataset.region] ?? []).filter(
+      ({ item }) =>
+        !["left", "right"].includes(item.side) || item.side === side,
+    );
+    const unique = new Set(items.map((x) => x.role));
+    const role =
+      items.length === 0
+        ? "none"
+        : times
+          ? recency(new Date(items[0].row.at).toISOString(), now)
+          : unique.size === 1
+            ? items[0].role
+            : "mixed";
+    path.dataset.role = role;
+    path.classList.toggle("logged", role !== "none");
+  }
+  $("region").value = active;
+  $("zoom").textContent = zoom ? "Reset zoom" : "Zoom in";
+  for (const b of $("views").children)
+    b.setAttribute("aria-pressed", b.textContent.toLowerCase() === view);
+  $("legend").replaceChildren();
+  for (const [k, t] of Object.entries(times ? ages : roles))
+    el($("legend"), "span", t).dataset.role = k;
+  const details = $("details"),
+    id = anatomy[active].id,
+    rows = range.groups[id] ?? [];
+  details.replaceChildren();
+  $("summary").textContent =
+    range.total +
+    " work sets · " +
+    range.unknown +
+    " unmapped" +
+    (pending.length ? " · partial" : "");
+  $("count").textContent = rows.reduce((n, r) => n + r.n, 0) + " sets";
+  if (!rows.length)
+    note(details, "No matching entries in this window. Grey means unknown.");
+  for (const { row: r, item, role, n } of rows) {
+    const box = el(details, "div", null, "record");
+    el(box, "b", label(item) + " × " + n);
+    note(
+      box,
+      roles[role] + " · " + fmt(r.at) + (item.side ? " · " + item.side : ""),
+    );
+  }
+  $("limits").textContent =
+    "Estimated involvement from logged work. Recovery is unverified. Unspecified sides appear on both.";
+  const c = $("conflict");
+  c.hidden = !pending.length;
+  c.replaceChildren();
+  for (const { key, x, y } of pending) {
+    el(c, "b", "Possible overlap · both totals paused");
+    note(c, "Manual · " + summary(y));
+    note(c, "Simulated Hevy · " + summary(x));
+    const buttons = row(c);
+    for (const [v, t] of [
+      ["same", "Same · keep manual"],
+      ["distinct", "Separate workouts"],
+    ])
+      button(buttons, t, () =>
+        change((s) => {
+          s.reviews[key] = { id: y.id, choice: v };
+        }),
+      );
+  }
+  const log = $("log");
+  log.replaceChildren();
+  if (!visible.length)
+    note(
+      log,
+      pending.length
+        ? "Review possible duplicates above."
+        : "Start with a muscle, an exercise or individual sets.",
+    );
+  for (const r of visible) {
+    const box = el(log, "div", null, "record");
+    el(
+      box,
+      "b",
+      fmt(r.at) +
+        " · " +
+        (r.origin === "hevy"
+          ? "Hevy simulation"
+          : linked.has(r.id)
+            ? "Manual + linked"
+            : "Manual") +
+        " · " +
+        r.items.reduce((n, i) => n + work(i), 0) +
+        " sets",
+    );
+    note(box, summary(r));
+    const detailed = r.items.filter((i) => i.sets);
+    if (detailed.length) {
+      const disclosure = el(box, "details");
+      el(disclosure, "summary", "Set details");
+      for (const i of detailed) {
+        el(
+          disclosure,
+          "b",
+          [label(i), i.setup, i.basis, i.side].filter(Boolean).join(" · "),
+        );
+        for (const [j, set] of i.sets.entries())
+          note(
+            disclosure,
+            [
+              j + 1 + ". " + set.kind,
+              set.load == null ? null : set.load + " " + i.unit,
+              set.reps == null ? null : set.reps + " reps",
+              set.seconds == null ? null : set.seconds + " s",
+              set.rir == null ? null : set.rir + " RIR",
+              set.reason,
+            ]
+              .filter(Boolean)
+              .join(" · "),
+          );
+      }
+    }
+    if (r.origin === "manual") {
+      const buttons = row(box);
+      button(buttons, "Edit", () => edit(structuredClone(r)));
+      button(buttons, "Repeat", () =>
+        edit({
+          id: crypto.randomUUID(),
+          origin: "manual",
+          at: Date.now(),
+          items: r.items.map((i) =>
+            i.sets
+              ? {
+                  ...i,
+                  sets: i.sets.map((x) => ({
+                    ...x,
+                    reps: null,
+                    seconds: null,
+                    reason: "unknown",
+                    asked: false,
+                  })),
+                }
+              : { ...i, effort: "unknown" },
+          ),
+        }),
+      );
+      button(
+        buttons,
+        "Delete",
+        () => {
+          if (
+            confirm("Delete this workout, revisions and dependent comparisons?")
+          )
+            change((s) => remove(s, r.id));
+        },
+        "weak",
+      );
+      if (r.rev > 1)
+        button(buttons, "Revisions", () => {
+          modal("Workout revisions");
+          for (const h of state.sessions.find((a) => a[0].id === r.id)) {
+            note(content, fmt(h.saved) + " · " + summary(h));
+            button(content, "Restore as new revision", () =>
+              edit(structuredClone(h)),
+            );
+          }
+        });
+    }
+  }
+  const history = $("history");
+  history.replaceChildren();
+  const issue = state.issues.at(-1);
+  if (state.issues.length > 1)
+    button(history, "All comparisons", () => {
+      modal("Comparison history");
+      for (const entry of state.issues.toReversed()) {
+        const box = el(content, "div", null, "record");
+        el(box, "b", label(entry.target) + " · " + entry.status);
+        note(
+          box,
+          fmt(entry.issued) +
+            " · " +
+            entry.values.length +
+            " prior attempts · " +
+            entry.median +
+            " reps reference" +
+            (entry.outcome != null ? " · " + entry.outcome + " observed" : ""),
+        );
+      }
+    });
+  if (issue) {
+    el(history, "b", label(issue.target) + " · " + issue.status);
+    note(
+      history,
+      fmt(issue.at) +
+        " · " +
+        issue.median +
+        " reps reference" +
+        (issue.outcome != null ? " · " + issue.outcome + " observed" : ""),
+    );
+    const result = review(state, issue.target);
+    if (result.flagged)
+      note(
+        history,
+        result.flagged + " comparison(s) excluded after edits or overlap.",
+      );
+    if (result.errors)
+      note(
+        history,
+        "Mean absolute error over " +
+          result.used +
+          " of " +
+          result.attempts +
+          " attempts at this setup · rolling median " +
+          result.errors.rolling.toFixed(1) +
+          " reps · last result " +
+          result.errors.last.toFixed(1) +
+          " · initial median " +
+          result.errors.frozen.toFixed(1) +
+          ". Descriptive only.",
+      );
+    if (
+      issue.status === "open" &&
+      Math.abs(Date.now() - issue.at) <= issue.window
+    ) {
+      button(history, "Log planned workout", () => {
+        const { move, unit, basis, setup, side, load, rir } = issue.target;
+        const draft = newSession();
+        draft.items.push({
+          move,
+          unit,
+          basis,
+          setup,
+          side,
+          sets: [{ kind: "normal", load, rir, reason: "unknown" }],
+        });
+        edit(draft);
+      });
+    }
+    if (issue.status === "open")
+      button(history, "Skip this attempt", () =>
+        change((s) => {
+          s.issues.at(-1).status = "skipped";
+          s.issues.at(-1).closed = Date.now();
+        }),
+      );
+  } else
+    note(
+      history,
+      "Compare matching first sets at the same load, setup and effort before you train.",
+    );
+}
+function library(pick, cancel) {
+  modal(pick ? "Choose an exercise" : "Exercise library");
+  if (cancel) button(content, "Back to workout", cancel);
+  const q = input(content, "Search " + list.length + " exercises or aliases");
+  const choices = el(content, "div", null);
+  choices.id = "choices";
+  q.oninput = () => {
+    choices.replaceChildren();
+    const words = q.value.trim().toLowerCase().split(/\s+/);
+    const results = list.filter((m) =>
+      words.every((w) =>
+        [m.name, ...m.aliases, ...m.equipment]
+          .join(" ")
+          .toLowerCase()
+          .includes(w),
+      ),
+    );
+    for (const m of results)
+      button(choices, m.name + (m.primary ? "" : " · log only"), () =>
+        pick ? pick({ move: m.id, count: 1 }) : info(m),
+      );
+    if (pick && q.value.trim())
+      button(choices, "Custom · " + q.value, () =>
+        pick({ custom: q.value.trim(), count: 1 }),
+      );
+  };
+  q.oninput();
+  q.focus();
+}
+function info(m) {
+  modal(m.name);
+  note(content, m.equipment.join(" · ").replaceAll("_", " "));
+  if (m.primary) {
+    el(content, "b", m.action + " · provisional");
+    for (const k of ["primary", "secondary"])
+      if (m[k].length)
+        note(content, roles[k] + " · " + m[k].map(area).join(", "));
+  } else note(content, "Log only. Muscle mapping pending.");
+  if ([102, 303, 501].includes(m.id)) {
+    const video = el(content, "video");
+    video.src = "/demo-" + m.id + ".mp4";
+    video.controls = true;
+    video.muted = true;
+    video.playsInline = true;
+    video.preload = "metadata";
+    video.setAttribute("aria-label", m.name + " movement example");
+    note(
+      content,
+      {
+        102: "Angled bench · weights move from chest level to above the shoulders.",
+        303: "Seated pull · the bar descends as the elbows bend and returns overhead.",
+        501: "Standing hinge · the hips move back as the bar descends, then return upright.",
+      }[m.id],
+    );
+    note(
+      content,
+      "Illustrative motion · Tenset / Vladyslav Okuskov · CC BY 4.0",
+    );
+    el(content, "a", "Credits").href = "/credits.txt";
+  }
+  button(content, "Back to exercises", () => library());
+}
+$("library").onclick = () => library();
+const newSession = () => ({
+  id: crypto.randomUUID(),
+  at: Date.now(),
+  origin: "manual",
+  items: [],
+});
+$("add").onclick = () => edit(newSession());
+const bases = {
+  unknown: "Unknown",
+  total: "Total",
+  "per hand": "Per hand",
+  machine: "Machine",
+  added: "Added",
+  assisted: "Assistance",
+};
+const sides = {
+  unknown: "Unknown",
+  both: "Both",
+  left: "Left",
+  right: "Right",
+};
+const numberValue = (i) => (i.value === "" ? null : i.valueAsNumber);
+function fields(parent, item) {
+  const line = row(parent),
+    unit = select(line, "Unit", { kg: "kg", lb: "lb" }, item.unit),
+    basis = select(line, "Weight basis", bases, item.basis),
+    side = select(line, "Side", sides, item.side);
+  const setup = input(
+    parent,
+    "Setup · angle, grip, machine, range",
+    item.setup,
+  );
+  return () =>
+    Object.assign(item, {
+      unit: unit.value,
+      basis: basis.value,
+      side: side.value,
+      setup: setup.value.trim(),
+    });
+}
+function edit(draft) {
+  modal(draft.rev ? "Edit workout" : "Log workout");
+  if (mode === "sample")
+    note(
+      content,
+      "Demo only · switch to My journal before logging your own training.",
+    );
+  const at = input(content, "Workout start", local(draft.at), "datetime-local"),
+    reads = [];
+  function read() {
+    if (!at.value) throw Error("Enter the workout start time.");
+    if (local(draft.at) !== at.value) draft.at = new Date(at.value).getTime();
+    reads.forEach((fn) => fn());
+  }
+  const update = (fn) => () => {
+    read();
+    fn();
+    edit(draft);
+  };
+  for (const [idx, i] of draft.items.entries()) {
+    const box = el(content, "div", null, "record");
+    el(box, "b", idx + 1 + ". " + label(i));
+    if (i.sets) {
+      reads.push(fields(box, i));
+      const tag = input(box, "Superset label (optional)", i.superset);
+      reads.push(() => (i.superset = tag.value.trim()));
+      for (const [j, r] of i.sets.entries()) {
+        const part = el(box, "div", null, "set"),
+          a = row(part);
+        const kind = select(
+          a,
+          "Set " + (j + 1),
+          { normal: "Work", warmup: "Warm-up", dropset: "Drop" },
+          r.kind,
+        );
+        const timed = i.move && db.get(i.move)?.unit !== "reps";
+        const load = input(a, "Weight", r.load, "number"),
+          reps = input(
+            a,
+            timed ? "Seconds" : "Reps",
+            timed ? r.seconds : r.reps,
+            "number",
+          );
+        const b = row(part),
+          rir = input(b, "Target RIR", r.rir, "number"),
+          reason = select(
+            b,
+            "Stopped at",
+            {
+              unknown: "Unknown",
+              target: "Target effort",
+              cap: "Rep cap",
+              changed: "Changed plan",
+              stop: "Interrupted",
+            },
+            r.reason,
+          );
+        reads.push(() =>
+          Object.assign(r, {
+            kind: kind.value,
+            load: numberValue(load),
+            reps: timed ? null : numberValue(reps),
+            seconds: timed ? numberValue(reps) : null,
+            rir: numberValue(rir),
+            reason: reason.value,
+          }),
+        );
+        if (i.sets.length > 1)
+          button(
+            b,
+            "Remove set",
+            update(() => i.sets.splice(j, 1)),
+          );
+      }
+      button(
+        box,
+        "＋ Set",
+        update(() =>
+          i.sets.push({
+            ...i.sets.at(-1),
+            reps: null,
+            seconds: null,
+            asked: false,
+            reason: "unknown",
+          }),
+        ),
+      );
+    } else {
+      const a = row(box),
+        count = input(a, "Working sets", i.count, "number");
+      reads.push(() => (i.count = numberValue(count)));
+      if (i.region) {
+        const effort = select(
+          a,
+          "Effort",
+          {
+            unknown: "Unknown",
+            easy: "Easy",
+            moderate: "Moderate",
+            hard: "Hard",
+          },
+          i.effort,
+        );
+        reads.push(() => (i.effort = effort.value));
+        button(box, "Replace with exercise", () => {
+          read();
+          library(
+            (x) => {
+              draft.items[idx] = { ...x, count: i.count };
+              edit(draft);
+            },
+            () => edit(draft),
+          );
+        });
+      } else
+        button(
+          a,
+          "Add set details",
+          update(() => {
+            if (!Number.isInteger(i.count) || i.count < 1 || i.count > 200)
+              throw Error("Choose 1–200 sets.");
+            i.sets = Array.from({ length: i.count }, () => ({}));
+            delete i.count;
+          }),
+        );
+    }
+    if (idx)
+      button(
+        box,
+        "Move up",
+        update(() => {
+          draft.items.splice(idx, 1);
+          draft.items.splice(idx - 1, 0, i);
+        }),
+        "weak",
+      );
+    button(
+      box,
+      "Remove",
+      update(() => draft.items.splice(idx, 1)),
+      "weak",
+    );
+  }
+  const actions = row(content);
+  button(actions, "＋ Exercise", () => {
+    read();
+    library(
+      (i) => {
+        draft.items.push(i);
+        edit(draft);
+      },
+      () => edit(draft),
+    );
+  });
+  button(actions, "＋ Muscle", () => {
+    read();
+    modal("Quick entry");
+    const selectRegion = select(
+      content,
+      "Muscle",
+      Object.fromEntries(regions.map((x) => [x.id, x.name])),
+      anatomy[active].id,
+    );
+    button(content, "Add muscle", () => {
+      draft.items.push({ region: selectRegion.value, count: 1 });
+      edit(draft);
+    });
+  });
+  note(
+    content,
+    "RIR means reps in reserve. Leave uncertain details blank. Check repeated sets before saving.",
+  );
+  function commit() {
+    change((s) => {
+      save(s, draft);
+      if (!draft.rev) settle(s, freshCopy(s));
+    });
+  }
+  const freshCopy = (s) => s.sessions.at(-1).at(-1);
+  button(
+    content,
+    "Save workout",
+    () => {
+      read();
+      const attempt = draft.items
+        .flatMap((i) => i.sets ?? [{}])
+        .find((r) => r.kind !== "warmup");
+      if (
+        state.prompts &&
+        !attempt?.asked &&
+        attempt?.kind === "normal" &&
+        attempt?.reason === "unknown" &&
+        attempt.rir != null &&
+        attempt.reps != null
+      ) {
+        if (!draft.items.length) return;
+        const check = structuredClone(state);
+        save(check, draft);
+        modal("What ended your first work set?");
+        note(
+          content,
+          "Optional · " +
+            attempt.reps +
+            " reps at a planned " +
+            attempt.rir +
+            " RIR",
+        );
+        for (const [key, t] of [
+          ["cap", "Rep cap"],
+          ["target", "Target effort"],
+          ["unknown", "Skip"],
+        ])
+          button(row(content), t, () => {
+            attempt.asked = true;
+            attempt.reason = key;
+            commit();
+          });
+      } else commit();
+    },
+    "strong",
+  );
+}
+
+function plan(item) {
+  modal("Before warm-up");
+  el(content, "b", label(item));
+  const read = fields(content, item),
+    line = row(content);
+  const load = input(line, "Weight", item.load, "number"),
+    rir = input(line, "Target RIR", item.rir, "number");
+  const time = input(
+    content,
+    "Planned workout start · ±1 hour",
+    local(Date.now() + 900000),
+    "datetime-local",
+  );
+  const out = el(content, "div");
+  function show() {
+    read();
+    Object.assign(item, { load: numberValue(load), rir: numberValue(rir) });
+    const ref = reference(state, item);
+    out.replaceChildren();
+    note(
+      out,
+      ref.blocked
+        ? "Resolve overlaps first."
+        : ref.median == null
+          ? ref.values.length +
+            " matches. Need three independent first sets with the same setup, side, weight basis, load and RIR."
+          : ref.median +
+            " reps median · " +
+            ref.values.length +
+            " matches · past range " +
+            Math.min(...ref.values) +
+            "–" +
+            Math.max(...ref.values),
+    );
+    if (ref.median != null)
+      button(
+        out,
+        "Lock reference",
+        () => change((s) => lock(s, item, new Date(time.value).getTime())),
+        "strong",
+      );
+  }
+  content.oninput = show;
+
+  note(
+    content,
+    "First work exercise only. The next new manual workout in this window records a match or deviation. This is history, not a recovery forecast.",
+  );
+  show();
+}
+$("plan").onclick = () =>
+  library((i) => {
+    if (db.get(i.move)?.unit !== "reps") {
+      modal("Unavailable");
+      note(content, "Choose an exercise measured in reps.");
+      return;
+    }
+    const { linked, visible } = reconcile(state);
+    const previous = visible
+      .filter((r) => r.origin === "manual" && !linked.has(r.id))
+      .flatMap((r) => r.items)
+      .find((x) => x.move === i.move && x.sets);
+    if (previous) {
+      const { basis, unit, side, setup } = previous;
+      const set = previous.sets.find((x) => x.kind === "normal");
+      Object.assign(i, {
+        basis,
+        unit,
+        side,
+        setup,
+        load: set?.load,
+        rir: set?.rir,
+      });
+    }
+    plan(i);
+  });
+$("scenario").onclick = () =>
+  library((i) => {
+    modal("Workout comparison");
+    const m = db.get(i.move);
+    el(content, "b", label(i));
+    if (!m?.primary) {
+      note(content, "Muscle links unavailable for this exercise.");
+      return;
+    }
+    const n = input(content, "Proposed working sets", 3, "number");
+    const out = el(content, "div");
+    n.oninput = () => {
+      out.replaceChildren();
+      if (!Number.isInteger(+n.value) || +n.value < 1 || +n.value > 500) return;
+      const { visible, pending } = reconcile(state);
+      if (pending.length) {
+        note(out, "Review overlapping entries first.");
+        return;
+      }
+      const now = Date.now(),
+        from = now - day * +$("days").value;
+      const count = (rows) => project(rows, db, from, now).groups;
+      const before = count(visible),
+        after = count([
+          ...visible,
+          { at: now, items: [{ ...i, count: +n.value }] },
+        ]);
+      for (const id of [...m.primary, ...m.secondary]) {
+        const sum = (g) => (g[id] ?? []).reduce((s, r) => s + r.n, 0);
+        el(
+          out,
+          "div",
+          area(id) + " · " + sum(before) + " → " + sum(after) + " sets",
+          "record",
+        );
+      }
+    };
+    n.oninput();
+    note(
+      content,
+      "Current window with and without this exercise. These are involvement counts. No changes are saved and no recovery effect is assumed.",
+    );
+  });
+$("settings").onclick = () => {
+  modal("Journal settings");
+  note(
+    content,
+    "Local to this browser. Demo and personal entries are kept separate. Clearing browser data deletes them.",
+  );
+  button(
+    content,
+    state.prompts ? "Disable check-ins" : "Enable check-ins",
+    () => change((s) => (s.prompts = !s.prompts)),
+  );
+  button(row(content), "Reset comparisons", () => {
+    if (confirm("Clear saved comparisons?")) change((s) => (s.issues = []));
+  });
+  el(content, "h3", "Manual backup");
+  note(
+    content,
+    "Contains private workout data. Keep it on a trusted device. Excludes the simulated feed.",
+  );
+  button(content, "Export journal", () => {
+    const copy = structuredClone(state);
+    disconnect(copy);
+    const a = el(content, "a", "Download");
+    a.href = URL.createObjectURL(
+      new Blob([JSON.stringify({ mode, version: 1, data: copy })], {
+        type: "application/json",
+      }),
+    );
+    a.download = "forma-" + mode + ".json";
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+  });
+  const file = input(content, "Restore a backup from this journal", "", "file");
+  file.accept = "application/json";
+  file.onchange = async () => {
+    try {
+      const source = file.files[0];
+      if (!source || source.size > 4000000)
+        throw Error("Choose a backup up to 4 MB.");
+      const x = JSON.parse(await source.text());
+      if (!sheet.open || !file.isConnected) return;
+      if (
+        x.version !== 1 ||
+        x.mode !== mode ||
+        !Array.isArray(x.data.issues) ||
+        !Array.isArray(x.data.sessions)
+      )
+        throw Error("Wrong backup or journal.");
+      const check = empty();
+      for (const history of x.data.sessions) {
+        if (!history.length) throw Error("Missing workout");
+        for (const r of history) {
+          if (
+            r.id !== history[0].id ||
+            r.rev !==
+              (check.sessions.find((h) => h[0].id === r.id)?.length ?? 0) + 1 ||
+            !Number.isFinite(r.saved) ||
+            r.saved > Date.now()
+          )
+            throw Error("Invalid revision");
+          save(check, r, r.saved);
+        }
+      }
+      for (const h of check.sessions)
+        for (const r of h)
+          for (const i of r.items) {
+            if (
+              (i.region && !area(i.region)) ||
+              (i.move && !db.has(i.move)) ||
+              (i.custom && typeof i.custom !== "string")
+            )
+              throw Error("Unknown exercise or region");
+          }
+      if (check.sessions.length !== x.data.sessions.length)
+        throw Error("Duplicate workout");
+      for (const issue of x.data.issues)
+        if (
+          !issue.target ||
+          !Array.isArray(issue.values) ||
+          !Array.isArray(issue.sources) ||
+          issue.sources.some((pair) => !Array.isArray(pair)) ||
+          !db.has(issue.target.move) ||
+          !Number.isFinite(issue.at)
+        )
+          throw Error("Invalid comparison");
+      for (const issue of x.data.issues)
+        if (
+          issue.values.length < 3 ||
+          !issue.values.every(Number.isFinite) ||
+          !Number.isFinite(issue.median) ||
+          issue.sources.length !== issue.values.length
+        )
+          throw Error("Incomplete reference");
+      check.issues = x.data.issues;
+      check.prompts = x.data.prompts === true;
+      if (confirm("Replace this journal and its comparisons with this backup?"))
+        change((s) => Object.assign(s, check));
+    } catch (e) {
+      $("error").textContent = e.message;
+    }
+  };
+  el(content, "h3", "Hevy · simulation only");
+  note(
+    content,
+    "Live account access is unavailable. Use the sample journal to test an overlapping import.",
+  );
+  if (mode === "sample") {
+    button(content, "Simulate delayed import", () =>
+      change((s) => {
+        const r = s.sessions.find((x) => x[0].id === "legs")?.at(-1);
+        if (!r) throw Error("Reset the sample to try this example.");
+        sync(
+          s,
+          {
+            id: "demo",
+            updated_at: new Date(r.saved).toISOString(),
+            start_time: new Date(r.at).toISOString(),
+            end_time: new Date(r.at + 1000).toISOString(),
+            exercises: r.items.map((i, index) => ({
+              index,
+              exercise_template_id: i.move,
+              sets: Array.from({ length: work(i) }, (_, index) => ({
+                index,
+                type: "normal",
+              })),
+            })),
+          },
+          { 401: 401, 501: 501, 303: 303 },
+        );
+      }),
+    );
+    button(row(content), "Disconnect simulation", () => change(disconnect));
+  }
+  button(
+    row(content),
+    mode === "sample" ? "Reset sample" : "Erase my journal",
+    () => {
+      if (confirm("Erase this journal, all revisions and comparisons?"))
+        change((s) => Object.assign(s, mode === "sample" ? sample() : empty()));
+    },
+    "weak",
+  );
+};
+setInterval(() => {
+  if (!sheet.open && !document.hidden) render();
+}, 60000);
+render();

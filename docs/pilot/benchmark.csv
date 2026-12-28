@@ -1,0 +1,25 @@
+exercise,endpoint,candidate,baseline,n,eligible,mae,base_mae,bias,delta,low,high,young_delta,older_delta,session6_delta
+bench press,reported_2RIR,matched_plus_volume,matched_load_only,52,52,0.9951,1.019,-0.2979,-0.0239,-0.0573,0.01,-0.0267,-0.0211,-0.0517
+bench press,reported_2RIR,shared_slope,frozen_slope,52,52,1.1321,1.2155,-0.6733,-0.0834,-0.126,-0.0417,-0.0689,-0.0978,-0.1667
+bench press,reported_2RIR,trend,personal_median,52,52,1.7692,1.2596,0.1923,0.5096,0.1154,0.9038,0.7115,0.3077,0.4615
+bench press,reported_2RIR,shared_slope,personal_median,52,52,1.1321,1.2596,-0.6733,-0.1275,-0.3609,0.0975,-0.1242,-0.1308,-0.0096
+bench press,reported_2RIR,nearest_load,personal_median,52,52,1.1731,1.2596,-0.1346,-0.0865,-0.3558,0.1923,-0.0192,-0.1538,-0.1538
+bench press,reported_2RIR,personal_median,frozen_population,52,52,1.2596,1.3462,-0.3173,-0.0865,-0.4615,0.2404,0.3654,-0.5385,-0.1923
+bench press,failure,matched_plus_volume,matched_load_only,52,52,1.3817,1.3965,-0.7267,-0.0148,-0.0543,0.0276,-0.0391,0.0094,-0.0549
+bench press,failure,shared_slope,frozen_slope,52,52,1.5529,1.6386,-1.0449,-0.0857,-0.1457,-0.0195,-0.0764,-0.095,-0.1715
+bench press,failure,trend,personal_median,52,52,2.0481,1.4904,0.0673,0.5577,0.1154,1.0192,0.5577,0.5577,0.8269
+bench press,failure,shared_slope,personal_median,52,52,1.5529,1.4904,-1.0449,0.0625,-0.2214,0.3768,-0.047,0.1721,0.2163
+bench press,failure,nearest_load,personal_median,52,52,1.4808,1.4904,-0.4038,-0.0096,-0.25,0.2308,0.0577,-0.0769,0.0769
+bench press,failure,personal_median,frozen_population,52,52,1.4904,1.8654,-0.6442,-0.375,-0.7115,-0.0673,-0.3654,-0.3846,-0.5385
+leg press,reported_2RIR,matched_plus_volume,matched_load_only,52,52,1.763,1.7659,-0.2523,-0.0028,-0.0498,0.0551,0.0328,-0.0385,0.003
+leg press,reported_2RIR,shared_slope,frozen_slope,52,52,1.8528,1.9882,-0.2022,-0.1355,-0.2142,-0.0571,-0.2089,-0.0621,-0.2709
+leg press,reported_2RIR,trend,personal_median,52,52,2.125,1.8942,0.0096,0.2308,-0.3654,0.8173,-0.3846,0.8462,0.3269
+leg press,reported_2RIR,shared_slope,personal_median,52,52,1.8528,1.8942,-0.2022,-0.0415,-0.3327,0.2445,-0.1214,0.0385,0.0142
+leg press,reported_2RIR,nearest_load,personal_median,52,52,1.75,1.8942,-0.0962,-0.1442,-0.7019,0.3846,-0.4808,0.1923,-0.2308
+leg press,reported_2RIR,personal_median,frozen_population,52,52,1.8942,2.4038,0.0096,-0.5096,-1.2692,0.1731,0.4038,-1.4231,-0.75
+leg press,failure,matched_plus_volume,matched_load_only,52,52,2.1992,2.1855,-0.2736,0.0137,-0.0273,0.0621,0.0295,-0.0022,-0.0036
+leg press,failure,shared_slope,frozen_slope,52,52,2.2207,2.4139,-0.1767,-0.1932,-0.2839,-0.1067,-0.1959,-0.1906,-0.3865
+leg press,failure,trend,personal_median,52,52,2.9904,2.6346,-0.0673,0.3558,-0.5673,1.1635,-0.0577,0.7692,-0.1731
+leg press,failure,shared_slope,personal_median,52,52,2.2207,2.6346,-0.1767,-0.414,-1.0716,0.1452,-0.1812,-0.6468,-0.3867
+leg press,failure,nearest_load,personal_median,52,52,2.1538,2.6346,0.1923,-0.4808,-1.3558,0.2885,-0.9231,-0.0385,-0.6923
+leg press,failure,personal_median,frozen_population,52,52,2.6346,3.1923,1.0385,-0.5577,-1.375,0.2596,0.3462,-1.4615,-0.5192

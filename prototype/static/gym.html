@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  />
+  <title>Forma · Training journal</title
+  ><link rel="stylesheet" href="/gym.css" />
+  <header>
+    <div class="brand"><i></i>Forma</div>
+    <nav>
+      <button id="mode">My journal</button
+      ><button id="settings">Settings</button>
+    </nav>
+  </header>
+  <main>
+    <div class="line">
+      <div>
+        <small id="status"></small>
+        <h1>Training map</h1>
+      </div>
+      <button class="strong" id="add">＋ Workout</button>
+    </div>
+    <section id="conflict" hidden></section>
+    <div class="columns">
+      <section class="visual">
+        <div class="line">
+          <select id="metric" aria-label="Map mode">
+            <option>Muscle involvement</option>
+            <option>Last logged</option>
+          </select>
+          <select id="days" aria-label="Time range">
+            <option value="7">7 days</option>
+            <option value="30">30 days</option>
+            <option value="36500">All time</option>
+          </select>
+        </div>
+        <svg
+          id="atlas"
+          xmlns="http://www.w3.org/2000/svg"
+          viewBox="0 0 1774 1774"
+          aria-label="Front and back. Select a region from the list for details."
+        >
+          <defs>
+            <clipPath id="crop">
+              <rect y="0" height="1774" width="1774" />
+            </clipPath>
+          </defs>
+          <g clip-path="url(#crop)">
+            <g id="frontArt">
+              <image href="/anterior.png" width="887" height="1774" />
+            </g>
+            <g id="backArt" transform="translate(887 0)">
+              <image href="/posterior.png" width="887" height="1774" />
+            </g>
+          </g>
+        </svg>
+        <div id="legend"></div>
+        <div class="line controls">
+          <div id="views">
+            <button>Both</button><button>Front</button><button>Back</button>
+          </div>
+          <button id="zoom">Zoom in</button>
+        </div>
+      </section>
+      <aside>
+        <section>
+          <small id="summary"></small>
+          <div class="line">
+            <select id="region" aria-label="Muscle"></select
+            ><b id="count"></b>
+          </div>
+          <div id="details"></div>
+          <p id="limits"></p>
+          <button id="scenario">Compare a workout ↗</button>
+        </section>
+        <section>
+          <small>First working set</small>
+          <h2>Personal reference</h2>
+          <div id="history"></div>
+          <button id="plan">Plan a comparison</button>
+        </section>
+      </aside>
+    </div>
+    <div class="line">
+      <h2>Workout history</h2>
+      <button id="library">Explore exercises</button>
+    </div>
+    <section id="log"></section>
+    <footer>
+      Saved in this browser · <a href="/credits.txt">Credits</a> ·
+      <a href="/index.html">Original study</a>
+    </footer>
+  </main>
+  <dialog id="sheet">
+    <div class="line">
+      <h2 id="title"></h2>
+      <button id="close" aria-label="Close">✕</button>
+    </div>
+    <div id="content"></div>
+    <p role="alert" id="error"></p>
+  </dialog>
+  <script type="module" src="/gym.js"></script>
+</html>

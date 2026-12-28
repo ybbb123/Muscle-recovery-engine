@@ -8,11 +8,15 @@ A personalised physiological digital twin that forecasts exercise-specific perfo
 
 Inspired by MiroFish's simulation approach, not its social-agent physiology. Scientific validity, reproducibility and measurable predictive improvement are the priorities. This is not a clinically validated system or a literal measurement of muscle recovery.
 
-## Try the Phase 8A prototype
+## Try the gym pilot
 
-Run `python -m prototype.server` from this checkout after installing the dependencies below. Open [the local muscle coverage chart](http://127.0.0.1:8765/). Tap the illustrated front and back views or open the optional 3D study. Log first sets independently of a tracker. Each first set counts once per linked muscle group. Switch between exercise roles and time since last logged work. Preview colours for 23 groups independently. Only chest, front delts and triceps have pilot exercise links. [Study guide, screenshots and limitations](docs/phase-08a/README.md).
+Run `python -m prototype.server` from this checkout after installing the dependencies below. Open [the training map](http://127.0.0.1:8765/) and switch from the sample to **My journal** for personal entries.
 
-![Muscle coverage chart showing the sample log](docs/phase-08a/atlas.png)
+Search 303 exercises, log a complete session, explore the 23 regions, compare hypothetical involvement and lock a personal first-set reference. The map shows logged work. Numerical recovery, automatic Hevy access and training recommendations remain unavailable. The Hevy example is simulated.
+
+[Guide, evidence, privacy and limitations](docs/pilot/README.md) · [Phone view](docs/pilot/phone.png) · [Earlier 8A study](docs/phase-08a/README.md)
+
+![Sample journal and coverage chart](docs/pilot/desktop.png)
 
 ## Run Phase 7
 

@@ -1,3 +1,7 @@
+# Current gym pilot
+
+Read the [journal guide and research report](pilot/README.md) first. The root route opens the full workout journal. The previous study remains at `/index.html` with independent storage. The newer catalogue roles are provisional movement hypotheses. Keep manual records local, Hevy simulated and recovery scores withheld until the separate evidence and permissions checks pass.
+
 # Phase 8A visual direction
 
 The [Phase 8A chart](phase-08a/README.md) uses the project's own high-resolution front and back illustrations. Keep the reference screenshot out of the app, exports and repository. Maintain independent SVG paths for the 23 muscle groups. Recheck both views and zoom after artwork changes. Only three groups have pilot exercise links. Keep exploratory colour previews separate from workout records and recovery estimates.

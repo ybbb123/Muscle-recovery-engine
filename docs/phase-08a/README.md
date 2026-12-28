@@ -1,6 +1,6 @@
 # Phase 8A · Anatomy and first-set study
 
-Run `python -m prototype.server` from the repository root with the [Phase 7 environment](../phase-07-engine.md). Open [the local study](http://127.0.0.1:8765/). No external network, account or build step is needed. The server binds only to this computer. Keep it running during use. This study runs from a source checkout and is separate from the installable engine.
+Run `python -m prototype.server` from the repository root with the [Phase 7 environment](../phase-07-engine.md). Open [the local study](http://127.0.0.1:8765/index.html). No external network, account or build step is needed. The server binds only to this computer. Keep it running during use. This study runs from a source checkout and is separate from the installable engine.
 
 Bundled artwork · [Phone screenshot](atlas-phone.png) · [Desktop screenshot](atlas-desktop.png) · [Multi-group preview](preview.png) · [All contours with test colours](contours.png) · [Credits](../../prototype/static/credits.txt)
 

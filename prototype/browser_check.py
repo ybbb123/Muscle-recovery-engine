@@ -11,7 +11,7 @@ with sync_playwright() as pw:
     errors = []
     p.on("pageerror", lambda e: errors.append(str(e)))
     p.set_default_timeout(6000)
-    p.goto("http://127.0.0.1:8765/")
+    p.goto("http://127.0.0.1:8765/index.html")
     atlas = p.locator("#atlas")
     expect(atlas).to_be_visible()
     expect(p.locator("canvas").first).to_be_hidden()
