@@ -96,4 +96,4 @@ Prospective validation, production deployment, live integrations and final licen
 
 Choose the simplest credible technical approach based on evidence and experiments. Maintain provenance for data, code and assets, compare against simple baselines, and explicitly report uncertainties and limitations. Keep credentials and personal or restricted data out of version control.
 
-The repository is currently private; the intention is to release open source after the licence and validation review.
+The repository is public, but it has no licence yet. The intention is to release it as open source after the licence and validation review.
