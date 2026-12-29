@@ -6,7 +6,7 @@ Build a scientifically defensible, open-source muscle recovery prediction and si
 ## How to work
 - Read README.md, ROADMAP.md, docs/codex-handoff.md and the relevant research before starting. Treat historical research as leads and proposals, not established specifications.
 - Own the technical investigation. Choose appropriate tools, languages, model architecture, data formats and rendering approaches based on evidence, maintainability, performance and actual integration tests. Challenge assumptions; explain meaningful tradeoffs and record decisions. Do not freeze the stack prematurely.
-- Prefer reusable, verified existing work. Inspect relevant repositories, documentation, data and assets; check exact licences, dependencies and provenance before copying or distributing anything. MiroFish is architectural inspiration, not a physiological model.
+- Prefer reusable, verified existing work. Inspect relevant repositories, documentation, data and assets; check exact licences, dependencies and provenance before copying or distributing anything. Build on sports science models and judge them by how well they predict real workouts. Do not present the engine as a copy of another project.
 - Work in coherent, testable increments. Run relevant tests or experiments, inspect actual outputs, fix issues, and document what was verified and what remains blocked. For visual work, render and inspect actual output; use the reference as a quality target, not as a requirement to copy proprietary assets.
 - Be autonomous within the current assignment. Do not expand research into full product implementation unless requested. Ask only for genuinely necessary missing information or approval for consequential actions.
 

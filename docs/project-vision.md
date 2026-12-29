@@ -1,6 +1,6 @@
 # Project vision
 
-Imported from [Notion](https://app.notion.com/p/437470d2ef4981818de0c38dc006ad55) on 2026-12-15. Original project notes; proposed choices remain provisional.
+Imported from [Notion](https://app.notion.com/p/437470d2ef4981818de0c38dc006ad55) on 2026-12-15. Original project notes; proposed choices remain provisional. Revised on 2026-12-29 to put sports science models ahead of software references.
 
 [Scientific research](research/phase-01-scientific-foundation.md)
 
@@ -8,7 +8,7 @@ Imported from [Notion](https://app.notion.com/p/437470d2ef4981818de0c38dc006ad55
 
 ## Project overview
 
-An **open-source, research-driven, self-learning muscle recovery simulation engine** inspired by MiroFish, creating a personalised physiological digital twin that predicts muscle fatigue, recovery and training readiness.
+An **open-source, research-driven, self-learning muscle recovery simulation engine** to be built on sports science models and tested against real workouts, creating a personalised physiological digital twin that predicts muscle fatigue, recovery and training readiness.
 
 ## What makes it different
 
@@ -28,12 +28,12 @@ A premium, interactive anatomical muscle map that translates complex scientific 
 
 | Project | Licence | Potential reuse |
 | --- | --- | --- |
-| [MiroFish](https://github.com/666ghj/MiroFish) | AGPL-3.0 | Simulation architecture, scenario management and interactive forecasting |
 | [MyoSuite](https://github.com/MyoHub/myosuite) | Apache 2.0 | Physiological muscle models and fatigue mechanics |
 | [OpenSim](https://github.com/opensim-org/opensim-core) | Apache 2.0 | Musculoskeletal modelling and biomechanics |
 | [rtSD](https://github.com/JacobBowie/rtsd) | MIT | Fitness-fatigue equations and adaptation simulation |
+| [MiroFish](https://github.com/666ghj/MiroFish) | AGPL-3.0 | Background reference for running and saving simulations. No physiology |
 
-Study these repositories thoroughly and reuse suitable permissively licensed components rather than reinventing them. Learn from MiroFish's architecture through independent implementation unless deliberately adopting AGPL obligations. Apache 2.0 is the proposed licence for our own engine, not a final decision. Verify repository, dependency, asset and dataset licences before reuse.
+The engine's direction comes from sports science models that hold up against real workouts. These repositories are supporting references. Reuse suitable permissively licensed components rather than reinventing them. Apache 2.0 is the proposed licence for our own engine, not a final decision. Verify repository, dependency, asset and dataset licences before reuse.
 
 ## Development approach
 
