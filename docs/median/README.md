@@ -4,6 +4,8 @@
 
 [Fixed comparison](protocol.md) · [Source pins](sources.csv) · [Extraction counts](flow.csv) · [Results by log](sources_scored.csv) · [Equal-lifter results](timestamped.csv) · [Earlier experiment](../personal/README.md)
 
+A [second replication](extension/README.md) added two public logs and two exploratory examples. The decision remained unchanged.
+
 ## What was predicted
 
 Completed reps on the first non-warm-up set of each exercise, assuming its external load was known before the set. Each public log represents one presumed lifter. Each exercise has its own expanding, chronological history. No shared training or tuning. The first six eligible observations initialise that history. Thereafter every eligible visit is forecast before updating.
