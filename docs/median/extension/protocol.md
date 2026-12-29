@@ -1,0 +1,11 @@
+# External replication with Strong and Hevy exports
+
+Apply the [earlier protocol](../protocol.md) unchanged to the four additional public files pinned here. No tuning. Earlier cohorts, including SH, WG and SD, cannot contribute forecasts. Before scoring we checked schema, publication context, timestamp resolution, RPE coverage, available history and overlaps. Internal freeze only.
+
+The primary comparison includes the author-described Strong log JK and the Hevy export from training project PI. Report the two further dashboard files HF and TV separately as exploratory. They have weaker origin evidence. Any equal-weight average across all four is descriptive only. No prospective target effort is verified, so even a favourable retrospective result cannot trigger deployment.
+
+Use the same exercise-specific chronology, six earlier eligible visits and rating restriction. Strong has one-based Set Order and local timestamps to seconds. Keep seconds in the 72 h rule. A Strong weight with unspecified units stays in its original units within a person. Do not mix explicit units. Hevy clocks retain minute resolution and zero-based indices. Same-title blocks with missing or repeated indices are ambiguous. Reject them in full. Unmarked warm-ups can remain. Do not substitute later sets.
+
+Report the two earlier analyses (rated only and all valid visits). To check the effect of selecting history by rating, additionally predict on all eligible history then evaluate on exactly the same rated opportunities as the primary analysis. Eligibility for this paired sensitivity requires at least six earlier rated sets on separate visits. This additional analysis is descriptive only. Never use the current RPE as a predictor.
+
+Check public archive hashes and compare title and minute keys against the seven earlier timestamped sources and one another. Reject repeated snapshots. Exact matches require review before scoring. Distinct authorship cannot be proved. Quantify wins, ties, forecast counts, errors and signed biases. Report disagreement counts, short repeats and changed loads even when sparse or empty. Use the original bootstrap and sign test at the person level. No recovery or population claims.

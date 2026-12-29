@@ -1,0 +1,5 @@
+id,group,clock,weight,sha256,url
+jk,primary,strong,Weight,2b717434f8df56a1ef4e2f4adee90d2b80bd09e1e681755397d63cb5f7db75d4,https://www.kaggle.com/api/v1/datasets/download/jollychappies/weight-training?datasetVersionNumber=1
+pi,primary,day_first,weight_kg,b253049c88e4569c7627621d30b3a3aadec2d3b5117d1b51aca0194f42146c31,https://raw.githubusercontent.com/saumyamishra654/project-ironman/78c90a1ac510d731d3ff2dff535a1d999bdfad39/training/hevy-export.csv
+hf,exploratory,month_first,weight_kg,1524b1c7335206aecefa4ee0f32845e079853ded52def136d8b41e3cf0524e74,https://raw.githubusercontent.com/ahmed-abdelwahed1/hevy-flow/bb2eecea5c630be47b3cac1e827fe97429c71f1b/data/workouts.csv
+tv,exploratory,strong_kg,Weight,f64f96df64e85154366428b8f53d91951c59d5a7cb996b0ea30b9b0ccfbb9e42,https://raw.githubusercontent.com/sosarivero/traininglog_visualizer/94a761d94aab3a95cab6f43780f631803aac9af0/sample_data/strong_app_export.csv
