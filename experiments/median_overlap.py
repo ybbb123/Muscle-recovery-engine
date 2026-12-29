@@ -7,15 +7,15 @@ from datetime import datetime
 from pathlib import Path
 from zipfile import ZipFile
 
-from .median import DOC, FORMATS
+from .median import DOC, FORMATS, delimiter
 from .public_logs import PINS
 from .reps import HIT, verify
 from .reps_auxiliary import SOURCES
 
 
-def keys(raw, pin, stamp, fmt):
+def keys(raw, pin, stamp, fmt, sep=","):
     verify(raw, pin)
-    rows = csv.DictReader(io.StringIO(raw.decode("utf-8-sig")))
+    rows = csv.DictReader(io.StringIO(raw.decode("utf-8-sig")), delimiter=sep)
     return {
         (
             datetime.strptime(r[stamp], fmt).replace(second=0),
@@ -25,7 +25,7 @@ def keys(raw, pin, stamp, fmt):
     }
 
 
-def audit(fresh, previous):
+def audit(fresh, previous, extension=None):
     archive = {
         "hit": (
             "aridoge13.zip",
@@ -42,7 +42,13 @@ def audit(fresh, previous):
     for name, (file, member, *fields) in archive.items():
         with ZipFile(previous / file) as z:
             seen[name] = keys(z.read(member), *fields)
-    with (DOC / "sources.csv").open() as f:
+    check_manifest(DOC, fresh, seen)
+    if extension is not None:
+        check_manifest(DOC / "extension", extension, seen)
+
+
+def check_manifest(doc, fresh, seen):
+    with (doc / "sources.csv").open() as f:
         for src in csv.DictReader(f):
             if src["clock"] == "date_only":
                 continue
@@ -50,8 +56,9 @@ def audit(fresh, previous):
             current = keys(
                 (fresh / (name + ".csv")).read_bytes(),
                 src["sha256"],
-                "start_time",
+                "Date" if src["clock"].startswith("strong") else "start_time",
                 FORMATS[src["clock"]],
+                delimiter(src),
             )
             for old, prior in seen.items():
                 matches = len(current & prior)
@@ -65,5 +72,6 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("fresh", type=Path)
     parser.add_argument("previous", type=Path)
+    parser.add_argument("--extension", type=Path)
     args = parser.parse_args()
-    audit(args.fresh, args.previous)
+    audit(args.fresh, args.previous, args.extension)

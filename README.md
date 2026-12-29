@@ -10,7 +10,7 @@ Inspired by MiroFish's simulation approach, not its social-agent physiology. Sci
 
 ## Current first-set estimator
 
-The [personal load baseline](docs/personal/README.md) predicts the previous result when weight repeats. When the load changes, it takes the median reps from the three closest weights in the last six comparable first sets. None of 26 recovery corrections passed the first comparison screen on two additional public logs. Neither log recorded usable effort. On [two further logs with timestamps and set RPE](docs/median/README.md), searching the full history for the closest three loads raised mean absolute error from 0.823 to 0.875 reps across 394 rated forecasts with equal weight per lifter. We kept v2. Neither file verifies pre-set effort targets.
+The [personal load baseline](docs/personal/README.md) predicts the previous result when weight repeats. When the load changes, it takes the median reps from the three closest weights in the last six comparable first sets. None of 26 recovery corrections passed the first comparison screen on two additional public logs. Neither log recorded usable effort. On [two further logs with timestamps and set RPE](docs/median/README.md), searching the full history for the closest three loads raised mean absolute error from 0.823 to 0.875 reps across 394 rated forecasts with equal weight per lifter. We kept v2. A [second comparison on 877 rated targets](docs/median/extension/README.md) found a 0.005-rep advantage for full history that reversed when earlier unrated visits were restored. No file verifies pre-set effort targets.
 
 ## Earlier longitudinal benchmarks
 

@@ -17,6 +17,8 @@ from .reps import positive, valid_reps, verify, write
 ROOT = Path(__file__).resolve().parents[1]
 DOC = ROOT / "docs/median"
 FORMATS = {
+    "strong": "%Y-%m-%d %H:%M:%S",
+    "strong_kg": "%Y-%m-%d %H:%M:%S",
     "day_first": "%d %b %Y, %H:%M",
     "month_first": "%b %d, %Y, %I:%M %p",
     "date_only": "%d-%m-%Y",
@@ -25,9 +27,34 @@ MODELS = ("v2", "closest3", "allMedian", "last", "nearest")
 STRATA = ("overall", "same", "changed", "short")
 
 
+def delimiter(source):
+    return ";" if source["clock"] == "strong_kg" else ","
+
+
+def strong_sets(rows, source):
+    """Map Strong fields without synthesising an effort, warm-up flag or unit."""
+    for row in rows:
+        if (
+            source["clock"] == "strong_kg"
+            and row["Weight"]
+            and row["Weight Unit"] != "kg"
+        ):
+            raise ValueError("Unexpected Strong weight unit")
+        yield {
+            "start_time": row["Date"],
+            "exercise_title": row["Exercise Name"],
+            "set_index": int(row["Set Order"]) - 1,
+            "Weight": row["Weight"],
+            "reps": row["Reps"],
+            "rpe": row["RPE"],
+        }
+
+
 def extract(rows, source):
     """Retain the first non-warmup by recorded order, even when unusable."""
     clock = source["clock"] != "date_only"
+    if source["clock"] in ("strong", "strong_kg"):
+        rows = strong_sets(rows, source)
     groups = defaultdict(list)
     flow = Counter(
         dict.fromkeys(
@@ -83,7 +110,7 @@ def extract(rows, source):
         flow["rated_first"] += rated
         order = when.toordinal()
         if clock:
-            order = order * 1440 + when.hour * 60 + when.minute
+            order = order * 1440 + when.hour * 60 + when.minute + when.second / 60
         series[title].append(
             {
                 "order": order,
@@ -143,8 +170,8 @@ def inference(deltas):
     return stats
 
 
-def compare(scores, ids):
-    for sample in ("rated", "all"):
+def compare(scores, ids, samples=("rated", "all")):
+    for sample in samples:
         for stratum in STRATA:
             rows = [
                 r
@@ -181,10 +208,33 @@ def passes_screen(comparisons, sources):
     )
 
 
-def run(folder, out):
-    with (DOC / "sources.csv").open() as f:
+def matched(visits, rated_errors, all_errors):
+    """Select identical rated targets after replaying all visits, never before prediction."""
+    if len(all_errors) != max(0, len(visits) - 6):
+        raise ValueError("Unexpected replay length")
+    observed = sum(v["rated"] for v in visits[:6])
+    paired = []
+    for visit, error in zip(visits[6:], all_errors, strict=True):
+        if not visit["rated"]:
+            continue
+        if observed >= 6:
+            # Use the same strata as rated replay, even if the last visit changed.
+            paired.append({**rated_errors[len(paired)], "bias": error["bias"]})
+        observed += 1
+    if len(paired) != len(rated_errors):
+        raise ValueError("Unmatched targets")
+    return paired
+
+
+def run(folder, out, extension=False):
+    manifest = DOC / "extension" if extension else DOC
+    with (manifest / "sources.csv").open() as f:
         sources = list(csv.DictReader(f))
-    ids = [s["id"] for s in sources if s["clock"] != "date_only"]
+    ids = [
+        s["id"]
+        for s in sources
+        if s["clock"] != "date_only" and s.get("group", "primary") == "primary"
+    ]
     if len({s["id"] for s in sources}) != len(sources) or len(
         {s["sha256"] for s in sources}
     ) != len(sources):
@@ -194,7 +244,10 @@ def run(folder, out):
         data = (folder / (source["id"] + ".csv")).read_bytes()
         verify(data, source["sha256"])
         series, flow = extract(
-            csv.DictReader(io.StringIO(data.decode("utf-8-sig"))), source
+            csv.DictReader(
+                io.StringIO(data.decode("utf-8-sig")), delimiter=delimiter(source)
+            ),
+            source,
         )
         groups.append(series)
         flows.append(dict(source=source["id"], **flow))
@@ -205,14 +258,23 @@ def run(folder, out):
         )
     )
     scores = []
-    for source, samples in zip(sources, result, strict=True):
+    for source, group, samples in zip(sources, groups, result, strict=True):
         for sample, series in zip(("rated", "all"), samples, strict=True):
             scores.extend(summarize(source["id"], sample, series))
-    comparisons = list(compare(scores, ids))
+        if extension:
+            paired = [matched(*args) for args in zip(group, *samples, strict=True)]
+            scores.extend(summarize(source["id"], "matched", paired))
+    modes = ("rated", "all", "matched") if extension else ("rated", "all")
+    comparisons = list(compare(scores, ids, modes))
     out.mkdir(parents=True, exist_ok=True)
     write(out / "flow.csv", flows)
     write(out / "sources_scored.csv", scores)
     write(out / "timestamped.csv", comparisons)
+    if extension:
+        write(
+            out / "descriptive.csv",
+            list(compare(scores, [s["id"] for s in sources], modes)),
+        )
     print("Statistical screen:", passes_screen(comparisons, len(ids)))
     print("No prospective target effort in these files. Product change ineligible.")
 
@@ -221,5 +283,8 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("folder", type=Path)
     parser.add_argument("out", type=Path)
+    parser.add_argument(
+        "--extension", action="store_true", help="Run the second public replication"
+    )
     args = parser.parse_args()
-    run(args.folder, args.out)
+    run(args.folder, args.out, args.extension)
