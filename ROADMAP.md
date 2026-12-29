@@ -4,7 +4,7 @@ Research-first, with iterative implementation and validation. Stages below indic
 
 [Phases 1–6 audit and unresolved gates](docs/research/audit/README.md). [Phase 7 engine and verification](docs/phase-07-engine.md).
 
-[Personal estimator v2](docs/personal/README.md) uses a performance baseline. Recovery adjustments and regional readiness are withheld.
+[Personal estimator v2](docs/personal/README.md) uses a performance baseline. The [independent median comparison](docs/median/README.md) retained v2. Recovery adjustments and regional readiness are withheld.
 
 [Forma](docs/studio/README.md) spans phases 8–11. The journal, model, map, animations and simulator work locally. Prospective validation, independent mapping review and live provider approval remain open.
 

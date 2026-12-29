@@ -1,0 +1,4 @@
+id,clock,weight,sha256,url
+sh,day_first,weight_lbs,4df1da150b97eb71112393469af36e9c6b46574d0e8826504c051c50175865e6,https://raw.githubusercontent.com/sheehanr/fitness-data-visualizer/d88249aeda4ada4b682b17d38e0912121898532b/data/raw/workout_data.csv
+wg,month_first,weight_kg,002156c46befe6ff7fe358ca3d9bfa07eb4efaaf1ed2edd93081eab1a2ac5493,https://raw.githubusercontent.com/Winston52Gao/health-and-weight-training-metrics/7c787b2f7a8837fa840c92f2788abe8f1cc3f669/data/cleaned%20workouts.csv
+sd,date_only,Weight_kg,0b215220260a9dd1c92872d04576aca372d3521ba58f662c80ce7b782d757f16,https://raw.githubusercontent.com/sdiggens/strength-analysis-dashboard/e88e7a8c0973bad5086acc75556b2d4de7fb46b2/lifts.csv

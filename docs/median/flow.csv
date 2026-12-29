@@ -1,0 +1,4 @@
+source,rows,rated_sets,warmups,blocks,ambiguous,only_warmups,invalid_first,usable,rated_first
+sh,2104,2004,126,744,0,0,98,646,634
+wg,10167,145,0,3735,5,0,0,3730,41
+sd,888,888,0,296,3,0,0,293,293
