@@ -73,7 +73,7 @@ Status checked against the code and docs on 2026-12-29. The original item wordin
 - [x] Publish scientific methodology and citations. Evidence: [modelling](research/phase-05-modelling.md) and [evidence ledger](research/audit/evidence.md), in the public repository.
 - [x] Publish reproducible benchmarks and limitations. Evidence: [longitudinal](longitudinal/README.md), [replication](replication/README.md), [personal](personal/README.md) and [median](median/README.md) reports with aggregate results.
 - [ ] Audit dependency, asset and dataset licences. Remaining: [sources](research/phase-04-open-source.md) and [assets](../prototype/static/credits.txt) are recorded. The redistribution review is still required before release.
-- [ ] Set up automated tests and release workflow. Remaining: tests run by hand. No CI or release workflow.
+- [ ] Set up automated tests and release workflow. Remaining: [tests run on GitHub](../.github/workflows/tests.yml) for every push and pull request. There is no release workflow.
 - [ ] Build public demo with non-personal sample data. Remaining: the synthetic demo runs locally only.
 - [ ] Prepare README, contribution guide and issues. Remaining: the README exists. No contribution guide or prepared issues.
 - [ ] Release initial version after validation gates. Remaining: prospective validation and the licence are outstanding.
