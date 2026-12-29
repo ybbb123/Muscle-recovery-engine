@@ -42,7 +42,7 @@ Values are MAE in reps. Lower is better. The first two rows are baselines. Every
 | + both set and volume windows | 1.915 | 1.200 |
 | + same set and volume inputs under fixed 84 h spacing | 1.916 | 1.216 |
 
-**A competing personal baseline did slightly better.** Taking the median of the three closest weights over the entire history scored 1.714 and 1.036. It beat the selected rule by 0.018 reps averaged equally across the two logs. Online selection also scored slightly better at 1.702 and 1.055. We kept the development winner to avoid selecting on the test outcomes. These two logs are now spent for confirmation. The full-history median deserves a fresh comparison.
+**A competing personal baseline did slightly better.** Taking the median of the three closest weights over the entire history scored 1.714 and 1.036. It beat the selected rule by 0.018 reps averaged equally across the two logs. Online selection also scored slightly better at 1.702 and 1.055. We kept the development winner to avoid selecting on the test outcomes. These two logs are now spent for confirmation. A [later comparison on two fresh timestamped logs with RPE](../median/README.md) found one loss and one tie for the full-history median.
 
 At unchanged weight after at most 72 hours, the selected rule missed by 2.286 reps on 14 Hevy forecasts and 0.333 on six Strong forecasts. Adding the gap yielded 2.421 and 0.365. These samples cannot resolve small effects. Most of the improvement over nearest load comes from changes in weight, where the selected rule scored 1.789 versus 1.902 and 1.205 versus 1.368. Repeating the same weight produces identical predictions under both rules.
 

@@ -1,6 +1,6 @@
 # Current local build
 
-Start with the [personal estimator and fresh tests](personal/README.md). Version 2 uses a load-based personal reference. There is no recovery adjustment. Reserve new lifters before reconsidering the full-history median or any recovery correction. The two additional logs are now development data only.
+Start with the [personal estimator and fresh tests](personal/README.md). Version 2 uses a load-based personal reference. There is no recovery adjustment. Read the [subsequent median comparison](median/README.md). Two new public logs with RPE and workout clocks produced one loss and one tie for the full-history median. Keep v2. Reserve fresh lifters with prospective effort targets for confirmation. All previously scored files, including the date-only comparison, are now development data only.
 
 The [external first-set tests](replication/README.md) describe the former matched learner, which lost to last comparable performance in a public failure-training log. The broader experimental extension also failed the baseline comparison. Preserve these results as negative evidence. The trial's clock is simulated and the extra logs lack reliable effort. These sources are spent for confirmatory testing.
 
