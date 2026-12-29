@@ -253,12 +253,18 @@ CONTRASTS = [
     ("every", "level+session+live", "b_repeat"),
     ("every", "level+session+live", "b_drop"),
 ]
+# Added after seeing the scores. Exploratory only.
+AFTERWARDS = [
+    ("every", "b_drop", "b_first"),
+    ("every", "b_drop", "b_place"),
+    ("every", "b_drop", "b_repeat"),
+]
 
 
-def compare(out, sources):
+def compare(out, sources, contrasts=CONTRASTS):
     """Equal-lifter differences, resampling whole workouts within each lifter."""
     records = []
-    for task, a, b in CONTRASTS:
+    for task, a, b in contrasts:
         for stratum, keep in STRATA.items():
             if task == "first" and stratum == "later":
                 continue
@@ -311,6 +317,27 @@ def scores(out):
     return records
 
 
+def repeats(data):
+    """How often do reps stay identical when a set repeats the previous load?"""
+    records = []
+    for source, rows in data.items():
+        pairs = [r for r in rows if r["k"] and abs(r["prev_load"] - 1) < 1e-7]
+        if not pairs:
+            continue
+        change = [r["y"] - r["prev_reps"] for r in pairs]
+        second = [c for c, r in zip(change, pairs) if r["k"] == 1]
+        records.append(
+            {
+                "source": source,
+                "pairs": len(pairs),
+                "identical": float(np.mean([c == 0 for c in change])),
+                "mean_change": float(np.mean(change)),
+                "first_to_second": float(np.mean(second)),
+            }
+        )
+    return records
+
+
 def main():
     p = argparse.ArgumentParser()
     p.add_argument("data", type=Path)
@@ -327,6 +354,8 @@ def main():
     out = errors(data)
     write(a.out / "scores.csv", scores(out))
     write(a.out / "contrasts.csv", compare(out, list(data)))
+    write(a.out / "exploratory.csv", compare(out, list(data), AFTERWARDS))
+    write(a.out / "repeats.csv", repeats(data))
 
 
 if __name__ == "__main__":

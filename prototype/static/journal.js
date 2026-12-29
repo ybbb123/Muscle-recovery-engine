@@ -38,6 +38,7 @@ export function save(s, session, now = Date.now()) {
       for (const r of i.sets) {
         if (r.load != null) number(r.load);
         if (r.rir != null) number(r.rir, 0, 10);
+        if (r.rest != null) number(r.rest, 0, 7200);
         if ((r.reps == null) === (r.seconds == null))
           throw Error("Supply reps or duration for each set.");
         number(r.reps ?? r.seconds, 0, 100000, true);

@@ -5,7 +5,7 @@ import { local, mean, median, predict } from "./personal.js";
 export const hour = 3600000;
 export const model = "personal-load-v2";
 
-function snapshot(state, now) {
+export function snapshot(state, now) {
   const sessions = state.sessions
     .map((h) => h.findLast((r) => r.saved <= now))
     .filter(Boolean)

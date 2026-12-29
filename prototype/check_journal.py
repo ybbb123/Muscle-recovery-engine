@@ -195,6 +195,15 @@ with sync_playwright() as pw:
     expect(page.locator(".prediction")).to_contain_text("Range pending")
     page.reload()
     expect(page.locator(".footnote")).to_contain_text("12 first sets")
+    # Adding a set shows the expected reps and leaves rest optional.
+    go("Training log")
+    page.get_by_role("button", name="Edit", exact=True).nth(1).click()
+    click("＋ Set")
+    expect(page.get_by_text("Expect about 8 reps.")).to_be_visible()
+    expect(page.get_by_label("Rest (min)")).to_have_value("")
+    fits()
+    page.screenshot(path=OUT / "next-set.png")
+    click("Close")
     assert not errors, errors
     print("journal passed")
     browser.close()

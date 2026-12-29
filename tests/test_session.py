@@ -61,6 +61,27 @@ class SessionTests(unittest.TestCase):
             [session.predict([tuple(s) for s in h], w) for h, w in cases],
         )
 
+    def test_later_sets_match_the_app(self):
+        log = lifter(3, 40)
+        press = [[{"load": w, "y": y} for w, y in b[0][2]] for _, b in log]
+        rows = [r for r in session.replay(log) if r["overlap_sets"] == 0 and r["k"]]
+        cases = [(press[: r["day"]], press[r["day"]][: r["k"]], 60) for r in rows]
+        code = (
+            "import {nextSet} from './prototype/static/session.js';"
+            f"const c={json.dumps(cases)};"
+            "console.log(JSON.stringify(c.map(a=>nextSet(...a).estimate)))"
+        )
+        js = subprocess.run(
+            ["node", "--input-type=module", "-"],
+            input=code,
+            cwd=ROOT,
+            capture_output=True,
+            text=True,
+            check=True,
+        )
+        self.assertGreater(len(rows), 50)
+        self.assertEqual(json.loads(js.stdout), [r["b_drop"] for r in rows])
+
     def test_rows_never_see_their_own_or_later_results(self):
         log = lifter(1)
         rows = session.replay(log)
