@@ -12,6 +12,10 @@ The aim is to build on sports science models and keep only what predicts real wo
 
 The [personal load baseline](docs/personal/README.md) predicts the previous result when weight repeats. When the load changes, it takes the median reps from the three closest weights in the last six comparable first sets. None of 26 recovery corrections passed the first comparison screen on two additional public logs. Neither log recorded usable effort. On [two further logs with timestamps and set RPE](docs/median/README.md), searching the full history for the closest three loads raised mean absolute error from 0.823 to 0.875 reps across 394 rated forecasts with equal weight per lifter. We kept v2. A [second comparison on 877 rated targets](docs/median/extension/README.md) found a 0.005-rep advantage for full history that reversed when earlier unrated visits were restored. A [load eligibility audit](docs/median/support/README.md) found two ties and two losses for the challenger within the previous load range on the four main logs. No file verifies pre-set effort targets.
 
+## Next-set forecast
+
+After the first set, Forma expects the last set's reps less your usual drop. On later sets in [five public logs](docs/session/README.md) this missed by 1.22 reps on average, against 2.29 for the first-set rule. The finding is exploratory and needs new lifters to confirm. Models with recovery inputs did not help. The [engine plan](docs/engine-plan.md) sets out what comes next.
+
 ## Earlier longitudinal benchmarks
 
 **[Independent first-set tests](docs/replication/README.md) found no reliable recovery advantage.** In a timestamped failure-training log, the former matched learner missed by 4.30 reps on average versus 0.89 for the last comparable result. A separate 16-person leg-press trial recorded RIR but lacked actual elapsed times. The short-gap logs lacked consistent effort ratings. Treat the rep estimator and map as experimental.

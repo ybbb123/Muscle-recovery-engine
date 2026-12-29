@@ -19,7 +19,7 @@ Build a scientifically defensible, open-source muscle recovery prediction and si
 - Do not commit credentials, personal workout records, restricted raw datasets or unlicensed assets. Verify permissions and integration terms. Do not contact study authors, purchase assets, change repository visibility or select a final licence without approval.
 
 ## Current assignment
-Phase 8: prepare the prospective validation study. Chosen by the project owner on 2026-12-29. Start from the draft protocol in docs/pilot/protocol.md. This covers preparation only. Do not recruit people or collect their data without the owner's approval and the consent and privacy review the protocol requires.
+Perfect the recovery prediction engine before building the product. Chosen by the project owner on 2026-12-29, replacing study preparation as the main work. Follow docs/engine-plan.md. The next step is stage 2, the rest-aware fatigue model. The draft study protocol in docs/pilot/protocol.md stays a proposal. Do not recruit people or collect their data without the owner's approval and the consent and privacy review the protocol requires.
 
 Phase 3 research is complete, with empirical validation pending. ROADMAP.md gives the status of every phase, docs/project-checklist.md lists open items, and docs/codex-handoff.md describes the current build and the limits on further model tests. Its Phase 3 brief is archived.
 

@@ -2,6 +2,7 @@ import { benchmark } from "./evidence.js";
 import { player } from "./motion.js";
 import { studio } from "./studio.js";
 import { demo as sample } from "./fixture.js";
+import { follow } from "./session.js";
 import { learn } from "./twin.js";
 import { atlas, anatomy } from "./atlas.js";
 import { recency } from "./coverage.js";
@@ -748,6 +749,28 @@ function edit(draft) {
             reason: reason.value,
           }),
         );
+        if (j) {
+          // Seconds of rest. No forecast uses this yet, see docs/session.
+          const rest = input(
+            b,
+            "Rest (min)",
+            r.rest == null ? null : r.rest / 60,
+            "number",
+          );
+          reads.push(() => {
+            const minutes = numberValue(rest);
+            r.rest = minutes == null ? null : Math.round(minutes * 60);
+          });
+        }
+        const next = r.reps == null && j ? follow(state, draft, i, j) : null;
+        if (next)
+          note(
+            part,
+            "Expect about " +
+              Math.round(next.estimate) +
+              " reps" +
+              (next.change < 0 ? ", allowing for your usual drop." : "."),
+          );
         if (i.sets.length > 1)
           button(
             b,
@@ -763,6 +786,7 @@ function edit(draft) {
             ...i.sets.at(-1),
             reps: null,
             seconds: null,
+            rest: null,
             asked: false,
             reason: "unknown",
           }),
