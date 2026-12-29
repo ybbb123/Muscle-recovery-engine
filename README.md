@@ -6,7 +6,7 @@ An open-source, science-driven, self-learning muscle recovery simulation engine 
 
 A personalised physiological digital twin that forecasts exercise-specific performance recovery, infers muscle-specific readiness with uncertainty, learns from longitudinal feedback, and simulates hypothetical workouts. The eventual experience includes an interactive anatomical recovery map and animated exercise demonstrations with dynamically highlighted muscles.
 
-Inspired by MiroFish's simulation approach, not its social-agent physiology. Scientific validity, reproducibility and measurable predictive improvement are the priorities. This is not a clinically validated system or a literal measurement of muscle recovery.
+The aim is to build on sports science models and keep only what predicts real workouts better than simple baselines. Scientific validity, reproducibility and measurable predictive improvement are the priorities. This is not a clinically validated system or a literal measurement of muscle recovery.
 
 ## Current first-set estimator
 

@@ -24,7 +24,7 @@ Read the [Phase 7 implementation and verification record](phase-07-engine.md), [
 
 ## Archived Phase 3 brief
 
-We are creating an open-source, research-driven, self-learning muscle recovery simulation engine: a personalised physiological digital twin for resistance training, inspired by MiroFish's simulation approach. It should predict measurable exercise performance, infer muscle-specific readiness with uncertainty, learn from longitudinal observations and simulate hypothetical workouts. It is not a generic fitness tracker or an arbitrary recovery timer.
+We are creating an open-source, research-driven, self-learning muscle recovery simulation engine: a personalised physiological digital twin for resistance training, to be built on sports science models and tested against real workouts. It should predict measurable exercise performance, infer muscle-specific readiness with uncertainty, learn from longitudinal observations and simulate hypothetical workouts. It is not a generic fitness tracker or an arbitrary recovery timer.
 
 Read the [scientific foundation](research/phase-01-scientific-foundation.md) and [dataset and recovery parameter research](research/phase-02-datasets-and-recovery-parameters.md). Both are preliminary research snapshots, not validated specifications. The major remaining scientific challenge is usable individual-level data and identifiability of muscle states.
 
