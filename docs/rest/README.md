@@ -4,6 +4,8 @@
 
 **No, not for new lifters straight away.** Rates learned from one bench press study did not carry over reliably to other groups. That planned test failed.
 
+**Update.** Fitted to 18 studies instead of one, the model [now carries over to labs it has not seen](../pooled/README.md).
+
 These are averages of small groups in a lab, not forecasts for single people. The app does not use this model yet.
 
 [Plan](protocol.md) · [Study averages](studies.csv) · [Every forecast](forecasts.csv) · [Results by study](summary.csv) · [Fitted rates](rates.csv) · [Model](../../prototype/static/fatigue.js) · [Test code](../../experiments/rest.mjs)

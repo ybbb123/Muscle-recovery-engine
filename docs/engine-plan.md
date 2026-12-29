@@ -8,21 +8,23 @@ Proposed on 29 December 2026, after the project owner asked to perfect the recov
 2. **Between days, no recovery effect has been found** in any public log here, after [26 hand-built adjustments](personal/README.md) and the new learned models.
 3. **The public logs cannot settle it.** They lack rest times, most lack effort, and lifters who stop at a planned number hide their fatigue.
 
-The limit is now the data, not the model. More modelling on the same logs is unlikely to help.
+4. **Published experiments go further than logs.** Pooling [18 studies](pooled/README.md) gives forecasts for lifters with no history, and shows how recovery differs between usual and unfamiliar training.
+
+The owner has no lifters' data to give, so published studies are the main source. More modelling on the same public logs is unlikely to help.
 
 ## Stages
 
 | Stage | What it delivers | Finished when | Needs the owner |
 |---|---|---|---|
 | 1. Within-workout forecast | Expected reps for each next set, and a place to log rest | In the app and matching the benchmark code | No. Built |
-| 2. Rest-aware fatigue model | A published fatigue and rest model fitted to each lifter, compared with the usual-drop rule | It runs on logged rest and effort, and is tested on synthetic workouts with known answers | No. [Built and tested](rest/README.md), not yet in the app |
-| 3. The right data | Sets with rest, effort, and an occasional all-out set at a fixed load after different gaps | Enough forecasts per lifter to tell a 0.1 rep difference from noise | **Yes.** Whose data, and consent |
-| 4. Between-day recovery | The same model extended across days and shared muscles | It beats the personal baseline and a shuffled-time control on lifters it has never seen | **Yes.** Any study with people |
+| 2. Rest-aware fatigue model | A published fatigue and rest model, fitted to every usable study | It beats simple rules on labs it has never seen | No. [Passed](pooled/README.md), not yet in the app |
+| 3. Put it in the app | First-session forecasts from the pooled rates, then a blend of the model and the lifter's usual drop | The app matches the tested code and shows honest error ranges | No |
+| 4. Between-day recovery | The same model extended across days and shared muscles | It beats "fully recovered" on lifters it has never seen. [First screen](pooled/README.md#recovery-between-days): yes after unfamiliar exercise, not shown for usual training | **Yes.** Any study with people |
 | 5. Product | Accounts, sync, real imports, and a recovery map backed by stage 4 | Stage 4 passes, or the owner accepts a product without recovery claims | **Yes** |
 
 **Bar for every model.** Rules fixed before scoring, lifters it has never seen, at least 0.05 reps better than the best simple rule, an interval that excludes zero, and a benefit for nearly every lifter. For recovery inputs, beating shuffled times is also required.
 
-**The owner could start stage 3 alone.** One person logging rest, effort and a weekly all-out set tests the logging and the model's behaviour. It cannot show that the model works for others.
+**Where new accuracy can come from.** More studies with one row per person, and the app's own logs once people use it with their consent. No lifter data is expected before then.
 
 ## Sports science models considered
 

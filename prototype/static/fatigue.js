@@ -11,6 +11,17 @@ export const EPLEY = 30; // reps lost per unit of capacity, 1RM = load (1 + reps
 // Per-second recovery rates at rest, and the slow share of new fatigue.
 export const published = { fast: 15 * 0.00091, slow: 0, share: 0 };
 
+// Fitted to 18 published studies, for lifters with no history: docs/pooled/README.md.
+const halves = (fast, slow, share) => ({
+  fast: Math.LN2 / (60 * fast),
+  slow: Math.LN2 / (60 * slow),
+  share,
+});
+export const pooled = {
+  upper: halves(0.25 * 32 ** 0.1, 10, 0.45),
+  lower: halves(0.25 * 32 ** 0.15, 10, 0.25),
+};
+
 export const oneRep = (load, reps) => load * (1 + reps / EPLEY);
 export const fresh = () => ({ fast: 0, slow: 0 });
 
