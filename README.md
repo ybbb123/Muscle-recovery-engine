@@ -1,6 +1,6 @@
 # Muscle Recovery Engine
 
-An open-source, science-driven, self-learning muscle recovery simulation engine for resistance training (in research and development; licence not yet selected).
+An open-source, science-driven, self-learning muscle recovery simulation engine for resistance training (in research and development).
 
 ## Vision
 
@@ -90,10 +90,12 @@ Forma is a local research build. Its everyday endpoint is a comparable first wor
 
 Earlier benchmarks cover 53 people across three recovery studies and a separate 26-person study of repeated sets. The fit20 analysis adds routine supervised machine training. General gym accuracy remains unverified. Report exercise involvement separately from measured performance. Individual muscle recovery percentages remain unsupported.
 
-Prospective validation, production deployment, live integrations and final licence selection remain open. Prior research and proposed equations are starting points to independently verify, not fixed specifications.
+Prospective validation, production deployment and live integrations remain open. Prior research and proposed equations are starting points to independently verify, not fixed specifications.
 
 ## Development
 
 Choose the simplest credible technical approach based on evidence and experiments. Maintain provenance for data, code and assets, compare against simple baselines, and explicitly report uncertainties and limitations. Keep credentials and personal or restricted data out of version control.
 
-The repository is public, but it has no licence yet. The intention is to release it as open source after the licence and validation review.
+## Licence
+
+The code is licensed under the [GNU Affero General Public License v3.0](LICENSE) (`AGPL-3.0-only`). The project's own documentation uses [CC BY 4.0](LICENSES/CC-BY-4.0.txt). Third-party media, fonts and data keep their own terms. [LICENSING.md](LICENSING.md) lists what each licence covers.
