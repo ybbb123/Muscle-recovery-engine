@@ -19,4 +19,8 @@ Build a scientifically defensible, open-source muscle recovery prediction and si
 - Do not commit credentials, personal workout records, restricted raw datasets or unlicensed assets. Verify permissions and integration terms. Do not contact study authors, purchase assets, change repository visibility or select a final licence without approval.
 
 ## Current assignment
-Phase 3: exercise-to-muscle biomechanics and load mapping, including anatomical exercise demonstrations. See docs/codex-handoff.md for the brief. Phase 2 data acquisition may proceed separately when requested. No final architecture or software dependencies have been chosen.
+None is set. Ask the project owner what to work on before starting new phase work, and record their answer here.
+
+Phase 3 research is complete, with empirical validation pending. ROADMAP.md gives the status of every phase, docs/project-checklist.md lists open items, and docs/codex-handoff.md describes the current build and the limits on further model tests. Its Phase 3 brief is archived.
+
+A Python reference engine and a local browser app exist. Read docs/technical-specification.md before changing their design. Production architecture and the project licence are not settled. Phase 2 data acquisition may proceed separately when requested.
