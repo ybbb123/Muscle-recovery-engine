@@ -8,9 +8,9 @@ Bundled artwork · [Phone screenshot](atlas-phone.png) · [Desktop screenshot](a
 
 ## Design direction · provisional
 
-The project uses its own [front](../../prototype/static/anterior.png) and [back](../../prototype/static/posterior.png) illustrations. Each is 887 × 1774 pixels. The paired chart uses a 1774 × 1774 SVG coordinate system. Each view has its own locally defined contours, with the back view offset by 887 pixels. The source illustrations stay grayscale. The SVG paths provide all live colour, selection and hit testing.
+The project uses its own [front](../../prototype/static/anterior.webp) and [back](../../prototype/static/posterior.webp) illustrations. Each fills an 887 × 1774 frame. The paired chart uses a 1774 × 1774 SVG coordinate system. Each view has its own locally defined contours, with the back view offset by 887 pixels. The source illustrations stay grayscale. The SVG paths provide all live colour, selection and hit testing.
 
-OpenAI Image Generation produced the front drawing from a written description and the back drawing from that new front drawing. The supplied example informed the posture, fibre detail and overall style only. No reference screenshot is loaded or packaged. The figures are original interpretations with approximate surface anatomy. Independent anatomical review is pending.
+Both views are Blender renders of one 3D figure, adapted from the CC BY 4.0 Tenset and BodyParts3D body described in the [credits](../../prototype/static/credits.txt). They replace the earlier generated drawings, whose style followed a private reference picture. No generated image, reference screenshot or earlier drawing was an input. The [artwork scripts](../../prototype/artwork/README.md) reproduce the renders and the contours. Surface anatomy is approximate. Independent anatomical review is pending.
 
 ## Chart research and design decisions
 
@@ -31,7 +31,7 @@ The counts use all logged first working sets. A single press can appear once eac
 
 ## Illustration and interaction
 
-The [SVG contours](../../prototype/static/atlas.js) follow the original artwork. Each of 23 groups has its own ID and can be selected on the figure or from the list. There are 52 paths including left and right halves and multiple views. A group's paths share one display state. The rest of the body remains uncoloured where there is no path. Boundaries are approximate, especially around overlapping muscles. Independent anatomy review is pending.
+The [SVG contours](../../prototype/static/atlas.js) are traced from region renders of the same figure, so they line up with the artwork. Each of 23 groups has its own ID and can be selected on the figure or from the list. There are 52 paths including left and right halves and multiple views. A group's paths share one display state. The rest of the body remains uncoloured where there is no path. Boundaries are approximate, especially around overlapping muscles. Independent anatomy review is pending.
 
 Only chest, anterior deltoids and triceps have pilot workout mappings. The remaining groups are available for exploration. **Preview colours** lets you combine any groups, change their colours independently and clear them without writing workout data. Preview state is temporary. Returning to the log restores the data-driven map.
 

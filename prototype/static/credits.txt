@@ -1,8 +1,13 @@
 Illustrated muscle coverage chart
-anterior.png and posterior.png · 887 × 1774 pixels each
-Original illustrations generated for this project with OpenAI Image Generation.
-The anterior drawing served as the visual input for the posterior drawing.
-Custom SVG contours and colour overlays in atlas.js. Independent anatomy review pending.
+anterior.webp and posterior.webp
+New renders made for this project in Blender Cycles, December 2026. Scripts in prototype/artwork.
+Adapted from the Tenset body mesh, muscle regions, relief and fibre maps, which derive from
+MakeHuman and BodyParts3D as credited below. Licensed under CC BY 4.0.
+Changes: lowered the arms, removed the hair and shorts, deepened the muscle relief, added seams
+between muscle heads, new materials, lighting and cameras.
+No generated image, reference screenshot or earlier project drawing was used as an input.
+The contours in atlas.js are traced from region renders of the same figure.
+Independent anatomy review pending.
 
 Exercise catalogue and 3D studies
 Catalogue names, aliases, equipment and units selected from the pinned Tenset snapshot.

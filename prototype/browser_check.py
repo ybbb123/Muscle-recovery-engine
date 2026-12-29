@@ -22,7 +22,7 @@ with sync_playwright() as pw:
     OUT.mkdir(parents=True, exist_ok=True)
     assert atlas.locator("image").evaluate_all(
         "list=>list.map(img=>img.getAttribute('href'))"
-    ) == ["/anterior.png", "/posterior.png"]
+    ) == ["/anterior.webp", "/posterior.webp"]
     width = height = 1774
     for group, role in [
         ("pectoralis_major", "primary"),
@@ -52,11 +52,11 @@ with sync_playwright() as pw:
     print(f"{len(targets)} contour hits across 23 groups")
     box = atlas.bounding_box()
     points = [
-        (363, 404, "Chest"),
-        (631, 391, "Front delt"),
-        (1104, 475, "Triceps"),
-        (1458, 980, "Hamstrings"),
-        (524, 414, "Chest"),
+        (358, 377, "Chest"),
+        (652, 377, "Front delt"),
+        (1055, 546, "Triceps"),
+        (1205, 1055, "Hamstrings"),
+        (546, 377, "Chest"),
     ]
     for x, y, region in points:
         p.mouse.click(
