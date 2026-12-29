@@ -18,3 +18,7 @@ Probe the incremental value of one additional input at a time on top of that rid
 ## Decision
 
 Report participant-averaged MAE in reps and paired differences (candidate minus reference). Average within participant over eligible outcomes first. Resample whole participants 20,000 times, seed 7103, with paired percentile 95% intervals and two-sided exact sign tests excluding ties. Use the existing inference implementation. For the two primary tests require p below 0.025 each, upper limits below zero, improvement of at least 0.05 reps against v2 and the best simple rule, gains for at least 90% of people and no regression on represented load strata. Both studies must pass. Other contrasts are descriptive, including comparisons against the best rule selected on each evaluation sample. Recovery inputs must additionally beat the matched regression, strongest simple rule and, for timing, the rotation control. No result from these studies alone permits a deployment or a clock-time claim. Require independent timestamped replication with known effort intent.
+
+## Data clarification before scoring
+
+During extraction, the generic 0–10 rating guard rejected a TRAD first-set RIR value of 70. RIR and RPE have different units. Retain the recorded row for the primary reps endpoint as planned. Treat that implausible predictor as unavailable for the next visit's lagged RIR probe, without skipping backward to another visit. Also repeat the primary analysis with that row removed. The zero-RIR sensitivity is unchanged. No errors had been computed when this was found.
