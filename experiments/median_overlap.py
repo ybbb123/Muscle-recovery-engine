@@ -45,6 +45,7 @@ def audit(fresh, previous, extension=None):
     check_manifest(DOC, fresh, seen)
     if extension is not None:
         check_manifest(DOC / "extension", extension, seen)
+    return seen
 
 
 def check_manifest(doc, fresh, seen):
