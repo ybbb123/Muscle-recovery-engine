@@ -13,6 +13,8 @@
 5. For an independent later check, use **Details → Lock a forecast** before warm-up. **Model** shows the lock. Log the planned workout within one hour on either side of its start, or mark it skipped. Only the first eligible new manual entry in the window is evaluated. Changes in setup, effort and capped attempts stay separate. Revisions preserve issued values and exclude affected scores. Deleting a source removes dependent locks. A lock beyond 72 hours saves only the matched median.
 6. Use **Settings** to back up, restore or erase the current journal. The app saves unencrypted browser-local data under the loopback origin, with a 3.9 MB journal limit. Backups contain personal data. Store privately. There is no cloud sync, cross-device recovery or production identity system. Browser clocks, backfills and editable backups make this a personal experiment. The Hevy example is simulated. Do not use it as a live importer.
 
+7. While logging, choose **＋ Set** to see the expected reps for the next set. It appears after six comparable workouts and uses your [usual drop](../session/README.md) from the last set. **Rest (min)** is optional and does not change the forecast yet.
+
 ## What changed and why
 
 The [browser and Node estimator](../../prototype/static/twin.js) uses the [same personal rule](../../prototype/static/personal.js) as the public benchmark. The old regression remains available for reproducing the [independent first-set tests](../replication/README.md). The [Python engine](../phase-07-engine.md) is separate.

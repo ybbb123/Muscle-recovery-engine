@@ -1,12 +1,12 @@
 # Muscle Recovery Engine
 
-An open-source, science-driven, self-learning muscle recovery simulation engine for resistance training (in research and development; licence not yet selected).
+An open-source, science-driven, self-learning muscle recovery simulation engine for resistance training (in research and development).
 
 ## Vision
 
 A personalised physiological digital twin that forecasts exercise-specific performance recovery, infers muscle-specific readiness with uncertainty, learns from longitudinal feedback, and simulates hypothetical workouts. The eventual experience includes an interactive anatomical recovery map and animated exercise demonstrations with dynamically highlighted muscles.
 
-Inspired by MiroFish's simulation approach, not its social-agent physiology. Scientific validity, reproducibility and measurable predictive improvement are the priorities. This is not a clinically validated system or a literal measurement of muscle recovery.
+The aim is to build on sports science models and keep only what predicts real workouts better than simple baselines. Scientific validity, reproducibility and measurable predictive improvement are the priorities. This is not a clinically validated system or a literal measurement of muscle recovery.
 
 ## Current first-set estimator
 
@@ -14,6 +14,10 @@ The [personal load baseline](docs/personal/README.md) repeats the last result at
 
 - **Timestamped logs.** The [first comparison](docs/median/README.md) and [replication](docs/median/extension/README.md) found no reliable advantage from searching the full history. Within the [previous load range](docs/median/support/README.md), the challenger tied twice and lost twice across four main logs. These files lack verified prospective effort targets.
 - **Controlled training.** In [950 forecasts across 34 participants](docs/median/controlled/README.md), the full-history rule gained 0.025 reps on average, with uncertainty spanning both harm and benefit. Pre-training recovery ratings and soreness added no predictive benefit to a personal load-and-session regression. The study recorded visit order only.
+
+## Next-set forecast
+
+After the first set, Forma expects the last set's reps less your usual drop. On later sets in [five public logs](docs/session/README.md) this missed by 1.22 reps on average, against 2.29 for the first-set rule. The finding is exploratory and needs new lifters to confirm. Models with recovery inputs did not help. The [engine plan](docs/engine-plan.md) sets out what comes next.
 
 ## Earlier longitudinal benchmarks
 
@@ -93,10 +97,12 @@ Forma is a local research build. Its everyday endpoint is a comparable first wor
 
 Earlier benchmarks cover 53 people across three recovery studies and a separate 26-person study of repeated sets. The fit20 analysis adds routine supervised machine training. General gym accuracy remains unverified. Report exercise involvement separately from measured performance. Individual muscle recovery percentages remain unsupported.
 
-Prospective validation, production deployment, live integrations and final licence selection remain open. Prior research and proposed equations are starting points to independently verify, not fixed specifications.
+Prospective validation, production deployment and live integrations remain open. Prior research and proposed equations are starting points to independently verify, not fixed specifications.
 
 ## Development
 
 Choose the simplest credible technical approach based on evidence and experiments. Maintain provenance for data, code and assets, compare against simple baselines, and explicitly report uncertainties and limitations. Keep credentials and personal or restricted data out of version control.
 
-The repository is public, but it has no licence yet. The intention is to release it as open source after the licence and validation review.
+## Licence
+
+The code is licensed under the [GNU Affero General Public License v3.0](LICENSE) (`AGPL-3.0-only`). The project's own documentation uses [CC BY 4.0](LICENSES/CC-BY-4.0.txt). Third-party media, fonts and data keep their own terms. [LICENSING.md](LICENSING.md) lists what each licence covers.

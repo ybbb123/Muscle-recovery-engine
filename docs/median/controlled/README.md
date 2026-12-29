@@ -28,7 +28,7 @@ Separate histories for every person and limb. Forecast after six usable earlier 
 | FIX | 475 | 2.022 | 1.951 | −0.071 [−0.191, +0.064] |
 | AUTO | 475 | 1.917 | 1.939 | +0.022 [−0.088, +0.137] |
 
-MAE is mean absolute error. Compute each participant's average over their eligible outcomes, then weight participants equally. Differences are challenger minus reference, computed before rounding. Whole-person percentile bootstrap, 20,000 paired draws with seed 7103. Both arms stay together. The challenger won for 17 participants, tied for three and lost for 14. The two-sided exact sign test excluding ties gave p = 0.720. Signed errors (forecast minus observation) averaged −0.417 for v2 and −0.361 for the challenger. Both criteria in the primary protocol failed. Secondary groups overlap and their intervals are descriptive.
+MAE is mean absolute error. Compute each participant's average over their eligible outcomes, then weight participants equally. Differences are challenger minus reference, computed before rounding. Whole-person percentile bootstrap, 20,000 paired draws with seed 7103. Both arms stay together. The challenger won for 17 participants, tied for three and lost for 14. The two-sided exact sign test excluding ties gave p = 0.720. Signed errors (forecast minus observation) averaged −0.417 for v2 and −0.361 for the challenger. Both criteria in the primary protocol failed. The observed 0.025-rep gain also falls below the [engine plan](../../engine-plan.md) threshold of 0.05 reps. No shuffled-time test is possible without clock times. Secondary groups overlap and their intervals are descriptive.
 
 The nearest single load scored 2.119, the expanding personal median 2.282, the first-six median 2.370, constant ten 2.689 and last result 3.512. The [original comparison](../README.md) favoured a different control in one sparse log. A predictor's ranking can depend strongly on the loading protocol.
 
@@ -72,7 +72,9 @@ mkdir -p "$D"
 tail -n +2 "$O/sources.csv" | while IFS=, read -r id url sha; do
   curl -fsSL "$url" -o "$D/$id.xlsx"
 done
-shasum -a 256 -c "$O/plan.sha256"
+# Use the original twin.js snapshot. A concurrent update exported snapshot() for later sets.
+git show ce09e72:prototype/static/twin.js > "$D/twin-frozen.js"
+sed "s@prototype/static/twin.js@$D/twin-frozen.js@" "$O/plan.sha256" | shasum -a 256 -c -
 python -m experiments.controlled "$D" "$D/replay"
 for name in comparison flow ratings; do cmp "$D/replay/$name.csv" "$O/$name.csv"; done
 python -m unittest tests.test_controlled
