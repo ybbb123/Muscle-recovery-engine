@@ -15,7 +15,7 @@ The limit is now the data, not the model. More modelling on the same logs is unl
 | Stage | What it delivers | Finished when | Needs the owner |
 |---|---|---|---|
 | 1. Within-workout forecast | Expected reps for each next set, and a place to log rest | In the app and matching the benchmark code | No. Built |
-| 2. Rest-aware fatigue model | A published fatigue and rest model fitted to each lifter, compared with the usual-drop rule | It runs on logged rest and effort, and is tested on synthetic workouts with known answers | No |
+| 2. Rest-aware fatigue model | A published fatigue and rest model fitted to each lifter, compared with the usual-drop rule | It runs on logged rest and effort, and is tested on synthetic workouts with known answers | No. [Built and tested](rest/README.md), not yet in the app |
 | 3. The right data | Sets with rest, effort, and an occasional all-out set at a fixed load after different gaps | Enough forecasts per lifter to tell a 0.1 rep difference from noise | **Yes.** Whose data, and consent |
 | 4. Between-day recovery | The same model extended across days and shared muscles | It beats the personal baseline and a shuffled-time control on lifters it has never seen | **Yes.** Any study with people |
 | 5. Product | Accounts, sync, real imports, and a recovery map backed by stage 4 | Stage 4 passes, or the owner accepts a product without recovery claims | **Yes** |
