@@ -23,4 +23,4 @@ Phase 8: prepare the prospective validation study. Chosen by the project owner o
 
 Phase 3 research is complete, with empirical validation pending. ROADMAP.md gives the status of every phase, docs/project-checklist.md lists open items, and docs/codex-handoff.md describes the current build and the limits on further model tests. Its Phase 3 brief is archived.
 
-A Python reference engine and a local browser app exist. Read docs/technical-specification.md before changing their design. Production architecture and the project licence are not settled. Phase 2 data acquisition may proceed separately when requested.
+A Python reference engine and a local browser app exist. Read docs/technical-specification.md before changing their design. Production architecture is not settled. The code is AGPL-3.0-only, and LICENSING.md lists what each licence covers. Phase 2 data acquisition may proceed separately when requested.
