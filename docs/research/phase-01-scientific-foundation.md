@@ -1,5 +1,7 @@
 # Phase 1 — Scientific foundation
 
+**Audit update.** Read the [claim audit](audit/evidence.md) first. The equations, time constants and release thresholds below remain historical proposals.
+
 Imported from the [project Notion page](https://app.notion.com/p/437470d2ef498160bdb9e9e2c536604d) on 2026-12-15. Historical research snapshot; source claims, citations, reported values, licences and proposed equations must be independently checked before reuse. Raw dataset inspection and physiological validation are not established by this import.
 
 [Phase 2 — Datasets & recovery parameters](phase-02-datasets-and-recovery-parameters.md)

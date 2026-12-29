@@ -1,10 +1,34 @@
-# Codex handoff — Phase 3
+# Current local build
+
+Start with the [personal estimator and fresh tests](personal/README.md). Version 2 uses a load-based personal reference. There is no recovery adjustment. Reserve new lifters before reconsidering the full-history median or any recovery correction. The two additional logs are now development data only.
+
+The [external first-set tests](replication/README.md) describe the former matched learner, which lost to last comparable performance in a public failure-training log. The broader experimental extension also failed the baseline comparison. Preserve these results as negative evidence. The trial's clock is simulated and the extra logs lack reliable effort. These sources are spent for confirmatory testing.
+
+Read the [longitudinal benchmark](longitudinal/README.md) before changing the model. The research estimator forecasts supervised machine-set duration. Both fit20 evaluation cohorts have been scored. Reserve new data for any further confirmatory comparison. The existing rep estimator and muscle map have different endpoints.
+
+Read [Forma](studio/README.md) and the [prospective protocol](pilot/protocol.md). The root now serves a local experimental first-set learner, minute-refreshed map, simulator and exercise library. Never interpret linked-lift signals as individual tissue readiness. Recheck prospective accuracy and calibration with independent observations before making training claims. Keep the synthetic example, retrospective studies and personal logs separate.
+
+The older briefs below record earlier decisions and are retained for context.
+
+# Previous gym pilot
+
+Read the [journal guide and research report](pilot/README.md) first. The root route opens the full workout journal. The previous study remains at `/index.html` with independent storage. The newer catalogue roles are provisional movement hypotheses. Keep manual records local, Hevy simulated and recovery scores withheld until the separate evidence and permissions checks pass.
+
+# Phase 8A visual direction
+
+The [Phase 8A chart](phase-08a/README.md) uses the project's own high-resolution front and back illustrations. Keep the reference screenshot out of the app, exports and repository. Maintain independent SVG paths for the 23 muscle groups. Recheck both views and zoom after artwork changes. Only three groups have pilot exercise links. Keep exploratory colour previews separate from workout records and recovery estimates.
+
+# Codex handoff · after Phase 7
+
+Read the [Phase 7 implementation and verification record](phase-07-engine.md), [technical specification](technical-specification.md), [source audit](research/phase-04-open-source.md), [experiments](research/phase-05-modelling.md) and [Hevy constraints](spec/hevy.md) before future work. The [audit](research/audit/README.md) stops at Phase 6. Read the [everyday target and manual input cases](spec/prediction.md) for supported scenarios and unresolved product cases. Keep standardised tests available as a second path. The benchmark estimates are exploratory. Do not initialise a general gym model from them. Keep provider inputs outside the learner and withhold unsupported local scores. Production implementation, app registration, live integration and submission are separate tasks.
+
+## Archived Phase 3 brief
 
 We are creating an open-source, research-driven, self-learning muscle recovery simulation engine: a personalised physiological digital twin for resistance training, inspired by MiroFish's simulation approach. It should predict measurable exercise performance, infer muscle-specific readiness with uncertainty, learn from longitudinal observations and simulate hypothetical workouts. It is not a generic fitness tracker or an arbitrary recovery timer.
 
 Read the [scientific foundation](research/phase-01-scientific-foundation.md) and [dataset and recovery parameter research](research/phase-02-datasets-and-recovery-parameters.md). Both are preliminary research snapshots, not validated specifications. The major remaining scientific challenge is usable individual-level data and identifiability of muscle states.
 
-## Current task
+## Original task
 
 Conduct Phase 3: exercise-to-muscle biomechanics and load mapping. Investigate the best scientifically defensible way to estimate primary and secondary muscle involvement, exercise-specific loading, joint mechanics, exercise variations and individual variation. Determine how to translate these into uncertain muscle exposure inputs for a recovery model.
 

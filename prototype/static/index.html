@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Forma · Muscle coverage</title>
+    <link rel="stylesheet" href="/main.css" />
+  </head>
+  <body>
+    <header>
+      <strong><i>///</i> Forma</strong><span>Recovery study</span
+      ><button id="switch"></button>
+    </header>
+    <main>
+      <section class="visual">
+        <div class="heading">
+          <div>
+            <small id="mode"></small>
+            <h1>Muscle coverage</h1>
+          </div>
+
+          <select id="metric" aria-label="Colour by">
+            <option value="roles">Exercise role</option>
+            <option value="time">Last logged</option>
+          </select>
+          <button
+            id="zoom"
+            aria-label="Zoom to selected muscle"
+            aria-pressed="false"
+          >
+            ＋
+          </button>
+        </div>
+        <nav id="views" aria-label="Map view">
+          <button id="both">Both</button><button id="anterior">Front</button
+          ><button id="posterior">Back</button><button id="three">3D</button>
+        </nav>
+        <div id="plate">
+          <svg
+            id="atlas"
+            xmlns="http://www.w3.org/2000/svg"
+            viewBox="0 0 1774 1774"
+            aria-label="Front and back muscle illustration. Select muscles using the region buttons below."
+          >
+            <defs>
+              <clipPath id="crop">
+                <rect y="0" height="1774" width="1774" />
+              </clipPath>
+            </defs>
+            <g clip-path="url(#crop)">
+              <g id="frontArt">
+                <image href="/anterior.png" width="887" height="1774" />
+              </g>
+              <g id="backArt" transform="translate(887 0)">
+                <image href="/posterior.png" width="887" height="1774" />
+              </g>
+            </g>
+          </svg>
+          <div id="roles" class="legend" aria-label="Exercise roles">
+            <span data-role="primary">Primary</span>
+            <span data-role="secondary">Secondary</span>
+            <span data-role="mixed">Both roles</span>
+            <span data-role="none">No data</span>
+          </div>
+          <div
+            id="times"
+            class="legend"
+            aria-label="Elapsed time since most recent first set"
+            hidden
+          >
+            <span data-role="day">&lt;24h</span>
+            <span data-role="two">24–48h</span>
+            <span data-role="week">2–7d</span>
+            <span data-role="older">7d+</span>
+            <span data-role="none">No data</span>
+          </div>
+        </div>
+        <div id="legacy" hidden>
+          <button id="compare" disabled>Compare 3D styles</button>
+          <nav aria-label="Visual style" id="styles">
+            <button>Realistic</button><button>Minimal</button
+            ><button>Illustrated</button>
+          </nav>
+          <div class="stage">
+            <canvas
+              aria-label="Anatomical map. Use the region buttons below for text navigation."
+            ></canvas>
+
+            <div id="hint">Loading figure…</div>
+          </div>
+          <nav aria-label="View">
+            <button id="front">Turn to front</button
+            ><button id="back">Turn to back</button>
+          </nav>
+          <div class="legend">
+            <span>Selected</span><span>Logged work</span
+            ><span>No highlight</span>
+          </div>
+        </div>
+        <div id="readout" aria-live="polite"></div>
+      </section>
+      <section class="info">
+        <div class="heading">
+          <small id="summaryTitle">First sets by muscle</small
+          ><button id="quick">＋ First set</button>
+        </div>
+        <nav id="areas" aria-label="Logged muscle groups"></nav>
+        <div id="explore">
+          <div class="tools">
+            <select id="group" aria-label="Explore muscle groups"></select>
+            <button id="preview" aria-pressed="false">Preview colours</button>
+          </div>
+          <div id="palette" hidden>
+            <strong>Colour preview</strong>
+            <p>
+              Choose a muscle, then a role. These highlights stay separate from
+              your log.
+            </p>
+            <nav aria-label="Preview role">
+              <button data-role="primary">Primary</button>
+              <button data-role="secondary">Secondary</button>
+              <button data-role="mixed">Both roles</button>
+              <button data-role="none">Clear</button>
+            </nav>
+            <button id="resetPreview">Clear all</button>
+          </div>
+        </div>
+        <div class="panel" aria-live="polite">
+          <small id="label"></small>
+          <h2 id="area"></h2>
+          <p id="status"></p>
+          <div id="sets"></div>
+        </div>
+        <div id="duplicate"></div>
+        <button class="cta" id="log">＋ &nbsp; Log first set</button>
+        <button id="import">Try a duplicate import</button>
+        <details>
+          <summary>Session history</summary>
+          <div id="history"></div>
+        </details>
+        <details>
+          <summary>About this study</summary>
+          <p>
+            Each first set appears once per linked muscle group. The chart
+            covers the full log.
+            <span id="sourceNote"
+              >The illustration uses AI-generated study artwork with hand-traced
+              overlays.</span
+            >
+            Anatomical review is pending. Colour shows exercise roles. The
+            outline marks your selection. Only three muscle groups have exercise
+            links in this pilot. Forecasts describe comparable first sets. They
+            cannot tell you whether to train or rest.
+          </p>
+          <p>
+            Data stay in this browser profile. Use one tab on a private
+            computer. No tracker is connected.
+            <a href="/credits.txt">Anatomy credits</a>
+          </p>
+          <button id="clear">Reset current log</button>
+        </details>
+      </section>
+    </main>
+    <dialog id="gallery">
+      <small>Visual study · Identical workouts</small>
+      <h2>Compare anatomy</h2>
+      <div id="grid"></div>
+      <p>
+        Orange marks the selected region. Mint shows other logged work. Colours
+        do not measure recovery.
+      </p>
+      <button id="close">Return to map</button>
+    </dialog>
+    <dialog id="sheet">
+      <form id="entry">
+        <small id="step"></small>
+        <h2 id="title"></h2>
+        <label>Exercise<select name="move"></select></label>
+        <div class="pair">
+          <label
+            ><span id="basis"></span
+            ><input
+              name="kg"
+              type="number"
+              step="0.01"
+              min="0.01"
+              max="999"
+              required
+          /></label>
+          <label
+            >Reps in reserve<select name="rir">
+              <option value="">Unknown</option>
+            </select></label
+          >
+        </div>
+        <label id="timing"
+          >Session stage<select name="stage">
+            <option value="started">Already started · log only</option>
+            <option value="before">Before warm-up</option>
+          </select></label
+        >
+        <p id="note"></p>
+        <div id="outcome">
+          <label
+            >First working set · reps<input
+              name="reps"
+              type="number"
+              min="1"
+              max="200"
+              required
+          /></label>
+          <label
+            >Why did you stop?<select name="reason" required>
+              <option value="">Select reason</option>
+              <option value="target">Reached intended effort</option>
+              <option value="cap">Reached rep limit</option>
+              <option value="changed">Changed plan or unsure</option>
+              <option value="stop">Interrupted</option>
+            </select></label
+          >
+        </div>
+        <p id="error" role="alert"></p>
+        <button class="cta" id="save"></button
+        ><button type="button" id="cancel">Cancel</button>
+      </form>
+    </dialog>
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>

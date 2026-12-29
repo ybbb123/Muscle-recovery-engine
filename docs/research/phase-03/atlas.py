@@ -30,7 +30,14 @@ with table.open() as stream:
             assert element not in lookup and concept not in lookup.values()
             lookup[element] = concept
 assert set(lookup.values()) == targets.keys()
-elements.update(lookup)
+subset = "--targets-only" in sys.argv[sys.argv.index("--") + 2:]
+if subset:
+    pins = json.loads((Path(__file__).resolve().parents[1] / "audit/meshes.json").read_text())
+    if set(pins) != set(lookup):
+        raise ValueError("Target mapping changed")
+    elements = set(lookup)
+else:
+    elements.update(lookup)
 
 bpy.ops.wm.read_factory_settings(use_empty=True)
 scene = bpy.context.scene
@@ -40,7 +47,7 @@ scene.cycles.use_denoising = False
 scene.render.resolution_percentage = 100
 scene.render.resolution_x, scene.render.resolution_y = 1200, 1500
 scene.render.film_transparent = True
-scene.render.filepath = str(folder / "atlas.png")
+scene.render.filepath = str(folder / ("targets.png" if subset else "atlas.png"))
 scene.world = bpy.data.worlds.new("studio")
 scene.world.color = (.45, .45, .45)
 
@@ -49,13 +56,18 @@ for role, rgb in {"primary": (.95, .055, .012), "secondary": (1, .38, .045),
                   "context": (.49, .52, .56)}.items():
     mat = bpy.data.materials.new(role)
     mat.diffuse_color = (*rgb, 1)
+    if mat.use_nodes:
+        mat.node_tree.nodes["Principled BSDF"].inputs["Base Color"].default_value = (*rgb, 1)
     materials[role] = mat
 
-archive = folder / "isa.zip"
-assert hashlib.sha256(archive.read_bytes()).hexdigest() == "ac7d9ab0b3d75b4c75445f0f39e3782f309bbb321d2191f449773107ae504793"
+archive = folder / ("selected.zip" if subset else "isa.zip")
+if not subset and hashlib.sha256(archive.read_bytes()).hexdigest() != "ac7d9ab0b3d75b4c75445f0f39e3782f309bbb321d2191f449773107ae504793":
+    raise ValueError("Atlas source changed")
 with ZipFile(archive) as meshes:
     for element in sorted(elements):
         obj = meshes.read(f"isa_BP3D_4.0_obj_99/{element}.obj")
+        if subset and hashlib.sha256(obj).hexdigest() != pins[element]:
+            raise ValueError(f"Changed target mesh {element}")
         verts, faces = [], []
         for line in obj.splitlines():
             if line.startswith(b"v "):

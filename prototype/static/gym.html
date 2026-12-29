@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Forma · Muscle Recovery Engine</title>
+    <link rel="icon" href="/mark.svg" />
+    <link
+      rel="preload"
+      href="/manrope.ttf"
+      as="font"
+      type="font/ttf"
+      crossorigin
+    />
+    <link rel="stylesheet" href="/gym.css" />
+    <link rel="stylesheet" href="/studio.css" />
+  </head>
+  <body>
+    <div class="bar">
+      <header>
+        <a class="identity" href="#overview"
+          ><img alt="" width="34" height="34" src="/mark.svg" />Forma</a
+        >
+        <nav aria-label="Workspace">
+          <a href="#overview" data-icon="overview">Overview</a>
+          <a href="#journal" data-icon="log">Training log</a>
+          <a href="#exercises" data-icon="bar">Exercises</a>
+          <a href="#model" data-icon="pulse">Model</a>
+        </nav>
+        <div class="account">
+          <button
+            id="settings"
+            aria-label="Settings"
+            data-icon="settings"
+            class="plain"
+          ></button>
+          <button id="profile" class="plain" aria-haspopup="dialog">
+            <span class="avatar" data-icon="user"></span
+            ><span id="status"></span><i data-icon="down"></i>
+          </button>
+          <button id="mode" hidden></button>
+        </div>
+      </header>
+    </div>
+    <div id="saved" role="status"></div>
+    <main>
+      <div class="intro line">
+        <div>
+          <h1 id="heading">Recovery overview</h1>
+          <div id="today"></div>
+        </div>
+        <div class="actions">
+          <button class="border" id="simulate" data-icon="simulate">
+            Simulate workout
+          </button>
+          <button class="strong" id="add" data-icon="plus">Log workout</button>
+        </div>
+      </div>
+      <section id="conflict" hidden></section>
+      <div id="overview" class="page">
+        <div class="workspace">
+          <section class="visual">
+            <div class="line sectionTitle">
+              <h2>Muscle map</h2>
+              <div id="views">
+                <button>Both</button><button>Front</button><button>Back</button>
+              </div>
+            </div>
+            <div id="stage">
+              <svg
+                id="atlas"
+                xmlns="http://www.w3.org/2000/svg"
+                viewBox="0 0 1774 1774"
+                aria-label="Front and back muscle map. Use the muscle selector for text details."
+              >
+                <defs>
+                  <clipPath id="crop">
+                    <rect y="0" height="1774" width="1774" />
+                  </clipPath>
+                </defs>
+                <g clip-path="url(#crop)">
+                  <g id="frontArt">
+                    <image href="/anterior.png" width="887" height="1774" />
+                  </g>
+                  <g id="backArt" transform="translate(887 0)">
+                    <image href="/posterior.png" width="887" height="1774" />
+                  </g>
+                </g>
+              </svg>
+              <button
+                id="zoom"
+                class="border"
+                aria-label="Zoom in"
+                data-icon="expand"
+              ></button>
+              <div id="tip" hidden></div>
+            </div>
+            <div class="mapBase line">
+              <select id="metric" aria-label="Map mode">
+                <option>Involvement</option>
+                <option selected>Last trained</option>
+                <option>Lift history</option>
+              </select>
+              <div id="legend"></div>
+            </div>
+          </section>
+          <aside>
+            <section class="forecast">
+              <div class="line">
+                <h2>Performance forecast</h2>
+                <button
+                  id="forecastInfo"
+                  class="plain"
+                  data-icon="info"
+                  aria-label="How forecasts work"
+                ></button>
+              </div>
+              <div id="forecast"></div>
+            </section>
+            <section class="load">
+              <div class="line">
+                <h2>Muscle load</h2>
+                <select id="days" aria-label="Time range">
+                  <option value="7">Last 7 days</option>
+                  <option value="30">Last 30 days</option>
+                  <option value="36500">All time</option>
+                </select>
+              </div>
+              <div id="ranking"></div>
+              <button class="plain arrow" id="all">
+                View all muscles<i data-icon="right"></i>
+              </button>
+            </section>
+          </aside>
+        </div>
+        <div class="line sub">
+          <h2>Region details</h2>
+          <div id="summary"></div>
+        </div>
+        <section id="inspection">
+          <div class="line">
+            <select id="region" aria-label="Muscle"></select
+            ><b id="count"></b>
+          </div>
+          <div id="probe"></div>
+          <div id="details"></div>
+          <p id="limits"></p>
+          <button id="scenario">Compare involvement</button>
+        </section>
+      </div>
+      <div id="journal" class="page" hidden><section id="log"></section></div>
+      <div id="exercises" class="page" hidden>
+        <section class="library">
+          <div class="filters">
+            <input
+              id="search"
+              type="search"
+              placeholder="Search exercises or equipment"
+              aria-label="Search exercises"
+            /><select id="filter" aria-label="Filter by muscle">
+              <option value="">All muscles</option></select
+            ><span id="results"></span>
+          </div>
+          <div id="shelf"></div>
+          <button id="more">Show more</button>
+        </section>
+      </div>
+      <div id="model" class="page" hidden>
+        <section>
+          <div class="line">
+            <h2>Locked forecasts</h2>
+            <button id="plan">Plan a comparison</button>
+          </div>
+          <div id="history"></div>
+        </section>
+        <section>
+          <h2>Forecast accuracy</h2>
+          <div id="accuracy"></div>
+        </section>
+        <section class="reading">
+          <div class="line evidenceHeading">
+            <h2>Independent study check</h2>
+            <select id="cohort" aria-label="Held-out cohort">
+              <option value="W">Test on Wellauer et al.</option>
+              <option value="M">Test on Macgregor &amp; Hunter</option>
+            </select>
+          </div>
+          <p>
+            Can a knee strength test at 48 hours help forecast strength at 72
+            hours? We trained on one study and tested on the other. This checks
+            the regression method under different protocols. The gym model uses
+            different inputs and predicts reps.
+          </p>
+          <div id="benchmark"></div>
+          <p>
+            Sources include
+            <a
+              href="https://doi.org/10.1371/journal.pone.0195051"
+              rel="noreferrer"
+              >Macgregor &amp; Hunter</a
+            >
+            and
+            <a
+              href="https://doi.org/10.1371/journal.pone.0322416"
+              rel="noreferrer"
+              >Wellauer et al.</a
+            >
+            · <a href="/transfer.csv" download>Download results</a>
+          </p>
+        </section>
+        <section class="reading">
+          <h2>What the public logs showed</h2>
+          <p>
+            Across two additional public training logs, the baseline missed by
+            1.72 and 1.07 reps on average. A simple three-neighbour median
+            scored 1.71 and 1.04. Adding time since the previous session
+            increased error in both logs. Each log represents one lifter and
+            neither recorded usable effort ratings. These results cover logged
+            reps only.
+          </p>
+          <p>
+            Sources include
+            <a
+              href="https://www.kaggle.com/datasets/varlopecar/all-time-hevy-workouts-23052025"
+              rel="noreferrer"
+              >Hevy log</a
+            >
+            and
+            <a
+              href="https://www.kaggle.com/datasets/joep89/weightlifting"
+              rel="noreferrer"
+              >Strong log</a
+            >.
+          </p>
+        </section>
+        <section class="reading">
+          <h2>Reading the model</h2>
+          <p>
+            Log the first working set of a workout with a consistent setup,
+            side, load, weight basis and target reps in reserve (RIR). Mark
+            “Target effort” when that instruction ended your set. Warm-ups,
+            capped sets and unknown stops cannot serve as test outcomes.
+          </p>
+          <p>
+            Three matches unlock a median. With six comparable first sets, the
+            baseline repeats your last result at unchanged weight. If the weight
+            changes, it uses the median reps of the three closest loads in your
+            last six first sets. Ties favour recent sets. The shaded range uses
+            the 80th percentile of past errors after five checks. Coverage
+            varies.
+          </p>
+          <p>
+            The map shows lift history by region. Early means three to five
+            matching first sets. Established means at least six comparable sets.
+            Neither measures muscle recovery. We found no reliable gain from
+            adding time since training or recent workload to the baseline.
+            Planned work changes the involvement preview only.
+          </p>
+          <p>
+            The demo uses scripted outcomes. Real workout data stays in this
+            browser. The model has no clinical validation.
+          </p>
+        </section>
+      </div>
+      <footer class="line">
+        <span>Forma · Research build</span
+        ><span
+          >Stored locally &nbsp; / &nbsp;
+          <a href="/credits.txt">Credits</a></span
+        >
+      </footer>
+    </main>
+    <button id="library" hidden>Explore exercises</button>
+    <dialog id="sheet" aria-labelledby="title">
+      <div class="line">
+        <h2 id="title"></h2>
+        <button
+          id="close"
+          aria-label="Close"
+          class="plain"
+          data-icon="close"
+        ></button>
+      </div>
+      <div id="content"></div>
+      <p role="alert" id="error"></p>
+    </dialog>
+    <script type="module" src="/gym.js"></script>
+  </body>
+</html>

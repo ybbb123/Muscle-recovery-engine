@@ -1,0 +1,3 @@
+split,quarantine_archive,dated,adult,machines,distinct,unique_day,valid_load,valid_duration,members,in_window,window_people,eligible,eligible_people,extreme
+train,59,357740,302753,302753,282577,282476,279515,279496,3058,279496,3058,231210,2440,264
+val,59,114126,94551,94551,90040,90034,89388,89375,953,43224,699,36939,565,21

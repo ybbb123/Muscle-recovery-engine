@@ -1,0 +1,4 @@
+session,revision,available_at,start,end,set,at,kind,variant,protocol,side,basis,load,unit,metric,endpoint,target_rir,status,value,rpe,reported_rir
+s01,1,2026-01-01T12:00:00Z,2026-01-01T11:30:00Z,2026-01-01T12:00:00Z,1,2026-01-01T12:00:00Z,work,press.incline.dumbbell,30deg-pronated-first-after-warmup-v1,both,per_hand,12,kg,reps,rir,2,completed,6,,
+s05,1,2026-01-05T12:00:00Z,2026-01-05T11:30:00Z,2026-01-05T12:00:00Z,1,2026-01-05T12:00:00Z,work,press.incline.dumbbell,30deg-pronated-first-after-warmup-v1,both,per_hand,12,kg,reps,rir,2,completed,9,,
+s09,1,2026-01-09T12:00:00Z,2026-01-09T11:30:00Z,2026-01-09T12:00:00Z,1,2026-01-09T12:00:00Z,work,press.incline.dumbbell,30deg-pronated-first-after-warmup-v1,both,per_hand,12,kg,reps,rir,2,completed,8,,

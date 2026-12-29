@@ -27,6 +27,8 @@ def solid(name, color, radius=None, depth=None):
     obj.name = name
     mat = bpy.data.materials.get(str(color)) or bpy.data.materials.new(str(color))
     mat.diffuse_color = (*color, 1)
+    if mat.use_nodes:
+        mat.node_tree.nodes["Principled BSDF"].inputs["Base Color"].default_value = (*color, 1)
     obj.data.materials.append(mat)
     return obj
 

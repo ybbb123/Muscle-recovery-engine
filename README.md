@@ -8,7 +8,64 @@ A personalised physiological digital twin that forecasts exercise-specific perfo
 
 Inspired by MiroFish's simulation approach, not its social-agent physiology. Scientific validity, reproducibility and measurable predictive improvement are the priorities. This is not a clinically validated system or a literal measurement of muscle recovery.
 
+## Current first-set estimator
+
+The [personal load baseline](docs/personal/README.md) predicts the previous result when weight repeats. When the load changes, it takes the median reps from the three closest weights in the last six comparable first sets. None of 26 recovery corrections passed the first comparison screen on two additional public logs. Neither log recorded usable effort. An alternative median using all history did slightly better on those logs and awaits fresh testing.
+
+## Earlier longitudinal benchmarks
+
+**[Independent first-set tests](docs/replication/README.md) found no reliable recovery advantage.** In a timestamped failure-training log, the former matched learner missed by 4.30 reps on average versus 0.89 for the last comparable result. A separate 16-person leg-press trial recorded RIR but lacked actual elapsed times. The short-gap logs lacked consistent effort ratings. Treat the rep estimator and map as experimental.
+
+On supervised fit20 machine sets, the [duration predictor](docs/longitudinal/README.md) reduced mean absolute error by 4.00% in 2016 and 3.88% for new members in 2017 against the strongest simple personalised baseline selected during development. The two tests cover 298,355 forecasts within one training network. The advantage was uncertain when 2017 members repeated the same load after one to three days. These data cannot validate first-set rep predictions or muscle recovery.
+
+Run `python -m experiments.check_duration docs/longitudinal` to check the decision against saved aggregate results. The [reproduction guide](docs/longitudinal/README.md#reproduce-locally) includes source hashes, training, both tests and single-set inference.
+
+## Run Forma locally
+
+From the checkout, with Python 3.11+ and NumPy installed, run the following command.
+
+```sh
+python -m prototype.server
+```
+
+Open [Forma](http://127.0.0.1:8765/). Start with the synthetic journal. Switch **Demo journal → Switch to my journal** before logging personal workouts. Nothing is sent to a training service. The sample and personal journal use separate browser storage.
+
+- Explore 23 muscle regions from the front or back. Switch between last trained, involvement and lift history.
+- Forecast your next first working set, preview planned volume and involvement, and lock a prediction before training. Compare errors against personal baselines.
+- Browse 303 exercises, 232 provisional mappings and 298 movement clips. Isolate primary and secondary colours in supported exercises.
+- Inspect what transferred between two independent knee-strength studies under **Model**. This experiment cannot establish the accuracy of the gym model.
+
+[Guide, scientific boundaries and reproduction](docs/studio/README.md) · [Phone](docs/studio/phone.png) · [Animation player](docs/studio/movement.png) · [Simulator](docs/studio/simulation.png) · [Asset notices](prototype/static/credits.txt)
+
+![Forma showing a synthetic journal](docs/studio/desktop.png)
+
+### Run the same gym model without the interface
+
+Node 24, no npm install required.
+
+```sh
+node examples/forecast.mjs
+node --test prototype/*.test.mjs
+```
+
+The [browser and Node module](prototype/static/twin.js) updates the personal baseline from comparable first sets. Rest and planned work have no validated effect estimate. The separate Python engine below supports controlled tests, records and earlier research scenarios. It does not implement this new gym estimator.
+
+## Run Phase 7
+
+The [offline engine and verification guide](docs/phase-07-engine.md) covers manual entry, exercise overlap, standardised test forecasts and paired what-if experiments. Requires Python 3.11+ and NumPy. In a virtual environment run
+
+```sh
+python -m pip install .
+recovery examples/request.json --manual-csv examples/sets.csv
+recovery examples/simulation.json
+python -m unittest
+```
+
+The first example returns a historical baseline of eight reps. The second uses synthetic assumptions to compare plans. Both are research examples. No tracker account is required.
+
 ## Start here
+
+**[Phases 1–6 audit](docs/research/audit/README.md)** · [Claim checks](docs/research/audit/evidence.md) · [Reproduction log](docs/research/audit/reproduce.md) · [Manual and optional Hevy inputs](docs/spec/prediction.md)
 
 | Document | Purpose |
 | --- | --- |
@@ -19,11 +76,21 @@ Inspired by MiroFish's simulation approach, not its social-agent physiology. Sci
 | [Phase 1 — scientific foundation](docs/research/phase-01-scientific-foundation.md) | Recovery physiology, candidate models and validation |
 | [Phase 2 — datasets and recovery parameters](docs/research/phase-02-datasets-and-recovery-parameters.md) | Dataset leads, numerical trajectories, exploratory fits and acquisition plan |
 | [Phase 3 — biomechanics and anatomy](docs/research/phase-03-biomechanics-and-anatomy.md) | Exercise exposure mapping, evidence, asset licences and tested visual workflows |
-| [Codex handoff](docs/codex-handoff.md) | Phase 3 brief: biomechanics, muscle mapping and animated anatomy |
+| [Phase 4 — source audit](docs/research/phase-04-open-source.md) | Six codebases, exact revisions, dependencies, licence and reuse decisions |
+| [Phase 5 — modelling](docs/research/phase-05-modelling.md) | Participant-level data, replication, holdouts and personal-learning failures |
+| [Reproduce the studies](docs/research/phase-05/README.md) | Pinned sources, research scripts and aggregate results |
+| [Phase 6 — technical specification](docs/technical-specification.md) | Implementation contracts, scientific gates and release decisions |
+| [Hevy Labs](docs/spec/hevy.md) | Competition requirements, OAuth and provider data boundaries |
+| [Visual study](docs/spec/study.html) | Open the local HTML to compare cohorts and explore press involvement |
+| [Codex handoff](docs/codex-handoff.md) | Next increment and archived Phase 3 brief |
 
 ## Current status
 
-Research reports and Phase 3 feasibility tests are available. Individual-level raw data acquisition and empirical validation are still pending. No production engine, validated prediction model, final technology stack or licence has been selected. Prior research and proposed equations are starting points to independently verify, not fixed specifications.
+Forma is a local research build. Its everyday endpoint is a comparable first working set at a planned load and stopping rule. Manual history is sufficient. Hevy is optional and excluded from training and evaluation. Standardised tests remain a separate path.
+
+Earlier benchmarks cover 53 people across three recovery studies and a separate 26-person study of repeated sets. The fit20 analysis adds routine supervised machine training. General gym accuracy remains unverified. Report exercise involvement separately from measured performance. Individual muscle recovery percentages remain unsupported.
+
+Prospective validation, production deployment, live integrations and final licence selection remain open. Prior research and proposed equations are starting points to independently verify, not fixed specifications.
 
 ## Development
 

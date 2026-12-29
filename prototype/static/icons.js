@@ -1,0 +1,32 @@
+const paths = {
+  overview: "M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z",
+  log: "M6 4H4v16h16V4h-2 M8 3h8v4H8z M8 11h8m-8 4h5",
+  bar: "M2 10v4M5 7v10M8 5v14M8 12h8m0-7v14m3-12v10m3-7v4",
+  pulse: "M2 12h5l3-9 4 18 3-9h5",
+  settings:
+    "M9.5 3l.6-1h3.8l.9 2.7 2.3 1.4 2.8-.6 1.8 3.2-1.9 2.1v2.5l1.9 2.2-1.8 3.1-2.8-.5-2.3 1.2-.9 2.7h-3.8l-.9-2.7-2.3-1.2-2.8.5-1.8-3.1 1.9-2.2v-2.5L2.3 8.7l1.8-3.2 2.8.6 2.3-1.4z M15.5 12a3.5 3.5 0 1 1-7 0 3.5 3.5 0 1 1 7 0",
+  user: "M16 8a4 4 0 1 1-8 0 4 4 0 1 1 8 0 M5 21v-1a7 5 0 0 1 14 0v1",
+  down: "m6 9 6 6 6-6",
+  right: "M4 12h16m-6-6 6 6-6 6",
+  next: "m9 6 6 6-6 6",
+  simulate: "M3 7h5m4 0h9M8 4h4v6H8zM3 17h10m4 0h4m-8-3h4v6h-4z",
+  plus: "M5 12h14M12 5v14",
+  close: "m6 6 12 12M6 18 18 6",
+  expand: "M4 9V4h5m6 0h5v5M4 15v5h5m6 0h5v-5",
+  info: "M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0 M12 11v5m0-9v.3",
+  calendar: "M4 5h16v16H4z M8 3v4m8-4v4M4 10h16",
+  play: "M8 5v14l11-7z",
+};
+export function icon(key) {
+  const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+  const p = document.createElementNS(svg.namespaceURI, "path");
+  svg.setAttribute("viewBox", "0 0 24 24");
+  svg.setAttribute("class", "icon");
+  svg.setAttribute("aria-hidden", "true");
+  p.setAttribute("d", paths[key]);
+  svg.append(p);
+  return svg;
+}
+document
+  .querySelectorAll("[data-icon]")
+  .forEach((n) => n.prepend(icon(n.dataset.icon)));

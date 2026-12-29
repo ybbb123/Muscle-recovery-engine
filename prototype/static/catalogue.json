@@ -1,0 +1,5987 @@
+[
+  {
+    "id": 101,
+    "slug": "barbell-bench-press",
+    "name": "Barbell Bench Press",
+    "aliases": [
+      "bench press",
+      "BB bench",
+      "flat bench",
+      "bench"
+    ],
+    "equipment": [
+      "barbell",
+      "flat_bench",
+      "rack"
+    ],
+    "unit": "reps",
+    "laterality": "bilateral",
+    "action": "Horizontal press",
+    "primary": [
+      "pectoralis_major"
+    ],
+    "secondary": [
+      "deltoid.anterior",
+      "triceps_brachii"
+    ]
+  },
+  {
+    "id": 102,
+    "slug": "incline-dumbbell-press",
+    "name": "Incline Dumbbell Press",
+    "aliases": [
+      "incline DB press",
+      "incline dumbbell bench press",
+      "incline DB bench"
+    ],
+    "equipment": [
+      "dumbbell",
+      "adjustable_bench"
+    ],
+    "unit": "reps",
+    "laterality": "bilateral",
+    "action": "Horizontal press",
+    "primary": [
+      "pectoralis_major"
+    ],
+    "secondary": [
+      "deltoid.anterior",
+      "triceps_brachii"
+    ]
+  },
+  {
+    "id": 103,
+    "slug": "incline-barbell-press",
+    "name": "Incline Barbell Press",
+    "aliases": [
+      "incline bench press",
+      "incline BB press",
+      "incline bench"
+    ],
+    "equipment": [
+      "barbell",
+      "adjustable_bench",
+      "rack"
+    ],
+    "unit": "reps",
+    "laterality": "bilateral",
+    "action": "Horizontal press",
+    "primary": [
+      "pectoralis_major"
+    ],
+    "secondary": [
+      "deltoid.anterior",
+      "triceps_brachii"
+    ]
+  },
+  {
+    "id": 104,
+    "slug": "chest-dip",
+    "name": "Chest Dip",
+    "aliases": [
+      "dips",
+      "parallel bar dip",
+      "forward-lean dip"
+    ],
+    "equipment": [
+      "dip_station"
+    ],
+    "unit": "reps",
+    "laterality": "bilateral"
+  },
+  {
+    "id": 105,
+    "slug": "cable-fly-high-to-low",
+    "name": "High-to-Low Cable Fly",
+    "aliases": [
+      "cable crossover",
+      "high cable fly",
+      "decline cable fly"
+    ],
+    "equipment": [
+      "cable"
+    ],
+    "unit": "reps",
+    "laterality": "bilateral",
+    "action": "Horizontal adduction",
+    "primary": [
+      "pectoralis_major"
+    ],
+    "secondary": [
+      "deltoid.anterior"
+    ]
+  },
+  {
+    "id": 106,
+    "slug": "push-up-plus",
+    "name": "Push-Up Plus",
+    "aliases": [
+      "serratus push-up",
+      "pushup plus",
+      "scap push-up plus"
+    ],
+    "equipment": [],
+    "unit": "reps",
+    "laterality": "bilateral",
+    "action": "Press with protraction",
+    "primary": [
+      "pectoralis_major",
+      "serratus"
+    ],
+    "secondary": [
+      "triceps_brachii"
+    ]
+  },
+  {
+    "id": 107,
+    "slug": "dumbbell-bench-press",
+    "name": "Dumbbell Bench Press",
+    "aliases": [
+      "DB bench press",
+      "dumbbell bench",
+      "flat DB press"
+    ],
+    "equipment": [
+      "dumbbell",
+      "flat_bench"
+    ],
+    "unit": "reps",
+    "laterality": "bilateral",
+    "action": "Horizontal press",
+    "primary": [
+      "pectoralis_major"
+    ],
+    "secondary": [
+      "deltoid.anterior",
+      "triceps_brachii"
+    ]
+  },
+  {
+    "id": 108,
+    "slug": "machine-chest-press",
+    "name": "Machine Chest Press",
+    "aliases": [
+      "chest press",
+      "seated chest press",
+      "machine press"
+    ],
+    "equipment": [
+      "chest_press_machine"
+    ],
+    "unit": "reps",
+    "laterality": "bilateral",
+    "action": "Horizontal press",
+    "primary": [
+      "pectoralis_major"
+    ],
+    "secondary": [
+      "deltoid.anterior",
+      "triceps_brachii"
+    ]
+  },
+  {
+    "id": 109,
+    "slug": "smith-incline-press",
+    "name": "Smith Machine Incline Press",
+    "aliases": [
+      "smith incline bench",
+      "incline smith press"
+    ],
+    "equipment": [
+      "smith",
+      "adjustable_bench"
+    ],
+    "unit": "reps",
+    "laterality": "bilateral",
+    "action": "Horizontal press",
+    "primary": [
+      "pectoralis_major"
+    ],
+    "secondary": [
+      "deltoid.anterior",
+      "triceps_brachii"
+    ]
+  },
+  {
+    "id": 110,
+    "slug": "pec-deck-fly",
+    "name": "Machine Chest Fly (Pec Deck)",
+    "aliases": [
+      "pec deck",
+      "machine fly",
+      "butterfly",
+      "chest fly machine"
+    ],
+    "equipment": [
+      "pec_deck"
+    ],
+    "unit": "reps",
+    "laterality": "bilateral",
+    "action": "Horizontal adduction",
+    "primary": [
+      "pectoralis_major"
+    ],
+    "secondary": [
+      "deltoid.anterior"
+    ]
+  },
+  {
+    "id": 111,
+    "slug": "cable-fly-low-to-high",
+    "name": "Low-to-High Cable Fly",
+    "aliases": [
+      "low cable fly",
+      "incline cable fly",
+      "cable upper chest fly"
+    ],
+    "equipment": [
+      "cable"
+    ],
+    "unit": "reps",
+    "laterality": "bilateral",
+    "action": "Horizontal adduction",
+    "primary": [
+      "pectoralis_major"
+    ],
+    "secondary": [
+      "deltoid.anterior"
+    ]
+  },
+  {
+    "id": 112,
+    "slug": "dumbbell-fly",
+    "name": "Dumbbell Fly",
+    "aliases": [
+      "DB fly",
+      "flat fly",
+      "dumbbell flye",
+      "chest fly"
+    ],
+    "equipment": [
+      "dumbbell",
+      "flat_bench"
+    ],
+    "unit": "reps",
+    "laterality": "bilateral",
+    "action": "Horizontal adduction",
+    "primary": [
+      "pectoralis_major"
+    ],
+    "secondary": [
+      "deltoid.anterior"
+    ]
+  },
+  {
+    "id": 113,
+    "slug": "push-up",
+    "name": "Push-Up",
+    "aliases": [
+      "press-up",
+      "pushup"
+    ],
+    "equipment": [],
+    "unit": "reps",
+    "laterality": "bilateral",
+    "action": "Horizontal press",
+    "primary": [
+      "pectoralis_major"
+    ],
+    "secondary": [
+      "deltoid.anterior",
+      "triceps_brachii"
+    ]
+  },
+  {
+    "id": 114,
+    "slug": "incline-push-up",
+    "name": "Hands-Elevated Push-Up",
+    "aliases": [
+      "incline push-up",
+      "elevated push-up",
+      "box push-up"
+    ],
+    "equipment": [
+      "step"
+    ],
+    "unit": "reps",
+    "laterality": "bilateral",
+    "action": "Horizontal press",
+    "primary": [
+      "pectoralis_major"
+    ],
+    "secondary": [
+      "deltoid.anterior",
+      "triceps_brachii"
+    ]
+  },
+  {
+    "id": 115,
+    "slug": "feet-elevated-push-up",
+    "name": "Feet-Elevated Push-Up",
+    "aliases": [
+      "decline push-up",
+      "feet-up push-up"
+    ],
+    "equipment": [
+      "step"
+    ],
+    "unit": "reps",
+    "laterality": "bilateral",
+    "action": "Horizontal press",
+    "primary": [
+      "pectoralis_major"
+    ],
+    "secondary": [
+      "deltoid.anterior",
+      "triceps_brachii"
+    ]
+  },
+  {
+    "id": 116,
+    "slug": "decline-barbell-bench-press",
+    "name": "Decline Barbell Bench Press",
+    "aliases": [
+      "decline bench",
+      "decline bench press",
+      "decline BB press"
+    ],
+    "equipment": [
+      "barbell",
+      "adjustable_bench",
+      "rack"
+    ],
+    "unit": "reps",
+    "laterality": "bilateral",
+    "action": "Horizontal press",
+    "primary": [
+      "pectoralis_major"
+    ],
+    "secondary": [
+      "deltoid.anterior",
+      "triceps_brachii"
+    ]
+  },
+  {
+    "id": 117,
+    "slug": "decline-dumbbell-press",
+    "name": "Decline Dumbbell Press",
+    "aliases": [
+      "decline DB press",
+      "decline dumbbell bench press",
+      "decline DB bench"
+    ],
+    "equipment": [
+      "dumbbell",
+      "adjustable_bench"
+    ],
+    "unit": "reps",
+    "laterality": "bilateral",
+    "action": "Horizontal press",
+    "primary": [
+      "pectoralis_major"
+    ],
+    "secondary": [
+      "deltoid.anterior",
+      "triceps_brachii"
+    ]
+  },
+  {
+    "id": 118,
+    "slug": "dumbbell-floor-press",
+    "name": "Dumbbell Floor Press",
+    "aliases": [
+      "DB floor press",
+      "floor press",
+      "dumbbell floor bench"
+    ],
+    "equipment": [
+      "dumbbell"
+    ],
+    "unit": "reps",
+    "laterality": "bilateral",
+    "action": "Horizontal press",
+    "primary": [
+      "pectoralis_major"
+    ],
+    "secondary": [
+      "deltoid.anterior",
+      "triceps_brachii"
+    ]
+  },
+  {
+    "id": 119,
+    "slug": "kettlebell-floor-press",
+    "name": "Kettlebell Floor Press",
+    "aliases": [
+      "KB floor press",
+      "kettlebell floor bench"
+    ],
+    "equipment": [
+      "kettlebell"
+    ],
+    "unit": "reps",
+    "laterality": "bilateral",
+    "action": "Horizontal press",
+    "primary": [
+      "pectoralis_major"
+    ],
+    "secondary": [
+      "deltoid.anterior",
+      "triceps_brachii"
+    ]
+  },
+  {
+    "id": 120,
+    "slug": "smith-machine-bench-press",
+    "name": "Smith Machine Bench Press",
+    "aliases": [
+      "Smith bench",
+      "Smith bench press",
+      "Smith flat press"
+    ],
+    "equipment": [
+      "smith",
+      "flat_bench"
+    ],
+    "unit": "reps",
+    "laterality": "bilateral",
+    "action": "Horizontal press",
+    "primary": [
+      "pectoralis_major"
+    ],
+    "secondary": [
+      "deltoid.anterior",
+      "triceps_brachii"
+    ]
+  },
+  {
+    "id": 121,
+    "slug": "neutral-grip-dumbbell-press",
+    "name": "Neutral-Grip Dumbbell Press",
+    "aliases": [
+      "hammer-grip dumbbell press",
+      "neutral DB press",
+      "palms-in dumbbell press"
+    ],
+    "equipment": [
+      "dumbbell",
+      "flat_bench"
+    ],
+    "unit": "reps",
+    "laterality": "bilateral",
+    "action": "Horizontal press",
+    "primary": [
+      "pectoralis_major"
+    ],
+    "secondary": [
+      "deltoid.anterior",
+      "triceps_brachii"
+    ]
+  },
+  {
+    "id": 122,
+    "slug": "incline-machine-chest-press",
+    "name": "Incline Machine Chest Press",
+    "aliases": [
+      "incline chest press",
+      "incline machine press",
+      "machine incline press"
+    ],
+    "equipment": [
+      "chest_press_machine"
+    ],
+    "unit": "reps",
+    "laterality": "bilateral",
+    "action": "Horizontal press",
+    "primary": [
+      "pectoralis_major"
+    ],
+    "secondary": [
+      "deltoid.anterior",
+      "triceps_brachii"
+    ]
+  },
+  {
+    "id": 123,
+    "slug": "low-incline-dumbbell-press",
+    "name": "Low-Incline Dumbbell Press",
+    "aliases": [
+      "low incline DB press",
+      "15 degree incline press",
+      "slight incline dumbbell press"
+    ],
+    "equipment": [
+      "dumbbell",
+      "adjustable_bench"
+    ],
+    "unit": "reps",
+    "laterality": "bilateral",
+    "action": "Horizontal press",
+    "primary": [
+      "pectoralis_major"
+    ],
+    "secondary": [
+      "deltoid.anterior",
+      "triceps_brachii"
+    ]
+  },
+  {
+    "id": 124,
+    "slug": "standing-cable-chest-press",
+    "name": "Standing Cable Chest Press",
+    "aliases": [
+      "cable chest press",
+      "standing cable press",
+      "cable press"
+    ],
+    "equipment": [
+      "cable"
+    ],
+    "unit": "reps",
+    "laterality": "bilateral",
+    "action": "Horizontal press",
+    "primary": [
+      "pectoralis_major"
+    ],
+    "secondary": [
+      "deltoid.anterior",
+      "triceps_brachii"
+    ]
+  },
+  {
+    "id": 125,
+    "slug": "band-push-up",
+    "name": "Band Push-Up",
+    "aliases": [
+      "banded push-up",
+      "resisted push-up"
+    ],
+    "equipment": [
+      "band"
+    ],
+    "unit": "reps",
+    "laterality": "bilateral",
+    "action": "Horizontal press",
+    "primary": [
+      "pectoralis_major"
+    ],
+    "secondary": [
+      "deltoid.anterior",
+      "triceps_brachii"
+    ]
+  },
+  {
+    "id": 126,
+    "slug": "ring-push-up",
+    "name": "Ring Push-Up",
+    "aliases": [
+      "ring pushup",
+      "rings push-up"
+    ],
+    "equipment": [
+      "rings"
+    ],
+    "unit": "reps",
+    "laterality": "bilateral",
+    "action": "Horizontal press",
+    "primary": [
+      "pectoralis_major"
+    ],
+    "secondary": [
+      "deltoid.anterior",
+      "triceps_brachii"
+    ]
+  },
+  {
+    "id": 127,
+    "slug": "ring-dip",
+    "name": "Ring Dip",
+    "aliases": [
+      "ring dips",
+      "rings dip"
+    ],
+    "equipment": [
+      "rings"
+    ],
+    "unit": "reps",
+    "laterality": "bilateral"
+  },
+  {
+    "id": 128,
+    "slug": "band-chest-press",
+    "name": "Band Chest Press",
+    "aliases": [
+      "banded chest press",
+      "resistance band chest press"
+    ],
+    "equipment": [
+      "band"
+    ],
+    "unit": "reps",
+    "laterality": "bilateral",
+    "action": "Horizontal press",
+    "primary": [
+      "pectoralis_major"
+    ],
+    "secondary": [
+      "deltoid.anterior",
+      "triceps_brachii"
+    ]
+  },
+  {
+    "id": 129,
+    "slug": "mid-cable-fly",
+    "name": "Mid-Cable Fly",
+    "aliases": [
+      "middle cable fly",
+      "shoulder-height cable fly",
+      "cable chest fly"
+    ],
+    "equipment": [
+      "cable"
+    ],
+    "unit": "reps",
+    "laterality": "bilateral",
+    "action": "Horizontal adduction",
+    "primary": [
+      "pectoralis_major"
+    ],
+    "secondary": [
+      "deltoid.anterior"
+    ]
+  },
+  {
+    "id": 130,
+    "slug": "incline-dumbbell-fly",
+    "name": "Incline Dumbbell Fly",
+    "aliases": [
+      "incline DB fly",
+      "incline fly",
+      "incline dumbbell flye"
+    ],
+    "equipment": [
+      "dumbbell",
+      "adjustable_bench"
+    ],
+    "unit": "reps",
+    "laterality": "bilateral",
+    "action": "Horizontal adduction",
+    "primary": [
+      "pectoralis_major"
+    ],
+    "secondary": [
+      "deltoid.anterior"
+    ]
+  },
+  {
+    "id": 131,
+    "slug": "seated-cable-fly",
+    "name": "Seated Cable Fly",
+    "aliases": [
+      "seated cable crossover",
+      "bench cable fly"
+    ],
+    "equipment": [
+      "cable",
+      "adjustable_bench"
+    ],
+    "unit": "reps",
+    "laterality": "bilateral",
+    "action": "Horizontal adduction",
+    "primary": [
+      "pectoralis_major"
+    ],
+    "secondary": [
+      "deltoid.anterior"
+    ]
+  },
+  {
+    "id": 132,
+    "slug": "single-arm-cable-fly",
+    "name": "Single-Arm Cable Fly",
+    "aliases": [
+      "one-arm cable fly",
+      "single-arm crossover",
+      "unilateral cable fly"
+    ],
+    "equipment": [
+      "cable"
+    ],
+    "unit": "reps",
+    "laterality": "unilateral",
+    "action": "Horizontal adduction",
+    "primary": [
+      "pectoralis_major"
+    ],
+    "secondary": [
+      "deltoid.anterior"
+    ]
+  },
+  {
+    "id": 133,
+    "slug": "band-fly",
+    "name": "Band Fly",
+    "aliases": [
+      "banded fly",
+      "resistance band fly",
+      "band chest fly"
+    ],
+    "equipment": [
+      "band"
+    ],
+    "unit": "reps",
+    "laterality": "bilateral",
+    "action": "Horizontal adduction",
+    "primary": [
+      "pectoralis_major"
+    ],
+    "secondary": [
+      "deltoid.anterior"
+    ]
+  },
+  {
+    "id": 134,
+    "slug": "kneeling-push-up",
+    "name": "Kneeling Push-Up",
+    "aliases": [
+      "knee push-up",
+      "modified push-up",
+      "kneeling press-up"
+    ],
+    "equipment": [],
+    "unit": "reps",
+    "laterality": "bilateral",
+    "action": "Horizontal press",
+    "primary": [
+      "pectoralis_major"
+    ],
+    "secondary": [
+      "deltoid.anterior",
+      "triceps_brachii"
+    ]
+  },
+  {
+    "id": 135,
+    "slug": "dumbbell-squeeze-press",
+    "name": "Dumbbell Squeeze Press",
+    "aliases": [
+      "squeeze press",
+      "DB squeeze press",
+      "crush press"
+    ],
+    "equipment": [
+      "dumbbell",
+      "flat_bench"
+    ],
+    "unit": "reps",
+    "laterality": "bilateral",
+    "action": "Horizontal press",
+    "primary": [
+      "pectoralis_major"
+    ],
+    "secondary": [
+      "deltoid.anterior",
+      "triceps_brachii"
+    ]
+  },
+  {
+    "id": 136,
+    "slug": "landmine-chest-press",
+    "name": "Landmine Chest Press",
+    "aliases": [
+      "two-hand landmine press",
+      "standing landmine chest press"
+    ],
+    "equipment": [
+      "landmine",
+      "barbell"
+    ],
+    "unit": "reps",
+    "laterality": "bilateral"
+  },
+  {
+    "id": 201,
+    "slug": "barbell-overhead-press",
+    "name": "Barbell Overhead Press",
+    "aliases": [
+      "OHP",
+      "military press",
+      "standing press",
+      "overhead press"
+    ],
+    "equipment": [
+      "barbell",
+      "rack"
+    ],
+    "unit": "reps",
+    "laterality": "bilateral",
+    "action": "Overhead press",
+    "primary": [
+      "deltoid.anterior"
+    ],
+    "secondary": [
+      "deltoid.lateral",
+      "triceps_brachii"
+    ]
+  },
+  {
+    "id": 202,
+    "slug": "seated-dumbbell-shoulder-press",
+    "name": "Seated Dumbbell Shoulder Press",
+    "aliases": [
+      "DB shoulder press",
+      "seated DB press",
+      "dumbbell overhead press"
+    ],
+    "equipment": [
+      "dumbbell",
+      "adjustable_bench"
+    ],
+    "unit": "reps",
+    "laterality": "bilateral",
+    "action": "Overhead press",
+    "primary": [
+      "deltoid.anterior"
+    ],
+    "secondary": [
+      "deltoid.lateral",
+      "triceps_brachii"
+    ]
+  },
+  {
+    "id": 203,
+    "slug": "dumbbell-lateral-raise",
+    "name": "Dumbbell Lateral Raise",
+    "aliases": [
+      "lateral raise",
+      "side raise",
+      "DB lateral raise",
+      "side lateral raise"
+    ],
+    "equipment": [
+      "dumbbell"
+    ],
+    "unit": "reps",
+    "laterality": "bilateral",
+    "action": "Shoulder abduction",
+    "primary": [
+      "deltoid.lateral"
+    ],
+    "secondary": []
+  },
+  {
+    "id": 204,
+    "slug": "cable-lateral-raise",
+    "name": "Cable Lateral Raise",
+    "aliases": [
+      "lateral raise",
+      "cable side raise",
+      "single-arm cable lateral raise"
+    ],
+    "equipment": [
+      "cable"
+    ],
+    "unit": "reps",
+    "laterality": "unilateral",
+    "action": "Shoulder abduction",
+    "primary": [
+      "deltoid.lateral"
+    ],
+    "secondary": []
+  },
+  {
+    "id": 205,
+    "slug": "reverse-pec-deck",
+    "name": "Reverse Pec Deck",
+    "aliases": [
+      "rear delt machine",
+      "reverse fly machine",
+      "reverse machine fly"
+    ],
+    "equipment": [
+      "pec_deck"
+    ],
+    "unit": "reps",
+    "laterality": "bilateral",
+    "action": "Horizontal abduction",
+    "primary": [
+      "deltoid.posterior"
+    ],
+    "secondary": [
+      "upper_back"
+    ]
+  },
+  {
+    "id": 206,
+    "slug": "face-pull",
+    "name": "Face Pull",
+    "aliases": [
+      "rope face pull",
+      "cable face pull"
+    ],
+    "equipment": [
+      "cable"
+    ],
+    "unit": "reps",
+    "laterality": "bilateral"
+  },
+  {
+    "id": 207,
+    "slug": "prone-y-raise",
+    "name": "Prone Y-Raise",
+    "aliases": [
+      "Y raise",
+      "incline Y raise",
+      "prone Y",
+      "lower trap raise"
+    ],
+    "equipment": [
+      "dumbbell",
+      "adjustable_bench"
+    ],
+    "unit": "reps",
+    "laterality": "bilateral"
+  },
+  {
+    "id": 208,
+    "slug": "machine-shoulder-press",
+    "name": "Machine Shoulder Press",
+    "aliases": [
+      "shoulder press machine",
+      "seated shoulder press"
+    ],
+    "equipment": [
+      "shoulder_press_machine"
+    ],
+    "unit": "reps",
+    "laterality": "bilateral",
+    "action": "Overhead press",
+    "primary": [
+      "deltoid.anterior"
+    ],
+    "secondary": [
+      "deltoid.lateral",
+      "triceps_brachii"
+    ]
+  },
+  {
+    "id": 209,
+    "slug": "dumbbell-front-raise",
+    "name": "Dumbbell Front Raise",
+    "aliases": [
+      "front raise",
+      "DB front raise",
+      "front delt raise"
+    ],
+    "equipment": [
+      "dumbbell"
+    ],
+    "unit": "reps",
+    "laterality": "bilateral",
+    "action": "Shoulder flexion",
+    "primary": [
+      "deltoid.anterior"
+    ],
+    "secondary": []
+  },
+  {
+    "id": 210,
+    "slug": "bent-over-rear-delt-fly",
+    "name": "Bent-Over Rear Delt Fly",
+    "aliases": [
+      "rear delt fly",
+      "reverse fly",
+      "bent-over reverse fly",
+      "rear lateral raise"
+    ],
+    "equipment": [
+      "dumbbell"
+    ],
+    "unit": "reps",
+    "laterality": "bilateral",
+    "action": "Horizontal abduction",
+    "primary": [
+      "deltoid.posterior"
+    ],
+    "secondary": [
+      "upper_back"
+    ]
+  },
+  {
+    "id": 211,
+    "slug": "cable-external-rotation",
+    "name": "Cable External Rotation",
+    "aliases": [
+      "external rotation",
+      "cable ER",
+      "rotator cuff external rotation"
+    ],
+    "equipment": [
+      "cable"
+    ],
+    "unit": "reps",
+    "laterality": "unilateral"
+  },
+  {
+    "id": 212,
+    "slug": "smith-overhead-press",
+    "name": "Smith Machine Overhead Press",
+    "aliases": [
+      "smith OHP",
+      "smith shoulder press",
+      "smith military press"
+    ],
+    "equipment": [
+      "smith"
+    ],
+    "unit": "reps",
+    "laterality": "bilateral",
+    "action": "Overhead press",
+    "primary": [
+      "deltoid.anterior"
+    ],
+    "secondary": [
+      "deltoid.lateral",
+      "triceps_brachii"
+    ]
+  },
+  {
+    "id": 213,
+    "slug": "cable-rear-delt-fly",
+    "name": "Cable Rear Delt Fly",
+    "aliases": [
+      "cable reverse fly",
+      "cable rear fly",
+      "rear delt cable crossover"
+    ],
+    "equipment": [
+      "cable"
+    ],
+    "unit": "reps",
+    "laterality": "bilateral",
+    "action": "Horizontal abduction",
+    "primary": [
+      "deltoid.posterior"
+    ],
+    "secondary": [
+      "upper_back"
+    ]
+  },
+  {
+    "id": 214,
+    "slug": "lean-away-lateral-raise",
+    "name": "Lean-Away Dumbbell Lateral Raise",
+    "aliases": [
+      "lean-away lateral raise",
+      "leaning lateral raise",
+      "one-arm leaning lateral raise"
+    ],
+    "equipment": [
+      "dumbbell"
+    ],
+    "unit": "reps",
+    "laterality": "unilateral",
+    "action": "Shoulder abduction",
+    "primary": [
+      "deltoid.lateral"
+    ],
+    "secondary": []
+  },
+  {
+    "id": 215,
+    "slug": "side-lying-external-rotation",
+    "name": "Side-Lying Dumbbell External Rotation",
+    "aliases": [
+      "side-lying external rotation",
+      "side-lying ER",
+      "lying dumbbell external rotation"
+    ],
+    "equipment": [
+      "dumbbell",
+      "flat_bench"
+    ],
+    "unit": "reps",
+    "laterality": "unilateral"
+  },
+  {
+    "id": 216,
+    "slug": "arnold-press",
+    "name": "Arnold Press",
+    "aliases": [
+      "Arnold dumbbell press",
+      "rotating dumbbell press"
+    ],
+    "equipment": [
+      "dumbbell",
+      "adjustable_bench"
+    ],
+    "unit": "reps",
+    "laterality": "bilateral",
+    "action": "Overhead press",
+    "primary": [
+      "deltoid.anterior"
+    ],
+    "secondary": [
+      "deltoid.lateral",
+      "triceps_brachii"
+    ]
+  },
+  {
+    "id": 217,
+    "slug": "standing-dumbbell-shoulder-press",
+    "name": "Standing Dumbbell Shoulder Press",
+    "aliases": [
+      "standing DB press",
+      "standing dumbbell overhead press",
+      "DB OHP"
+    ],
+    "equipment": [
+      "dumbbell"
+    ],
+    "unit": "reps",
+    "laterality": "bilateral",
+    "action": "Overhead press",
+    "primary": [
+      "deltoid.anterior"
+    ],
+    "secondary": [
+      "deltoid.lateral",
+      "triceps_brachii"
+    ]
+  },
+  {
+    "id": 218,
+    "slug": "half-kneeling-landmine-press",
+    "name": "Half-Kneeling Landmine Press",
+    "aliases": [
+      "kneeling landmine press",
+      "half-kneeling single-arm landmine press"
+    ],
+    "equipment": [
+      "landmine",
+      "barbell"
+    ],
+    "unit": "reps",
+    "laterality": "unilateral"
+  },
+  {
+    "id": 219,
+    "slug": "standing-landmine-press",
+    "name": "Standing Landmine Press",
+    "aliases": [
+      "landmine press",
+      "standing single-arm landmine press"
+    ],
+    "equipment": [
+      "landmine",
+      "barbell"
+    ],
+    "unit": "reps",
+    "laterality": "unilateral"
+  },
+  {
+    "id": 220,
+    "slug": "kettlebell-overhead-press",
+    "name": "Kettlebell Overhead Press",
+    "aliases": [
+      "KB press",
+      "kettlebell press",
+      "single-arm kettlebell press",
+      "KB OHP"
+    ],
+    "equipment": [
+      "kettlebell"
+    ],
+    "unit": "reps",
+    "laterality": "unilateral",
+    "action": "Overhead press",
+    "primary": [
+      "deltoid.anterior"
+    ],
+    "secondary": [
+      "deltoid.lateral",
+      "triceps_brachii"
+    ]
+  },
+  {
+    "id": 221,
+    "slug": "seated-barbell-overhead-press",
+    "name": "Seated Barbell Overhead Press",
+    "aliases": [
+      "seated OHP",
+      "seated military press",
+      "seated barbell press"
+    ],
+    "equipment": [
+      "barbell",
+      "adjustable_bench",
+      "rack"
+    ],
+    "unit": "reps",
+    "laterality": "bilateral",
+    "action": "Overhead press",
+    "primary": [
+      "deltoid.anterior"
+    ],
+    "secondary": [
+      "deltoid.lateral",
+      "triceps_brachii"
+    ]
+  },
+  {
+    "id": 222,
+    "slug": "band-overhead-press",
+    "name": "Band Overhead Press",
+    "aliases": [
+      "band shoulder press",
+      "resistance band overhead press"
+    ],
+    "equipment": [
+      "band"
+    ],
+    "unit": "reps",
+    "laterality": "bilateral",
+    "action": "Overhead press",
+    "primary": [
+      "deltoid.anterior"
+    ],
+    "secondary": [
+      "deltoid.lateral",
+      "triceps_brachii"
+    ]
+  },
+  {
+    "id": 223,
+    "slug": "pike-push-up",
+    "name": "Pike Push-Up",
+    "aliases": [
+      "pike press-up",
+      "pike pushup",
+      "bodyweight shoulder press"
+    ],
+    "equipment": [],
+    "unit": "reps",
+    "laterality": "bilateral",
+    "action": "Overhead press",
+    "primary": [
+      "deltoid.anterior"
+    ],
+    "secondary": [
+      "deltoid.lateral",
+      "triceps_brachii"
+    ]
+  },
+  {
+    "id": 224,
+    "slug": "seated-dumbbell-lateral-raise",
+    "name": "Seated Dumbbell Lateral Raise",
+    "aliases": [
+      "seated lateral raise",
+      "seated side raise",
+      "seated DB lateral raise"
+    ],
+    "equipment": [
+      "dumbbell",
+      "flat_bench"
+    ],
+    "unit": "reps",
+    "laterality": "bilateral",
+    "action": "Shoulder abduction",
+    "primary": [
+      "deltoid.lateral"
+    ],
+    "secondary": []
+  },
+  {
+    "id": 225,
+    "slug": "band-lateral-raise",
+    "name": "Band Lateral Raise",
+    "aliases": [
+      "band side raise",
+      "resistance band lateral raise"
+    ],
+    "equipment": [
+      "band"
+    ],
+    "unit": "reps",
+    "laterality": "bilateral",
+    "action": "Shoulder abduction",
+    "primary": [
+      "deltoid.lateral"
+    ],
+    "secondary": []
+  },
+  {
+    "id": 226,
+    "slug": "cable-y-raise",
+    "name": "Cable Y-Raise",
+    "aliases": [
+      "cable Y",
+      "low cable Y raise",
+      "cross-cable Y raise"
+    ],
+    "equipment": [
+      "cable"
+    ],
+    "unit": "reps",
+    "laterality": "bilateral"
+  },
+  {
+    "id": 227,
+    "slug": "cable-upright-row",
+    "name": "Cable Upright Row",
+    "aliases": [
+      "upright row",
+      "straight-bar upright row"
+    ],
+    "equipment": [
+      "cable"
+    ],
+    "unit": "reps",
+    "laterality": "bilateral"
+  },
+  {
+    "id": 228,
+    "slug": "band-pull-apart",
+    "name": "Band Pull-Apart",
+    "aliases": [
+      "pull-apart",
+      "band pull apart",
+      "resistance band pull-apart"
+    ],
+    "equipment": [
+      "band"
+    ],
+    "unit": "reps",
+    "laterality": "bilateral",
+    "action": "Horizontal abduction",
+    "primary": [
+      "deltoid.posterior"
+    ],
+    "secondary": [
+      "upper_back"
+    ]
+  },
+  {
+    "id": 229,
+    "slug": "band-face-pull",
+    "name": "Band Face Pull",
+    "aliases": [
+      "face pull with band",
+      "resistance band face pull"
+    ],
+    "equipment": [
+      "band"
+    ],
+    "unit": "reps",
+    "laterality": "bilateral"
+  },
+  {
+    "id": 230,
+    "slug": "incline-prone-rear-delt-raise",
+    "name": "Incline Prone Rear Delt Raise",
+    "aliases": [
+      "incline rear delt raise",
+      "chest-supported rear delt fly",
+      "incline reverse fly"
+    ],
+    "equipment": [
+      "dumbbell",
+      "adjustable_bench"
+    ],
+    "unit": "reps",
+    "laterality": "bilateral",
+    "action": "Horizontal abduction",
+    "primary": [
+      "deltoid.posterior"
+    ],
+    "secondary": [
+      "upper_back"
+    ]
+  },
+  {
+    "id": 231,
+    "slug": "prone-t-raise",
+    "name": "Prone T-Raise",
+    "aliases": [
+      "T raise",
+      "prone T",
+      "incline T raise"
+    ],
+    "equipment": [
+      "dumbbell",
+      "adjustable_bench"
+    ],
+    "unit": "reps",
+    "laterality": "bilateral",
+    "action": "Horizontal abduction",
+    "primary": [
+      "deltoid.posterior"
+    ],
+    "secondary": [
+      "upper_back"
+    ]
+  },
+  {
+    "id": 232,
+    "slug": "band-external-rotation",
+    "name": "Band External Rotation",
+    "aliases": [
+      "band ER",
+      "resistance band external rotation",
+      "band rotator cuff rotation"
+    ],
+    "equipment": [
+      "band"
+    ],
+    "unit": "reps",
+    "laterality": "unilateral"
+  },
+  {
+    "id": 233,
+    "slug": "cable-front-raise",
+    "name": "Cable Front Raise",
+    "aliases": [
+      "cable rope front raise",
+      "low cable front raise"
+    ],
+    "equipment": [
+      "cable"
+    ],
+    "unit": "reps",
+    "laterality": "bilateral",
+    "action": "Shoulder flexion",
+    "primary": [
+      "deltoid.anterior"
+    ],
+    "secondary": []
+  },
+  {
+    "id": 234,
+    "slug": "plate-front-raise",
+    "name": "Plate Front Raise",
+    "aliases": [
+      "plate raise",
+      "front plate raise"
+    ],
+    "equipment": [
+      "plate"
+    ],
+    "unit": "reps",
+    "laterality": "bilateral",
+    "action": "Shoulder flexion",
+    "primary": [
+      "deltoid.anterior"
+    ],
+    "secondary": []
+  },
+  {
+    "id": 235,
+    "slug": "dumbbell-z-press",
+    "name": "Dumbbell Z Press",
+    "aliases": [
+      "Z press",
+      "seated floor shoulder press"
+    ],
+    "equipment": [
+      "dumbbell"
+    ],
+    "unit": "reps",
+    "laterality": "bilateral",
+    "action": "Overhead press",
+    "primary": [
+      "deltoid.anterior"
+    ],
+    "secondary": [
+      "deltoid.lateral",
+      "triceps_brachii"
+    ]
+  },
+  {
+    "id": 236,
+    "slug": "dumbbell-scaption-raise",
+    "name": "Dumbbell Scaption Raise",
+    "aliases": [
+      "scaption",
+      "scaption raise",
+      "full can raise"
+    ],
+    "equipment": [
+      "dumbbell"
+    ],
+    "unit": "reps",
+    "laterality": "bilateral"
+  },
+  {
+    "id": 301,
+    "slug": "pull-up",
+    "name": "Pull-Up",
+    "aliases": [
+      "pullup",
+      "overhand pull-up"
+    ],
+    "equipment": [
+      "pullup_bar"
+    ],
+    "unit": "reps",
+    "laterality": "bilateral",
+    "action": "Vertical pull",
+    "primary": [
+      "latissimus_dorsi"
+    ],
+    "secondary": [
+      "biceps_brachii"
+    ]
+  },
+  {
+    "id": 302,
+    "slug": "assisted-pull-up",
+    "name": "Assisted Pull-Up",
+    "aliases": [
+      "machine-assisted pull-up",
+      "assisted pullup"
+    ],
+    "equipment": [
+      "assisted_pullup"
+    ],
+    "unit": "reps",
+    "laterality": "bilateral",
+    "action": "Vertical pull",
+    "primary": [
+      "latissimus_dorsi"
+    ],
+    "secondary": [
+      "biceps_brachii"
+    ]
+  },
+  {
+    "id": 303,
+    "slug": "lat-pulldown",
+    "name": "Lat Pulldown",
+    "aliases": [
+      "pulldown",
+      "lat pull-down",
+      "wide-grip pulldown"
+    ],
+    "equipment": [
+      "lat_pulldown"
+    ],
+    "unit": "reps",
+    "laterality": "bilateral",
+    "action": "Vertical pull",
+    "primary": [
+      "latissimus_dorsi"
+    ],
+    "secondary": [
+      "biceps_brachii"
+    ]
+  },
+  {
+    "id": 304,
+    "slug": "barbell-row",
+    "name": "Barbell Row",
+    "aliases": [
+      "bent-over row",
+      "BB row",
+      "bent row"
+    ],
+    "equipment": [
+      "barbell"
+    ],
+    "unit": "reps",
+    "laterality": "bilateral",
+    "action": "Row and retract",
+    "primary": [
+      "upper_back"
+    ],
+    "secondary": [
+      "latissimus_dorsi",
+      "biceps_brachii",
+      "deltoid.posterior"
+    ]
+  },
+  {
+    "id": 305,
+    "slug": "seated-cable-row",
+    "name": "Seated Cable Row",
+    "aliases": [
+      "cable row",
+      "seated row",
+      "low row"
+    ],
+    "equipment": [
+      "cable"
+    ],
+    "unit": "reps",
+    "laterality": "bilateral",
+    "action": "Row and retract",
+    "primary": [
+      "upper_back"
+    ],
+    "secondary": [
+      "latissimus_dorsi",
+      "biceps_brachii",
+      "deltoid.posterior"
+    ]
+  },
+  {
+    "id": 306,
+    "slug": "chest-supported-dumbbell-row",
+    "name": "Chest-Supported Dumbbell Row",
+    "aliases": [
+      "incline DB row",
+      "chest-supported row",
+      "prone incline row"
+    ],
+    "equipment": [
+      "dumbbell",
+      "adjustable_bench"
+    ],
+    "unit": "reps",
+    "laterality": "bilateral",
+    "action": "Row and retract",
+    "primary": [
+      "upper_back"
+    ],
+    "secondary": [
+      "latissimus_dorsi",
+      "biceps_brachii",
+      "deltoid.posterior"
+    ]
+  },
+  {
+    "id": 307,
+    "slug": "one-arm-dumbbell-row",
+    "name": "One-Arm Dumbbell Row",
+    "aliases": [
+      "single-arm DB row",
+      "DB row",
+      "one-arm row"
+    ],
+    "equipment": [
+      "dumbbell",
+      "flat_bench"
+    ],
+    "unit": "reps",
+    "laterality": "unilateral",
+    "action": "Row and retract",
+    "primary": [
+      "upper_back"
+    ],
+    "secondary": [
+      "latissimus_dorsi",
+      "biceps_brachii",
+      "deltoid.posterior"
+    ]
+  },
+  {
+    "id": 308,
+    "slug": "dumbbell-shrug",
+    "name": "Dumbbell Shrug",
+    "aliases": [
+      "DB shrug",
+      "shrugs",
+      "trap shrug"
+    ],
+    "equipment": [
+      "dumbbell"
+    ],
+    "unit": "reps",
+    "laterality": "bilateral",
+    "action": "Scapular elevation",
+    "primary": [
+      "trapezius"
+    ],
+    "secondary": []
+  },
+  {
+    "id": 309,
+    "slug": "chin-up",
+    "name": "Chin-Up",
+    "aliases": [
+      "chinup",
+      "underhand pull-up",
+      "supinated pull-up"
+    ],
+    "equipment": [
+      "pullup_bar"
+    ],
+    "unit": "reps",
+    "laterality": "bilateral",
+    "action": "Vertical pull",
+    "primary": [
+      "latissimus_dorsi"
+    ],
+    "secondary": [
+      "biceps_brachii"
+    ]
+  },
+  {
+    "id": 310,
+    "slug": "neutral-grip-pull-up",
+    "name": "Neutral-Grip Pull-Up",
+    "aliases": [
+      "hammer-grip pull-up",
+      "parallel-grip pull-up",
+      "neutral pullup"
+    ],
+    "equipment": [
+      "pullup_bar"
+    ],
+    "unit": "reps",
+    "laterality": "bilateral",
+    "action": "Vertical pull",
+    "primary": [
+      "latissimus_dorsi"
+    ],
+    "secondary": [
+      "biceps_brachii"
+    ]
+  },
+  {
+    "id": 311,
+    "slug": "close-grip-pulldown",
+    "name": "Close-Grip Pulldown",
+    "aliases": [
+      "V-bar pulldown",
+      "close-grip lat pulldown",
+      "neutral-grip pulldown"
+    ],
+    "equipment": [
+      "lat_pulldown"
+    ],
+    "unit": "reps",
+    "laterality": "bilateral",
+    "action": "Vertical pull",
+    "primary": [
+      "latissimus_dorsi"
+    ],
+    "secondary": [
+      "biceps_brachii"
+    ]
+  },
+  {
+    "id": 312,
+    "slug": "wide-grip-cable-row",
+    "name": "Wide-Grip Cable Row",
+    "aliases": [
+      "wide cable row",
+      "wide-grip seated row",
+      "upper back cable row"
+    ],
+    "equipment": [
+      "cable"
+    ],
+    "unit": "reps",
+    "laterality": "bilateral",
+    "action": "Row and retract",
+    "primary": [
+      "upper_back"
+    ],
+    "secondary": [
+      "latissimus_dorsi",
+      "biceps_brachii",
+      "deltoid.posterior"
+    ]
+  },
+  {
+    "id": 313,
+    "slug": "inverted-row",
+    "name": "Inverted Row",
+    "aliases": [
+      "bodyweight row",
+      "Australian pull-up",
+      "body row"
+    ],
+    "equipment": [
+      "barbell",
+      "rack"
+    ],
+    "unit": "reps",
+    "laterality": "bilateral",
+    "action": "Row and retract",
+    "primary": [
+      "upper_back"
+    ],
+    "secondary": [
+      "latissimus_dorsi",
+      "biceps_brachii",
+      "deltoid.posterior"
+    ]
+  },
+  {
+    "id": 314,
+    "slug": "barbell-shrug",
+    "name": "Barbell Shrug",
+    "aliases": [
+      "BB shrug",
+      "shrugs",
+      "trap shrug"
+    ],
+    "equipment": [
+      "barbell"
+    ],
+    "unit": "reps",
+    "laterality": "bilateral",
+    "action": "Scapular elevation",
+    "primary": [
+      "trapezius"
+    ],
+    "secondary": []
+  },
+  {
+    "id": 315,
+    "slug": "single-arm-cable-row",
+    "name": "Single-Arm Cable Row",
+    "aliases": [
+      "one-arm cable row",
+      "single-arm row"
+    ],
+    "equipment": [
+      "cable"
+    ],
+    "unit": "reps",
+    "laterality": "unilateral",
+    "action": "Row and retract",
+    "primary": [
+      "upper_back"
+    ],
+    "secondary": [
+      "latissimus_dorsi",
+      "biceps_brachii",
+      "deltoid.posterior"
+    ]
+  },
+  {
+    "id": 316,
+    "slug": "t-bar-row",
+    "name": "T-Bar Row",
+    "aliases": [
+      "T-bar",
+      "T bar row",
+      "Tbar row"
+    ],
+    "equipment": [
+      "t_bar"
+    ],
+    "unit": "reps",
+    "laterality": "bilateral",
+    "action": "Row and retract",
+    "primary": [
+      "upper_back"
+    ],
+    "secondary": [
+      "latissimus_dorsi",
+      "biceps_brachii",
+      "deltoid.posterior"
+    ]
+  },
+  {
+    "id": 317,
+    "slug": "landmine-meadows-row",
+    "name": "Landmine Meadows Row",
+    "aliases": [
+      "Meadows row",
+      "landmine row",
+      "one-arm landmine row"
+    ],
+    "equipment": [
+      "landmine",
+      "barbell"
+    ],
+    "unit": "reps",
+    "laterality": "unilateral"
+  },
+  {
+    "id": 318,
+    "slug": "pendlay-row",
+    "name": "Pendlay Row",
+    "aliases": [
+      "Pendlay",
+      "dead-stop row",
+      "strict barbell row"
+    ],
+    "equipment": [
+      "barbell"
+    ],
+    "unit": "reps",
+    "laterality": "bilateral",
+    "action": "Row and retract",
+    "primary": [
+      "upper_back"
+    ],
+    "secondary": [
+      "latissimus_dorsi",
+      "biceps_brachii",
+      "deltoid.posterior"
+    ]
+  },
+  {
+    "id": 319,
+    "slug": "seal-row",
+    "name": "Seal Row",
+    "aliases": [
+      "bench row",
+      "prone barbell row",
+      "seal"
+    ],
+    "equipment": [
+      "barbell",
+      "flat_bench"
+    ],
+    "unit": "reps",
+    "laterality": "bilateral",
+    "action": "Row and retract",
+    "primary": [
+      "upper_back"
+    ],
+    "secondary": [
+      "latissimus_dorsi",
+      "biceps_brachii",
+      "deltoid.posterior"
+    ]
+  },
+  {
+    "id": 320,
+    "slug": "underhand-barbell-row",
+    "name": "Underhand Barbell Row",
+    "aliases": [
+      "reverse-grip row",
+      "Yates row",
+      "supinated barbell row"
+    ],
+    "equipment": [
+      "barbell"
+    ],
+    "unit": "reps",
+    "laterality": "bilateral",
+    "action": "Row and retract",
+    "primary": [
+      "upper_back"
+    ],
+    "secondary": [
+      "latissimus_dorsi",
+      "biceps_brachii",
+      "deltoid.posterior"
+    ]
+  },
+  {
+    "id": 321,
+    "slug": "kettlebell-row",
+    "name": "Kettlebell Row",
+    "aliases": [
+      "KB row",
+      "one-arm kettlebell row",
+      "single-arm KB row"
+    ],
+    "equipment": [
+      "kettlebell",
+      "flat_bench"
+    ],
+    "unit": "reps",
+    "laterality": "unilateral",
+    "action": "Row and retract",
+    "primary": [
+      "upper_back"
+    ],
+    "secondary": [
+      "latissimus_dorsi",
+      "biceps_brachii",
+      "deltoid.posterior"
+    ]
+  },
+  {
+    "id": 322,
+    "slug": "ring-row",
+    "name": "Ring Row",
+    "aliases": [
+      "ring inverted row",
+      "rings row",
+      "suspension row"
+    ],
+    "equipment": [
+      "rings"
+    ],
+    "unit": "reps",
+    "laterality": "bilateral",
+    "action": "Row and retract",
+    "primary": [
+      "upper_back"
+    ],
+    "secondary": [
+      "latissimus_dorsi",
+      "biceps_brachii",
+      "deltoid.posterior"
+    ]
+  },
+  {
+    "id": 323,
+    "slug": "band-seated-row",
+    "name": "Band Seated Row",
+    "aliases": [
+      "band row",
+      "seated band row",
+      "resistance band row"
+    ],
+    "equipment": [
+      "band"
+    ],
+    "unit": "reps",
+    "laterality": "bilateral",
+    "action": "Row and retract",
+    "primary": [
+      "upper_back"
+    ],
+    "secondary": [
+      "latissimus_dorsi",
+      "biceps_brachii",
+      "deltoid.posterior"
+    ]
+  },
+  {
+    "id": 324,
+    "slug": "smith-machine-row",
+    "name": "Smith Machine Row",
+    "aliases": [
+      "Smith row",
+      "Smith bent-over row"
+    ],
+    "equipment": [
+      "smith"
+    ],
+    "unit": "reps",
+    "laterality": "bilateral",
+    "action": "Row and retract",
+    "primary": [
+      "upper_back"
+    ],
+    "secondary": [
+      "latissimus_dorsi",
+      "biceps_brachii",
+      "deltoid.posterior"
+    ]
+  },
+  {
+    "id": 325,
+    "slug": "straight-arm-cable-pulldown",
+    "name": "Straight-Arm Cable Pulldown",
+    "aliases": [
+      "straight-arm pulldown",
+      "cable pullover",
+      "straight-arm lat pulldown"
+    ],
+    "equipment": [
+      "cable"
+    ],
+    "unit": "reps",
+    "laterality": "bilateral",
+    "action": "Shoulder extension",
+    "primary": [
+      "latissimus_dorsi"
+    ],
+    "secondary": []
+  },
+  {
+    "id": 326,
+    "slug": "dumbbell-pullover",
+    "name": "Dumbbell Pullover",
+    "aliases": [
+      "DB pullover",
+      "pullover",
+      "lying pullover"
+    ],
+    "equipment": [
+      "dumbbell",
+      "flat_bench"
+    ],
+    "unit": "reps",
+    "laterality": "bilateral"
+  },
+  {
+    "id": 327,
+    "slug": "band-straight-arm-pulldown",
+    "name": "Band Straight-Arm Pulldown",
+    "aliases": [
+      "band pullover",
+      "banded straight-arm pulldown"
+    ],
+    "equipment": [
+      "band"
+    ],
+    "unit": "reps",
+    "laterality": "bilateral",
+    "action": "Shoulder extension",
+    "primary": [
+      "latissimus_dorsi"
+    ],
+    "secondary": []
+  },
+  {
+    "id": 328,
+    "slug": "wide-grip-pull-up",
+    "name": "Wide-Grip Pull-Up",
+    "aliases": [
+      "wide pull-up",
+      "wide-grip pullup"
+    ],
+    "equipment": [
+      "pullup_bar"
+    ],
+    "unit": "reps",
+    "laterality": "bilateral",
+    "action": "Vertical pull",
+    "primary": [
+      "latissimus_dorsi"
+    ],
+    "secondary": [
+      "biceps_brachii"
+    ]
+  },
+  {
+    "id": 329,
+    "slug": "underhand-lat-pulldown",
+    "name": "Underhand Lat Pulldown",
+    "aliases": [
+      "reverse-grip pulldown",
+      "supinated pulldown",
+      "chin-up pulldown"
+    ],
+    "equipment": [
+      "lat_pulldown"
+    ],
+    "unit": "reps",
+    "laterality": "bilateral",
+    "action": "Vertical pull",
+    "primary": [
+      "latissimus_dorsi"
+    ],
+    "secondary": [
+      "biceps_brachii"
+    ]
+  },
+  {
+    "id": 330,
+    "slug": "single-arm-cable-pulldown",
+    "name": "Single-Arm Cable Pulldown",
+    "aliases": [
+      "one-arm pulldown",
+      "single-arm lat pulldown",
+      "kneeling one-arm pulldown"
+    ],
+    "equipment": [
+      "cable"
+    ],
+    "unit": "reps",
+    "laterality": "unilateral",
+    "action": "Vertical pull",
+    "primary": [
+      "latissimus_dorsi"
+    ],
+    "secondary": [
+      "biceps_brachii"
+    ]
+  },
+  {
+    "id": 331,
+    "slug": "neutral-grip-lat-pulldown",
+    "name": "Neutral-Grip Lat Pulldown",
+    "aliases": [
+      "parallel-grip pulldown",
+      "wide neutral pulldown",
+      "hammer-grip pulldown"
+    ],
+    "equipment": [
+      "lat_pulldown"
+    ],
+    "unit": "reps",
+    "laterality": "bilateral",
+    "action": "Vertical pull",
+    "primary": [
+      "latissimus_dorsi"
+    ],
+    "secondary": [
+      "biceps_brachii"
+    ]
+  },
+  {
+    "id": 332,
+    "slug": "band-lat-pulldown",
+    "name": "Band Lat Pulldown",
+    "aliases": [
+      "band pulldown",
+      "resistance band pulldown",
+      "kneeling band pulldown"
+    ],
+    "equipment": [
+      "band"
+    ],
+    "unit": "reps",
+    "laterality": "bilateral",
+    "action": "Vertical pull",
+    "primary": [
+      "latissimus_dorsi"
+    ],
+    "secondary": [
+      "biceps_brachii"
+    ]
+  },
+  {
+    "id": 333,
+    "slug": "ring-pull-up",
+    "name": "Ring Pull-Up",
+    "aliases": [
+      "rings pull-up",
+      "ring pullup"
+    ],
+    "equipment": [
+      "rings"
+    ],
+    "unit": "reps",
+    "laterality": "bilateral",
+    "action": "Vertical pull",
+    "primary": [
+      "latissimus_dorsi"
+    ],
+    "secondary": [
+      "biceps_brachii"
+    ]
+  },
+  {
+    "id": 334,
+    "slug": "band-assisted-pull-up",
+    "name": "Band-Assisted Pull-Up",
+    "aliases": [
+      "band pull-up",
+      "banded pull-up",
+      "assisted pull-up with band"
+    ],
+    "equipment": [
+      "pullup_bar",
+      "band"
+    ],
+    "unit": "reps",
+    "laterality": "bilateral",
+    "action": "Vertical pull",
+    "primary": [
+      "latissimus_dorsi"
+    ],
+    "secondary": [
+      "biceps_brachii"
+    ]
+  },
+  {
+    "id": 335,
+    "slug": "trap-bar-shrug",
+    "name": "Trap-Bar Shrug",
+    "aliases": [
+      "hex bar shrug",
+      "hex shrug",
+      "shrugs"
+    ],
+    "equipment": [
+      "trap_bar"
+    ],
+    "unit": "reps",
+    "laterality": "bilateral",
+    "action": "Scapular elevation",
+    "primary": [
+      "trapezius"
+    ],
+    "secondary": []
+  },
+  {
+    "id": 336,
+    "slug": "cable-shrug",
+    "name": "Cable Shrug",
+    "aliases": [
+      "low-pulley shrug",
+      "cable trap shrug"
+    ],
+    "equipment": [
+      "cable"
+    ],
+    "unit": "reps",
+    "laterality": "bilateral",
+    "action": "Scapular elevation",
+    "primary": [
+      "trapezius"
+    ],
+    "secondary": []
+  },
+  {
+    "id": 337,
+    "slug": "smith-machine-shrug",
+    "name": "Smith Machine Shrug",
+    "aliases": [
+      "Smith shrug",
+      "Smith machine trap shrug"
+    ],
+    "equipment": [
+      "smith"
+    ],
+    "unit": "reps",
+    "laterality": "bilateral",
+    "action": "Scapular elevation",
+    "primary": [
+      "trapezius"
+    ],
+    "secondary": []
+  },
+  {
+    "id": 338,
+    "slug": "chest-supported-t-bar-row",
+    "name": "Chest-Supported T-Bar Row",
+    "aliases": [
+      "supported T-bar row",
+      "chest-supported row machine",
+      "lying T-bar row"
+    ],
+    "equipment": [
+      "t_bar"
+    ],
+    "unit": "reps",
+    "laterality": "bilateral",
+    "action": "Row and retract",
+    "primary": [
+      "upper_back"
+    ],
+    "secondary": [
+      "latissimus_dorsi",
+      "biceps_brachii",
+      "deltoid.posterior"
+    ]
+  },
+  {
+    "id": 339,
+    "slug": "wide-grip-chest-supported-t-bar-row",
+    "name": "Wide-Grip Chest-Supported T-Bar Row",
+    "aliases": [
+      "wide T-bar row",
+      "wide-grip supported T-bar row"
+    ],
+    "equipment": [
+      "t_bar"
+    ],
+    "unit": "reps",
+    "laterality": "bilateral",
+    "action": "Row and retract",
+    "primary": [
+      "upper_back"
+    ],
+    "secondary": [
+      "latissimus_dorsi",
+      "biceps_brachii",
+      "deltoid.posterior"
+    ]
+  },
+  {
+    "id": 340,
+    "slug": "renegade-row",
+    "name": "Renegade Row",
+    "aliases": [
+      "plank row",
+      "renegade dumbbell row",
+      "push-up position row"
+    ],
+    "equipment": [
+      "dumbbell"
+    ],
+    "unit": "reps",
+    "laterality": "alternating"
+  },
+  {
+    "id": 341,
+    "slug": "band-shrug",
+    "name": "Band Shrug",
+    "aliases": [
+      "banded shrug",
+      "resistance band shrug"
+    ],
+    "equipment": [
+      "band"
+    ],
+    "unit": "reps",
+    "laterality": "bilateral",
+    "action": "Scapular elevation",
+    "primary": [
+      "trapezius"
+    ],
+    "secondary": []
+  },
+  {
+    "id": 342,
+    "slug": "scapular-pull-up",
+    "name": "Scapular Pull-Up",
+    "aliases": [
+      "scap pull-up",
+      "scapular pull",
+      "scap pulls"
+    ],
+    "equipment": [
+      "pullup_bar"
+    ],
+    "unit": "reps",
+    "laterality": "bilateral"
+  },
+  {
+    "id": 401,
+    "slug": "barbell-back-squat",
+    "name": "Barbell Back Squat",
+    "aliases": [
+      "back squat",
+      "BB squat",
+      "high bar squat",
+      "low bar squat",
+      "squat"
+    ],
+    "equipment": [
+      "barbell",
+      "rack"
+    ],
+    "unit": "reps",
+    "laterality": "bilateral",
+    "action": "Knee and hip extension",
+    "primary": [
+      "quadriceps",
+      "gluteus_maximus"
+    ],
+    "secondary": []
+  },
+  {
+    "id": 402,
+    "slug": "leg-press",
+    "name": "Leg Press",
+    "aliases": [
+      "45 degree leg press",
+      "sled leg press",
+      "machine leg press"
+    ],
+    "equipment": [
+      "leg_press"
+    ],
+    "unit": "reps",
+    "laterality": "bilateral",
+    "action": "Knee and hip extension",
+    "primary": [
+      "quadriceps",
+      "gluteus_maximus"
+    ],
+    "secondary": []
+  },
+  {
+    "id": 403,
+    "slug": "bulgarian-split-squat",
+    "name": "Bulgarian Split Squat",
+    "aliases": [
+      "BSS",
+      "rear foot elevated split squat",
+      "RFESS",
+      "split squat"
+    ],
+    "equipment": [
+      "dumbbell",
+      "flat_bench"
+    ],
+    "unit": "reps",
+    "laterality": "unilateral",
+    "action": "Knee and hip extension",
+    "primary": [
+      "quadriceps",
+      "gluteus_maximus"
+    ],
+    "secondary": []
+  },
+  {
+    "id": 404,
+    "slug": "leg-extension",
+    "name": "Leg Extension",
+    "aliases": [
+      "knee extension",
+      "quad extension",
+      "machine leg extension"
+    ],
+    "equipment": [
+      "leg_extension"
+    ],
+    "unit": "reps",
+    "laterality": "bilateral",
+    "action": "Knee extension",
+    "primary": [
+      "quadriceps"
+    ],
+    "secondary": []
+  },
+  {
+    "id": 405,
+    "slug": "goblet-squat",
+    "name": "Goblet Squat",
+    "aliases": [
+      "DB goblet squat",
+      "dumbbell goblet squat",
+      "goblet"
+    ],
+    "equipment": [
+      "dumbbell"
+    ],
+    "unit": "reps",
+    "laterality": "bilateral",
+    "action": "Knee and hip extension",
+    "primary": [
+      "quadriceps",
+      "gluteus_maximus"
+    ],
+    "secondary": []
+  },
+  {
+    "id": 406,
+    "slug": "barbell-front-squat",
+    "name": "Barbell Front Squat",
+    "aliases": [
+      "front squat",
+      "BB front squat"
+    ],
+    "equipment": [
+      "barbell",
+      "rack"
+    ],
+    "unit": "reps",
+    "laterality": "bilateral",
+    "action": "Knee and hip extension",
+    "primary": [
+      "quadriceps",
+      "gluteus_maximus"
+    ],
+    "secondary": []
+  },
+  {
+    "id": 407,
+    "slug": "smith-squat",
+    "name": "Smith Machine Squat",
+    "aliases": [
+      "smith squat",
+      "machine squat"
+    ],
+    "equipment": [
+      "smith"
+    ],
+    "unit": "reps",
+    "laterality": "bilateral",
+    "action": "Knee and hip extension",
+    "primary": [
+      "quadriceps",
+      "gluteus_maximus"
+    ],
+    "secondary": []
+  },
+  {
+    "id": 408,
+    "slug": "bodyweight-squat",
+    "name": "Bodyweight Squat",
+    "aliases": [
+      "air squat",
+      "BW squat",
+      "free squat"
+    ],
+    "equipment": [],
+    "unit": "reps",
+    "laterality": "bilateral",
+    "action": "Knee and hip extension",
+    "primary": [
+      "quadriceps",
+      "gluteus_maximus"
+    ],
+    "secondary": []
+  },
+  {
+    "id": 409,
+    "slug": "dumbbell-reverse-lunge",
+    "name": "Dumbbell Reverse Lunge",
+    "aliases": [
+      "reverse lunge",
+      "DB reverse lunge",
+      "backward lunge",
+      "step-back lunge"
+    ],
+    "equipment": [
+      "dumbbell"
+    ],
+    "unit": "reps",
+    "laterality": "alternating",
+    "action": "Knee and hip extension",
+    "primary": [
+      "quadriceps",
+      "gluteus_maximus"
+    ],
+    "secondary": []
+  },
+  {
+    "id": 410,
+    "slug": "dumbbell-step-up",
+    "name": "Dumbbell Step-Up",
+    "aliases": [
+      "step-up",
+      "box step-up",
+      "DB step up",
+      "step ups"
+    ],
+    "equipment": [
+      "dumbbell",
+      "step"
+    ],
+    "unit": "reps",
+    "laterality": "unilateral",
+    "action": "Knee and hip extension",
+    "primary": [
+      "quadriceps",
+      "gluteus_maximus"
+    ],
+    "secondary": []
+  },
+  {
+    "id": 411,
+    "slug": "dumbbell-walking-lunge",
+    "name": "Dumbbell Walking Lunge",
+    "aliases": [
+      "walking lunge",
+      "DB walking lunge",
+      "lunges"
+    ],
+    "equipment": [
+      "dumbbell"
+    ],
+    "unit": "reps",
+    "laterality": "alternating",
+    "action": "Knee and hip extension",
+    "primary": [
+      "quadriceps",
+      "gluteus_maximus"
+    ],
+    "secondary": []
+  },
+  {
+    "id": 412,
+    "slug": "reclined-leg-extension",
+    "name": "Reclined Leg Extension",
+    "aliases": [
+      "reclined knee extension",
+      "lean-back leg extension"
+    ],
+    "equipment": [
+      "leg_extension"
+    ],
+    "unit": "reps",
+    "laterality": "bilateral",
+    "action": "Knee extension",
+    "primary": [
+      "quadriceps"
+    ],
+    "secondary": []
+  },
+  {
+    "id": 413,
+    "slug": "hack-squat",
+    "name": "Hack Squat",
+    "aliases": [
+      "hack machine squat",
+      "machine hack squat",
+      "hack"
+    ],
+    "equipment": [
+      "hack_squat"
+    ],
+    "unit": "reps",
+    "laterality": "bilateral",
+    "action": "Knee and hip extension",
+    "primary": [
+      "quadriceps",
+      "gluteus_maximus"
+    ],
+    "secondary": []
+  },
+  {
+    "id": 414,
+    "slug": "pendulum-squat",
+    "name": "Pendulum Squat",
+    "aliases": [
+      "pendulum",
+      "pendulum machine squat"
+    ],
+    "equipment": [
+      "pendulum_squat"
+    ],
+    "unit": "reps",
+    "laterality": "bilateral",
+    "action": "Knee and hip extension",
+    "primary": [
+      "quadriceps",
+      "gluteus_maximus"
+    ],
+    "secondary": []
+  },
+  {
+    "id": 415,
+    "slug": "belt-squat",
+    "name": "Belt Squat",
+    "aliases": [
+      "hip belt squat",
+      "belt squat machine"
+    ],
+    "equipment": [
+      "belt_squat"
+    ],
+    "unit": "reps",
+    "laterality": "bilateral",
+    "action": "Knee and hip extension",
+    "primary": [
+      "quadriceps",
+      "gluteus_maximus"
+    ],
+    "secondary": []
+  },
+  {
+    "id": 416,
+    "slug": "reverse-hack-squat",
+    "name": "Reverse Hack Squat",
+    "aliases": [
+      "reverse hack",
+      "facing hack squat"
+    ],
+    "equipment": [
+      "hack_squat"
+    ],
+    "unit": "reps",
+    "laterality": "bilateral",
+    "action": "Knee and hip extension",
+    "primary": [
+      "quadriceps",
+      "gluteus_maximus"
+    ],
+    "secondary": []
+  },
+  {
+    "id": 417,
+    "slug": "kettlebell-goblet-squat",
+    "name": "Kettlebell Goblet Squat",
+    "aliases": [
+      "KB goblet squat",
+      "kettlebell squat"
+    ],
+    "equipment": [
+      "kettlebell"
+    ],
+    "unit": "reps",
+    "laterality": "bilateral",
+    "action": "Knee and hip extension",
+    "primary": [
+      "quadriceps",
+      "gluteus_maximus"
+    ],
+    "secondary": []
+  },
+  {
+    "id": 418,
+    "slug": "double-kettlebell-front-squat",
+    "name": "Double Kettlebell Front Squat",
+    "aliases": [
+      "double KB front squat",
+      "KB front squat",
+      "kettlebell front squat"
+    ],
+    "equipment": [
+      "kettlebell"
+    ],
+    "unit": "reps",
+    "laterality": "bilateral",
+    "action": "Knee and hip extension",
+    "primary": [
+      "quadriceps",
+      "gluteus_maximus"
+    ],
+    "secondary": []
+  },
+  {
+    "id": 419,
+    "slug": "landmine-squat",
+    "name": "Landmine Squat",
+    "aliases": [
+      "landmine goblet squat",
+      "barbell landmine squat"
+    ],
+    "equipment": [
+      "landmine",
+      "barbell"
+    ],
+    "unit": "reps",
+    "laterality": "bilateral",
+    "action": "Knee and hip extension",
+    "primary": [
+      "quadriceps",
+      "gluteus_maximus"
+    ],
+    "secondary": []
+  },
+  {
+    "id": 420,
+    "slug": "heel-elevated-goblet-squat",
+    "name": "Heel-Elevated Goblet Squat",
+    "aliases": [
+      "heels elevated goblet squat",
+      "cyclist squat",
+      "heel-raised squat"
+    ],
+    "equipment": [
+      "dumbbell",
+      "plate"
+    ],
+    "unit": "reps",
+    "laterality": "bilateral",
+    "action": "Knee and hip extension",
+    "primary": [
+      "quadriceps",
+      "gluteus_maximus"
+    ],
+    "secondary": []
+  },
+  {
+    "id": 421,
+    "slug": "dumbbell-sumo-squat",
+    "name": "Dumbbell Sumo Squat",
+    "aliases": [
+      "sumo squat",
+      "DB sumo squat",
+      "plie squat"
+    ],
+    "equipment": [
+      "dumbbell"
+    ],
+    "unit": "reps",
+    "laterality": "bilateral",
+    "action": "Knee and hip extension",
+    "primary": [
+      "quadriceps",
+      "gluteus_maximus"
+    ],
+    "secondary": []
+  },
+  {
+    "id": 422,
+    "slug": "box-squat",
+    "name": "Box Squat",
+    "aliases": [
+      "barbell box squat",
+      "squat to box"
+    ],
+    "equipment": [
+      "barbell",
+      "rack",
+      "step"
+    ],
+    "unit": "reps",
+    "laterality": "bilateral",
+    "action": "Knee and hip extension",
+    "primary": [
+      "quadriceps",
+      "gluteus_maximus"
+    ],
+    "secondary": []
+  },
+  {
+    "id": 423,
+    "slug": "smith-machine-split-squat",
+    "name": "Smith Machine Split Squat",
+    "aliases": [
+      "smith split squat",
+      "smith lunge"
+    ],
+    "equipment": [
+      "smith"
+    ],
+    "unit": "reps",
+    "laterality": "unilateral",
+    "action": "Knee and hip extension",
+    "primary": [
+      "quadriceps",
+      "gluteus_maximus"
+    ],
+    "secondary": []
+  },
+  {
+    "id": 424,
+    "slug": "barbell-reverse-lunge",
+    "name": "Barbell Reverse Lunge",
+    "aliases": [
+      "BB reverse lunge",
+      "barbell lunge"
+    ],
+    "equipment": [
+      "barbell",
+      "rack"
+    ],
+    "unit": "reps",
+    "laterality": "alternating",
+    "action": "Knee and hip extension",
+    "primary": [
+      "quadriceps",
+      "gluteus_maximus"
+    ],
+    "secondary": []
+  },
+  {
+    "id": 425,
+    "slug": "dumbbell-forward-lunge",
+    "name": "Dumbbell Forward Lunge",
+    "aliases": [
+      "forward lunge",
+      "DB lunge",
+      "front lunge"
+    ],
+    "equipment": [
+      "dumbbell"
+    ],
+    "unit": "reps",
+    "laterality": "alternating",
+    "action": "Knee and hip extension",
+    "primary": [
+      "quadriceps",
+      "gluteus_maximus"
+    ],
+    "secondary": []
+  },
+  {
+    "id": 426,
+    "slug": "dumbbell-lateral-lunge",
+    "name": "Dumbbell Lateral Lunge",
+    "aliases": [
+      "side lunge",
+      "DB lateral lunge",
+      "lateral lunge"
+    ],
+    "equipment": [
+      "dumbbell"
+    ],
+    "unit": "reps",
+    "laterality": "alternating"
+  },
+  {
+    "id": 427,
+    "slug": "cossack-squat",
+    "name": "Cossack Squat",
+    "aliases": [
+      "cossack",
+      "side-to-side squat"
+    ],
+    "equipment": [],
+    "unit": "reps",
+    "laterality": "alternating"
+  },
+  {
+    "id": 428,
+    "slug": "sissy-squat",
+    "name": "Sissy Squat",
+    "aliases": [
+      "sissy",
+      "bodyweight knee extension squat"
+    ],
+    "equipment": [],
+    "unit": "reps",
+    "laterality": "bilateral",
+    "action": "Knee extension",
+    "primary": [
+      "quadriceps"
+    ],
+    "secondary": []
+  },
+  {
+    "id": 429,
+    "slug": "single-leg-leg-press",
+    "name": "Single-Leg Leg Press",
+    "aliases": [
+      "one-leg leg press",
+      "unilateral leg press",
+      "SL leg press"
+    ],
+    "equipment": [
+      "leg_press"
+    ],
+    "unit": "reps",
+    "laterality": "unilateral",
+    "action": "Knee and hip extension",
+    "primary": [
+      "quadriceps",
+      "gluteus_maximus"
+    ],
+    "secondary": []
+  },
+  {
+    "id": 430,
+    "slug": "bodyweight-split-squat",
+    "name": "Bodyweight Split Squat",
+    "aliases": [
+      "split squat",
+      "static lunge",
+      "BW split squat"
+    ],
+    "equipment": [],
+    "unit": "reps",
+    "laterality": "unilateral",
+    "action": "Knee and hip extension",
+    "primary": [
+      "quadriceps",
+      "gluteus_maximus"
+    ],
+    "secondary": []
+  },
+  {
+    "id": 431,
+    "slug": "kettlebell-goblet-reverse-lunge",
+    "name": "Kettlebell Goblet Reverse Lunge",
+    "aliases": [
+      "KB reverse lunge",
+      "goblet reverse lunge",
+      "goblet lunge"
+    ],
+    "equipment": [
+      "kettlebell"
+    ],
+    "unit": "reps",
+    "laterality": "alternating",
+    "action": "Knee and hip extension",
+    "primary": [
+      "quadriceps",
+      "gluteus_maximus"
+    ],
+    "secondary": []
+  },
+  {
+    "id": 432,
+    "slug": "box-pistol-squat",
+    "name": "Box Pistol Squat",
+    "aliases": [
+      "single-leg box squat",
+      "pistol to box",
+      "box single-leg squat"
+    ],
+    "equipment": [
+      "step"
+    ],
+    "unit": "reps",
+    "laterality": "unilateral",
+    "action": "Knee and hip extension",
+    "primary": [
+      "quadriceps",
+      "gluteus_maximus"
+    ],
+    "secondary": []
+  },
+  {
+    "id": 433,
+    "slug": "dumbbell-curtsy-lunge",
+    "name": "Dumbbell Curtsy Lunge",
+    "aliases": [
+      "curtsy lunge",
+      "DB curtsy lunge",
+      "crossover lunge"
+    ],
+    "equipment": [
+      "dumbbell"
+    ],
+    "unit": "reps",
+    "laterality": "alternating"
+  },
+  {
+    "id": 434,
+    "slug": "front-foot-elevated-split-squat",
+    "name": "Front-Foot-Elevated Split Squat",
+    "aliases": [
+      "FFE split squat",
+      "deficit split squat",
+      "elevated split squat"
+    ],
+    "equipment": [
+      "dumbbell",
+      "step"
+    ],
+    "unit": "reps",
+    "laterality": "unilateral",
+    "action": "Knee and hip extension",
+    "primary": [
+      "quadriceps",
+      "gluteus_maximus"
+    ],
+    "secondary": []
+  },
+  {
+    "id": 435,
+    "slug": "single-leg-leg-extension",
+    "name": "Single-Leg Leg Extension",
+    "aliases": [
+      "one-leg leg extension",
+      "unilateral leg extension",
+      "SL leg extension"
+    ],
+    "equipment": [
+      "leg_extension"
+    ],
+    "unit": "reps",
+    "laterality": "unilateral",
+    "action": "Knee extension",
+    "primary": [
+      "quadriceps"
+    ],
+    "secondary": []
+  },
+  {
+    "id": 436,
+    "slug": "band-spanish-squat",
+    "name": "Band Spanish Squat",
+    "aliases": [
+      "Spanish squat",
+      "band squat"
+    ],
+    "equipment": [
+      "band"
+    ],
+    "unit": "reps",
+    "laterality": "bilateral",
+    "action": "Knee extension",
+    "primary": [
+      "quadriceps"
+    ],
+    "secondary": []
+  },
+  {
+    "id": 501,
+    "slug": "barbell-romanian-deadlift",
+    "name": "Barbell Romanian Deadlift",
+    "aliases": [
+      "RDL",
+      "BB RDL",
+      "romanian deadlift",
+      "barbell RDL"
+    ],
+    "equipment": [
+      "barbell"
+    ],
+    "unit": "reps",
+    "laterality": "bilateral",
+    "action": "Hip hinge",
+    "primary": [
+      "hamstrings",
+      "gluteus_maximus"
+    ],
+    "secondary": [
+      "erectors"
+    ]
+  },
+  {
+    "id": 502,
+    "slug": "barbell-hip-thrust",
+    "name": "Barbell Hip Thrust",
+    "aliases": [
+      "hip thrust",
+      "BB hip thrust",
+      "glute thrust"
+    ],
+    "equipment": [
+      "barbell",
+      "flat_bench"
+    ],
+    "unit": "reps",
+    "laterality": "bilateral",
+    "action": "Hip extension",
+    "primary": [
+      "gluteus_maximus"
+    ],
+    "secondary": []
+  },
+  {
+    "id": 503,
+    "slug": "seated-leg-curl",
+    "name": "Seated Leg Curl",
+    "aliases": [
+      "seated hamstring curl",
+      "leg curl",
+      "hamstring curl machine"
+    ],
+    "equipment": [
+      "leg_curl_seated"
+    ],
+    "unit": "reps",
+    "laterality": "bilateral",
+    "action": "Knee flexion",
+    "primary": [
+      "hamstrings"
+    ],
+    "secondary": []
+  },
+  {
+    "id": 504,
+    "slug": "lying-leg-curl",
+    "name": "Lying Leg Curl",
+    "aliases": [
+      "prone leg curl",
+      "lying hamstring curl",
+      "leg curl"
+    ],
+    "equipment": [
+      "leg_curl_lying"
+    ],
+    "unit": "reps",
+    "laterality": "bilateral",
+    "action": "Knee flexion",
+    "primary": [
+      "hamstrings"
+    ],
+    "secondary": []
+  },
+  {
+    "id": 505,
+    "slug": "back-extension",
+    "name": "45-Degree Back Extension",
+    "aliases": [
+      "back extension",
+      "hyperextension",
+      "45 degree hyperextension",
+      "roman chair",
+      "back raise"
+    ],
+    "equipment": [
+      "back_extension"
+    ],
+    "unit": "reps",
+    "laterality": "bilateral"
+  },
+  {
+    "id": 506,
+    "slug": "hip-abduction-machine",
+    "name": "Hip Abduction Machine",
+    "aliases": [
+      "abductor machine",
+      "seated hip abduction",
+      "outer thigh machine"
+    ],
+    "equipment": [
+      "hip_abduction"
+    ],
+    "unit": "reps",
+    "laterality": "bilateral",
+    "action": "Hip abduction",
+    "primary": [
+      "abductors"
+    ],
+    "secondary": []
+  },
+  {
+    "id": 507,
+    "slug": "hip-adduction-machine",
+    "name": "Hip Adduction Machine",
+    "aliases": [
+      "adductor machine",
+      "seated hip adduction",
+      "inner thigh machine"
+    ],
+    "equipment": [
+      "hip_adduction"
+    ],
+    "unit": "reps",
+    "laterality": "bilateral",
+    "action": "Hip adduction",
+    "primary": [
+      "adductors"
+    ],
+    "secondary": []
+  },
+  {
+    "id": 508,
+    "slug": "conventional-deadlift",
+    "name": "Conventional Deadlift",
+    "aliases": [
+      "deadlift",
+      "DL",
+      "barbell deadlift"
+    ],
+    "equipment": [
+      "barbell"
+    ],
+    "unit": "reps",
+    "laterality": "bilateral",
+    "action": "Deadlift",
+    "primary": [
+      "quadriceps",
+      "gluteus_maximus"
+    ],
+    "secondary": [
+      "hamstrings",
+      "erectors"
+    ]
+  },
+  {
+    "id": 509,
+    "slug": "dumbbell-romanian-deadlift",
+    "name": "Dumbbell Romanian Deadlift",
+    "aliases": [
+      "DB RDL",
+      "dumbbell RDL",
+      "DB romanian deadlift"
+    ],
+    "equipment": [
+      "dumbbell"
+    ],
+    "unit": "reps",
+    "laterality": "bilateral",
+    "action": "Hip hinge",
+    "primary": [
+      "hamstrings",
+      "gluteus_maximus"
+    ],
+    "secondary": [
+      "erectors"
+    ]
+  },
+  {
+    "id": 510,
+    "slug": "single-leg-romanian-deadlift",
+    "name": "Single-Leg Romanian Deadlift",
+    "aliases": [
+      "SLRDL",
+      "single leg RDL",
+      "one-leg RDL",
+      "SL RDL"
+    ],
+    "equipment": [
+      "dumbbell"
+    ],
+    "unit": "reps",
+    "laterality": "unilateral",
+    "action": "Hip hinge",
+    "primary": [
+      "hamstrings",
+      "gluteus_maximus"
+    ],
+    "secondary": [
+      "erectors"
+    ]
+  },
+  {
+    "id": 511,
+    "slug": "glute-bridge",
+    "name": "Glute Bridge",
+    "aliases": [
+      "hip bridge",
+      "bridge",
+      "floor bridge"
+    ],
+    "equipment": [],
+    "unit": "reps",
+    "laterality": "bilateral",
+    "action": "Hip extension",
+    "primary": [
+      "gluteus_maximus"
+    ],
+    "secondary": []
+  },
+  {
+    "id": 512,
+    "slug": "nordic-hamstring-curl",
+    "name": "Nordic Hamstring Curl",
+    "aliases": [
+      "nordic curl",
+      "nordics",
+      "NHC",
+      "russian leg curl"
+    ],
+    "equipment": [],
+    "unit": "reps",
+    "laterality": "bilateral",
+    "action": "Knee flexion",
+    "primary": [
+      "hamstrings"
+    ],
+    "secondary": []
+  },
+  {
+    "id": 513,
+    "slug": "cable-pull-through",
+    "name": "Cable Pull-Through",
+    "aliases": [
+      "pull-through",
+      "pull through",
+      "rope pull-through",
+      "cable hip hinge"
+    ],
+    "equipment": [
+      "cable"
+    ],
+    "unit": "reps",
+    "laterality": "bilateral",
+    "action": "Hip extension",
+    "primary": [
+      "gluteus_maximus"
+    ],
+    "secondary": []
+  },
+  {
+    "id": 514,
+    "slug": "cable-hip-abduction",
+    "name": "Cable Hip Abduction",
+    "aliases": [
+      "standing cable hip abduction",
+      "cable leg abduction",
+      "cable side leg raise"
+    ],
+    "equipment": [
+      "cable"
+    ],
+    "unit": "reps",
+    "laterality": "unilateral",
+    "action": "Hip abduction",
+    "primary": [
+      "abductors"
+    ],
+    "secondary": []
+  },
+  {
+    "id": 515,
+    "slug": "cable-hip-adduction",
+    "name": "Cable Hip Adduction",
+    "aliases": [
+      "standing cable hip adduction",
+      "cable leg adduction"
+    ],
+    "equipment": [
+      "cable"
+    ],
+    "unit": "reps",
+    "laterality": "unilateral",
+    "action": "Hip adduction",
+    "primary": [
+      "adductors"
+    ],
+    "secondary": []
+  },
+  {
+    "id": 516,
+    "slug": "trap-bar-deadlift",
+    "name": "Trap-Bar Deadlift",
+    "aliases": [
+      "hex bar deadlift",
+      "trap bar DL",
+      "hex bar DL"
+    ],
+    "equipment": [
+      "trap_bar"
+    ],
+    "unit": "reps",
+    "laterality": "bilateral",
+    "action": "Deadlift",
+    "primary": [
+      "quadriceps",
+      "gluteus_maximus"
+    ],
+    "secondary": [
+      "hamstrings",
+      "erectors"
+    ]
+  },
+  {
+    "id": 517,
+    "slug": "trap-bar-romanian-deadlift",
+    "name": "Trap-Bar Romanian Deadlift",
+    "aliases": [
+      "trap bar RDL",
+      "hex bar RDL",
+      "hex bar romanian deadlift"
+    ],
+    "equipment": [
+      "trap_bar"
+    ],
+    "unit": "reps",
+    "laterality": "bilateral",
+    "action": "Hip hinge",
+    "primary": [
+      "hamstrings",
+      "gluteus_maximus"
+    ],
+    "secondary": [
+      "erectors"
+    ]
+  },
+  {
+    "id": 518,
+    "slug": "kettlebell-swing",
+    "name": "Kettlebell Swing",
+    "aliases": [
+      "KB swing",
+      "Russian swing",
+      "two-hand kettlebell swing"
+    ],
+    "equipment": [
+      "kettlebell"
+    ],
+    "unit": "reps",
+    "laterality": "bilateral"
+  },
+  {
+    "id": 519,
+    "slug": "kettlebell-romanian-deadlift",
+    "name": "Kettlebell Romanian Deadlift",
+    "aliases": [
+      "KB RDL",
+      "kettlebell RDL"
+    ],
+    "equipment": [
+      "kettlebell"
+    ],
+    "unit": "reps",
+    "laterality": "bilateral",
+    "action": "Hip hinge",
+    "primary": [
+      "hamstrings",
+      "gluteus_maximus"
+    ],
+    "secondary": [
+      "erectors"
+    ]
+  },
+  {
+    "id": 520,
+    "slug": "kettlebell-sumo-deadlift",
+    "name": "Kettlebell Sumo Deadlift",
+    "aliases": [
+      "KB sumo deadlift",
+      "kettlebell deadlift",
+      "sumo KB deadlift"
+    ],
+    "equipment": [
+      "kettlebell"
+    ],
+    "unit": "reps",
+    "laterality": "bilateral",
+    "action": "Deadlift",
+    "primary": [
+      "quadriceps",
+      "gluteus_maximus"
+    ],
+    "secondary": [
+      "hamstrings",
+      "erectors"
+    ]
+  },
+  {
+    "id": 521,
+    "slug": "sumo-deadlift",
+    "name": "Sumo Deadlift",
+    "aliases": [
+      "sumo DL",
+      "sumo",
+      "wide stance deadlift"
+    ],
+    "equipment": [
+      "barbell"
+    ],
+    "unit": "reps",
+    "laterality": "bilateral",
+    "action": "Deadlift",
+    "primary": [
+      "quadriceps",
+      "gluteus_maximus"
+    ],
+    "secondary": [
+      "hamstrings",
+      "erectors"
+    ]
+  },
+  {
+    "id": 522,
+    "slug": "good-morning",
+    "name": "Good Morning",
+    "aliases": [
+      "barbell good morning",
+      "GM",
+      "good mornings"
+    ],
+    "equipment": [
+      "barbell",
+      "rack"
+    ],
+    "unit": "reps",
+    "laterality": "bilateral",
+    "action": "Hip hinge",
+    "primary": [
+      "hamstrings",
+      "gluteus_maximus"
+    ],
+    "secondary": [
+      "erectors"
+    ]
+  },
+  {
+    "id": 523,
+    "slug": "rack-pull",
+    "name": "Rack Pull",
+    "aliases": [
+      "rack deadlift",
+      "block pull",
+      "partial deadlift"
+    ],
+    "equipment": [
+      "barbell",
+      "rack"
+    ],
+    "unit": "reps",
+    "laterality": "bilateral"
+  },
+  {
+    "id": 524,
+    "slug": "b-stance-dumbbell-romanian-deadlift",
+    "name": "B-Stance Dumbbell Romanian Deadlift",
+    "aliases": [
+      "B-stance RDL",
+      "kickstand RDL",
+      "staggered stance RDL"
+    ],
+    "equipment": [
+      "dumbbell"
+    ],
+    "unit": "reps",
+    "laterality": "unilateral",
+    "action": "Hip hinge",
+    "primary": [
+      "hamstrings",
+      "gluteus_maximus"
+    ],
+    "secondary": [
+      "erectors"
+    ]
+  },
+  {
+    "id": 525,
+    "slug": "stiff-leg-deadlift",
+    "name": "Stiff-Leg Deadlift",
+    "aliases": [
+      "SLDL",
+      "stiff-legged deadlift",
+      "straight-leg deadlift"
+    ],
+    "equipment": [
+      "barbell"
+    ],
+    "unit": "reps",
+    "laterality": "bilateral",
+    "action": "Hip hinge",
+    "primary": [
+      "hamstrings",
+      "gluteus_maximus"
+    ],
+    "secondary": [
+      "erectors"
+    ]
+  },
+  {
+    "id": 526,
+    "slug": "glute-ham-raise",
+    "name": "Glute-Ham Raise",
+    "aliases": [
+      "GHR",
+      "glute ham raise",
+      "GHD raise"
+    ],
+    "equipment": [
+      "ghd"
+    ],
+    "unit": "reps",
+    "laterality": "bilateral"
+  },
+  {
+    "id": 527,
+    "slug": "ghd-back-extension",
+    "name": "GHD Back Extension",
+    "aliases": [
+      "GHD hyperextension",
+      "horizontal back extension",
+      "90-degree back extension"
+    ],
+    "equipment": [
+      "ghd"
+    ],
+    "unit": "reps",
+    "laterality": "bilateral"
+  },
+  {
+    "id": 528,
+    "slug": "reverse-hyperextension",
+    "name": "Reverse Hyperextension",
+    "aliases": [
+      "reverse hyper",
+      "bench reverse hyper",
+      "prone hip extension"
+    ],
+    "equipment": [
+      "flat_bench"
+    ],
+    "unit": "reps",
+    "laterality": "bilateral"
+  },
+  {
+    "id": 529,
+    "slug": "single-leg-hip-thrust",
+    "name": "Single-Leg Hip Thrust",
+    "aliases": [
+      "SL hip thrust",
+      "one-leg hip thrust",
+      "single leg glute thrust"
+    ],
+    "equipment": [
+      "flat_bench"
+    ],
+    "unit": "reps",
+    "laterality": "unilateral",
+    "action": "Hip extension",
+    "primary": [
+      "gluteus_maximus"
+    ],
+    "secondary": []
+  },
+  {
+    "id": 530,
+    "slug": "dumbbell-hip-thrust",
+    "name": "Dumbbell Hip Thrust",
+    "aliases": [
+      "DB hip thrust",
+      "dumbbell glute thrust"
+    ],
+    "equipment": [
+      "dumbbell",
+      "flat_bench"
+    ],
+    "unit": "reps",
+    "laterality": "bilateral",
+    "action": "Hip extension",
+    "primary": [
+      "gluteus_maximus"
+    ],
+    "secondary": []
+  },
+  {
+    "id": 531,
+    "slug": "smith-machine-hip-thrust",
+    "name": "Smith Machine Hip Thrust",
+    "aliases": [
+      "Smith hip thrust",
+      "Smith glute thrust"
+    ],
+    "equipment": [
+      "smith",
+      "flat_bench"
+    ],
+    "unit": "reps",
+    "laterality": "bilateral",
+    "action": "Hip extension",
+    "primary": [
+      "gluteus_maximus"
+    ],
+    "secondary": []
+  },
+  {
+    "id": 532,
+    "slug": "frog-pump",
+    "name": "Frog Pump",
+    "aliases": [
+      "frog glute bridge",
+      "butterfly bridge",
+      "frog bridge"
+    ],
+    "equipment": [],
+    "unit": "reps",
+    "laterality": "bilateral",
+    "action": "Hip extension",
+    "primary": [
+      "gluteus_maximus"
+    ],
+    "secondary": []
+  },
+  {
+    "id": 533,
+    "slug": "single-leg-glute-bridge",
+    "name": "Single-Leg Glute Bridge",
+    "aliases": [
+      "one-leg glute bridge",
+      "SL glute bridge",
+      "single leg bridge"
+    ],
+    "equipment": [],
+    "unit": "reps",
+    "laterality": "unilateral",
+    "action": "Hip extension",
+    "primary": [
+      "gluteus_maximus"
+    ],
+    "secondary": []
+  },
+  {
+    "id": 534,
+    "slug": "cable-glute-kickback",
+    "name": "Cable Glute Kickback",
+    "aliases": [
+      "cable kickback",
+      "glute kickback",
+      "cable hip extension"
+    ],
+    "equipment": [
+      "cable"
+    ],
+    "unit": "reps",
+    "laterality": "unilateral",
+    "action": "Hip extension",
+    "primary": [
+      "gluteus_maximus"
+    ],
+    "secondary": []
+  },
+  {
+    "id": 535,
+    "slug": "band-seated-hip-abduction",
+    "name": "Band Seated Hip Abduction",
+    "aliases": [
+      "seated band abduction",
+      "band hip abduction",
+      "banded abduction"
+    ],
+    "equipment": [
+      "band"
+    ],
+    "unit": "reps",
+    "laterality": "bilateral",
+    "action": "Hip abduction",
+    "primary": [
+      "abductors"
+    ],
+    "secondary": []
+  },
+  {
+    "id": 536,
+    "slug": "side-lying-hip-abduction",
+    "name": "Side-Lying Hip Abduction",
+    "aliases": [
+      "side leg raise",
+      "lying leg abduction",
+      "side-lying leg lift"
+    ],
+    "equipment": [],
+    "unit": "reps",
+    "laterality": "unilateral",
+    "action": "Hip abduction",
+    "primary": [
+      "abductors"
+    ],
+    "secondary": []
+  },
+  {
+    "id": 537,
+    "slug": "band-lateral-walk",
+    "name": "Band Lateral Walk",
+    "aliases": [
+      "monster walk",
+      "band side walk",
+      "lateral band walk"
+    ],
+    "equipment": [
+      "band"
+    ],
+    "unit": "reps",
+    "laterality": "bilateral",
+    "action": "Hip abduction",
+    "primary": [
+      "abductors"
+    ],
+    "secondary": []
+  },
+  {
+    "id": 538,
+    "slug": "copenhagen-plank",
+    "name": "Copenhagen Plank",
+    "aliases": [
+      "Copenhagen adduction",
+      "Copenhagen side plank",
+      "adductor side plank"
+    ],
+    "equipment": [
+      "flat_bench"
+    ],
+    "unit": "seconds",
+    "laterality": "unilateral"
+  },
+  {
+    "id": 539,
+    "slug": "single-leg-lying-leg-curl",
+    "name": "Single-Leg Lying Leg Curl",
+    "aliases": [
+      "one-leg lying leg curl",
+      "single leg hamstring curl",
+      "unilateral leg curl"
+    ],
+    "equipment": [
+      "leg_curl_lying"
+    ],
+    "unit": "reps",
+    "laterality": "unilateral",
+    "action": "Knee flexion",
+    "primary": [
+      "hamstrings"
+    ],
+    "secondary": []
+  },
+  {
+    "id": 540,
+    "slug": "standing-cable-leg-curl",
+    "name": "Standing Cable Leg Curl",
+    "aliases": [
+      "cable hamstring curl",
+      "standing leg curl",
+      "cable leg curl"
+    ],
+    "equipment": [
+      "cable"
+    ],
+    "unit": "reps",
+    "laterality": "unilateral",
+    "action": "Knee flexion",
+    "primary": [
+      "hamstrings"
+    ],
+    "secondary": []
+  },
+  {
+    "id": 541,
+    "slug": "dumbbell-lying-leg-curl",
+    "name": "Dumbbell Lying Leg Curl",
+    "aliases": [
+      "DB leg curl",
+      "dumbbell hamstring curl",
+      "prone dumbbell leg curl"
+    ],
+    "equipment": [
+      "dumbbell",
+      "flat_bench"
+    ],
+    "unit": "reps",
+    "laterality": "bilateral",
+    "action": "Knee flexion",
+    "primary": [
+      "hamstrings"
+    ],
+    "secondary": []
+  },
+  {
+    "id": 542,
+    "slug": "kettlebell-single-leg-romanian-deadlift",
+    "name": "Kettlebell Single-Leg Romanian Deadlift",
+    "aliases": [
+      "KB single-leg RDL",
+      "kettlebell SL RDL",
+      "one-leg kettlebell deadlift"
+    ],
+    "equipment": [
+      "kettlebell"
+    ],
+    "unit": "reps",
+    "laterality": "unilateral",
+    "action": "Hip hinge",
+    "primary": [
+      "hamstrings",
+      "gluteus_maximus"
+    ],
+    "secondary": [
+      "erectors"
+    ]
+  },
+  {
+    "id": 601,
+    "slug": "standing-calf-raise",
+    "name": "Standing Calf Raise",
+    "aliases": [
+      "calf raise",
+      "machine calf raise",
+      "standing calf machine"
+    ],
+    "equipment": [
+      "calf_machine"
+    ],
+    "unit": "reps",
+    "laterality": "bilateral",
+    "action": "Plantar flexion",
+    "primary": [
+      "calves"
+    ],
+    "secondary": []
+  },
+  {
+    "id": 602,
+    "slug": "seated-calf-raise",
+    "name": "Seated Calf Raise",
+    "aliases": [
+      "seated calf machine",
+      "soleus raise",
+      "bent-knee calf raise"
+    ],
+    "equipment": [
+      "seated_calf"
+    ],
+    "unit": "reps",
+    "laterality": "bilateral",
+    "action": "Plantar flexion",
+    "primary": [
+      "calves"
+    ],
+    "secondary": []
+  },
+  {
+    "id": 603,
+    "slug": "tibialis-raise",
+    "name": "Tibialis Raise",
+    "aliases": [
+      "tib raise",
+      "tibialis anterior raise",
+      "toe raise",
+      "wall tib raise",
+      "reverse calf raise"
+    ],
+    "equipment": [],
+    "unit": "reps",
+    "laterality": "bilateral",
+    "action": "Dorsiflexion",
+    "primary": [
+      "tibialis"
+    ],
+    "secondary": []
+  },
+  {
+    "id": 604,
+    "slug": "single-leg-dumbbell-calf-raise",
+    "name": "Single-Leg Dumbbell Calf Raise",
+    "aliases": [
+      "single leg calf raise",
+      "one-leg calf raise",
+      "DB calf raise",
+      "step calf raise"
+    ],
+    "equipment": [
+      "dumbbell",
+      "step"
+    ],
+    "unit": "reps",
+    "laterality": "unilateral",
+    "action": "Plantar flexion",
+    "primary": [
+      "calves"
+    ],
+    "secondary": []
+  },
+  {
+    "id": 605,
+    "slug": "leg-press-calf-raise",
+    "name": "Leg Press Calf Raise",
+    "aliases": [
+      "calf press",
+      "leg press calf press",
+      "toe press"
+    ],
+    "equipment": [
+      "leg_press"
+    ],
+    "unit": "reps",
+    "laterality": "bilateral",
+    "action": "Plantar flexion",
+    "primary": [
+      "calves"
+    ],
+    "secondary": []
+  },
+  {
+    "id": 606,
+    "slug": "single-leg-calf-raise",
+    "name": "Single-Leg Calf Raise",
+    "aliases": [
+      "bodyweight calf raise",
+      "one-leg calf raise",
+      "step calf raise"
+    ],
+    "equipment": [
+      "step"
+    ],
+    "unit": "reps",
+    "laterality": "unilateral",
+    "action": "Plantar flexion",
+    "primary": [
+      "calves"
+    ],
+    "secondary": []
+  },
+  {
+    "id": 607,
+    "slug": "smith-machine-calf-raise",
+    "name": "Smith Machine Calf Raise",
+    "aliases": [
+      "smith calf raise",
+      "standing smith calf raise",
+      "smith calves"
+    ],
+    "equipment": [
+      "smith",
+      "step"
+    ],
+    "unit": "reps",
+    "laterality": "bilateral",
+    "action": "Plantar flexion",
+    "primary": [
+      "calves"
+    ],
+    "secondary": []
+  },
+  {
+    "id": 608,
+    "slug": "hack-squat-calf-raise",
+    "name": "Hack Squat Calf Raise",
+    "aliases": [
+      "hack calf raise",
+      "hack machine calf raise",
+      "sled calf raise"
+    ],
+    "equipment": [
+      "hack_squat"
+    ],
+    "unit": "reps",
+    "laterality": "bilateral",
+    "action": "Plantar flexion",
+    "primary": [
+      "calves"
+    ],
+    "secondary": []
+  },
+  {
+    "id": 609,
+    "slug": "donkey-calf-raise",
+    "name": "Donkey Calf Raise",
+    "aliases": [
+      "donkey raise",
+      "bent-over calf raise",
+      "hinged calf raise"
+    ],
+    "equipment": [
+      "step"
+    ],
+    "unit": "reps",
+    "laterality": "bilateral",
+    "action": "Plantar flexion",
+    "primary": [
+      "calves"
+    ],
+    "secondary": []
+  },
+  {
+    "id": 610,
+    "slug": "seated-dumbbell-calf-raise",
+    "name": "Seated Dumbbell Calf Raise",
+    "aliases": [
+      "seated DB calf raise",
+      "dumbbell soleus raise",
+      "bench calf raise"
+    ],
+    "equipment": [
+      "dumbbell",
+      "flat_bench"
+    ],
+    "unit": "reps",
+    "laterality": "bilateral",
+    "action": "Plantar flexion",
+    "primary": [
+      "calves"
+    ],
+    "secondary": []
+  },
+  {
+    "id": 611,
+    "slug": "band-tibialis-raise",
+    "name": "Band Tibialis Raise",
+    "aliases": [
+      "band tib raise",
+      "banded toe pull",
+      "band dorsiflexion"
+    ],
+    "equipment": [
+      "band"
+    ],
+    "unit": "reps",
+    "laterality": "bilateral",
+    "action": "Dorsiflexion",
+    "primary": [
+      "tibialis"
+    ],
+    "secondary": []
+  },
+  {
+    "id": 612,
+    "slug": "barbell-standing-calf-raise",
+    "name": "Barbell Standing Calf Raise",
+    "aliases": [
+      "barbell calf raise",
+      "BB calf raise",
+      "back-loaded calf raise"
+    ],
+    "equipment": [
+      "barbell",
+      "rack",
+      "step"
+    ],
+    "unit": "reps",
+    "laterality": "bilateral",
+    "action": "Plantar flexion",
+    "primary": [
+      "calves"
+    ],
+    "secondary": []
+  },
+  {
+    "id": 701,
+    "slug": "ez-bar-curl",
+    "name": "EZ-Bar Curl",
+    "aliases": [
+      "ez curl",
+      "ezbar curl",
+      "ez bar bicep curl",
+      "cambered bar curl"
+    ],
+    "equipment": [
+      "ez_bar"
+    ],
+    "unit": "reps",
+    "laterality": "bilateral",
+    "action": "Elbow flexion",
+    "primary": [
+      "biceps_brachii"
+    ],
+    "secondary": []
+  },
+  {
+    "id": 702,
+    "slug": "incline-dumbbell-curl",
+    "name": "Incline Dumbbell Curl",
+    "aliases": [
+      "incline curl",
+      "incline db curl",
+      "incline bicep curl"
+    ],
+    "equipment": [
+      "dumbbell",
+      "adjustable_bench"
+    ],
+    "unit": "reps",
+    "laterality": "bilateral",
+    "action": "Elbow flexion",
+    "primary": [
+      "biceps_brachii"
+    ],
+    "secondary": []
+  },
+  {
+    "id": 703,
+    "slug": "hammer-curl",
+    "name": "Hammer Curl",
+    "aliases": [
+      "db hammer curl",
+      "dumbbell hammer curl",
+      "neutral grip curl"
+    ],
+    "equipment": [
+      "dumbbell"
+    ],
+    "unit": "reps",
+    "laterality": "bilateral"
+  },
+  {
+    "id": 704,
+    "slug": "rope-pushdown",
+    "name": "Rope Pushdown",
+    "aliases": [
+      "rope triceps pushdown",
+      "tricep rope pushdown",
+      "rope pressdown",
+      "cable pushdown"
+    ],
+    "equipment": [
+      "cable"
+    ],
+    "unit": "reps",
+    "laterality": "bilateral",
+    "action": "Elbow extension",
+    "primary": [
+      "triceps_brachii"
+    ],
+    "secondary": []
+  },
+  {
+    "id": 705,
+    "slug": "overhead-cable-triceps-extension",
+    "name": "Overhead Cable Triceps Extension",
+    "aliases": [
+      "overhead rope extension",
+      "cable overhead extension",
+      "overhead tricep extension",
+      "cable french press"
+    ],
+    "equipment": [
+      "cable"
+    ],
+    "unit": "reps",
+    "laterality": "bilateral",
+    "action": "Elbow extension",
+    "primary": [
+      "triceps_brachii"
+    ],
+    "secondary": []
+  },
+  {
+    "id": 706,
+    "slug": "ez-bar-skull-crusher",
+    "name": "EZ-Bar Skull Crusher",
+    "aliases": [
+      "skull crusher",
+      "skullcrusher",
+      "lying triceps extension",
+      "ez skull crusher"
+    ],
+    "equipment": [
+      "ez_bar",
+      "flat_bench"
+    ],
+    "unit": "reps",
+    "laterality": "bilateral",
+    "action": "Elbow extension",
+    "primary": [
+      "triceps_brachii"
+    ],
+    "secondary": []
+  },
+  {
+    "id": 707,
+    "slug": "close-grip-bench-press",
+    "name": "Close-Grip Bench Press",
+    "aliases": [
+      "CGBP",
+      "close grip bench",
+      "narrow grip bench press",
+      "triceps bench press"
+    ],
+    "equipment": [
+      "barbell",
+      "flat_bench",
+      "rack"
+    ],
+    "unit": "reps",
+    "laterality": "bilateral",
+    "action": "Narrow press",
+    "primary": [
+      "triceps_brachii",
+      "pectoralis_major"
+    ],
+    "secondary": [
+      "deltoid.anterior"
+    ]
+  },
+  {
+    "id": 708,
+    "slug": "dumbbell-wrist-curl",
+    "name": "Dumbbell Wrist Curl",
+    "aliases": [
+      "wrist curl",
+      "db wrist curl",
+      "forearm curl",
+      "palms up wrist curl"
+    ],
+    "equipment": [
+      "dumbbell",
+      "flat_bench"
+    ],
+    "unit": "reps",
+    "laterality": "bilateral",
+    "action": "Wrist flexion",
+    "primary": [
+      "forearm.flexors"
+    ],
+    "secondary": []
+  },
+  {
+    "id": 709,
+    "slug": "dumbbell-reverse-wrist-curl",
+    "name": "Dumbbell Reverse Wrist Curl",
+    "aliases": [
+      "reverse wrist curl",
+      "wrist extension",
+      "db wrist extension",
+      "palms down wrist curl"
+    ],
+    "equipment": [
+      "dumbbell",
+      "flat_bench"
+    ],
+    "unit": "reps",
+    "laterality": "bilateral",
+    "action": "Wrist extension",
+    "primary": [
+      "forearm.extensors"
+    ],
+    "secondary": []
+  },
+  {
+    "id": 710,
+    "slug": "barbell-curl",
+    "name": "Barbell Curl",
+    "aliases": [
+      "bb curl",
+      "straight bar curl",
+      "standing barbell curl",
+      "bicep curl"
+    ],
+    "equipment": [
+      "barbell"
+    ],
+    "unit": "reps",
+    "laterality": "bilateral",
+    "action": "Elbow flexion",
+    "primary": [
+      "biceps_brachii"
+    ],
+    "secondary": []
+  },
+  {
+    "id": 711,
+    "slug": "dumbbell-curl",
+    "name": "Dumbbell Curl",
+    "aliases": [
+      "db curl",
+      "dumbbell bicep curl",
+      "alternating curl",
+      "supinated curl"
+    ],
+    "equipment": [
+      "dumbbell"
+    ],
+    "unit": "reps",
+    "laterality": "bilateral",
+    "action": "Elbow flexion",
+    "primary": [
+      "biceps_brachii"
+    ],
+    "secondary": []
+  },
+  {
+    "id": 712,
+    "slug": "spider-curl",
+    "name": "Spider Curl",
+    "aliases": [
+      "prone incline curl",
+      "chest supported curl",
+      "db spider curl"
+    ],
+    "equipment": [
+      "dumbbell",
+      "adjustable_bench"
+    ],
+    "unit": "reps",
+    "laterality": "bilateral",
+    "action": "Elbow flexion",
+    "primary": [
+      "biceps_brachii"
+    ],
+    "secondary": []
+  },
+  {
+    "id": 713,
+    "slug": "cable-curl",
+    "name": "Cable Curl",
+    "aliases": [
+      "cable bicep curl",
+      "standing cable curl",
+      "low pulley curl"
+    ],
+    "equipment": [
+      "cable"
+    ],
+    "unit": "reps",
+    "laterality": "bilateral",
+    "action": "Elbow flexion",
+    "primary": [
+      "biceps_brachii"
+    ],
+    "secondary": []
+  },
+  {
+    "id": 714,
+    "slug": "ez-bar-reverse-curl",
+    "name": "EZ-Bar Reverse Curl",
+    "aliases": [
+      "reverse curl",
+      "overhand curl",
+      "pronated curl",
+      "ez reverse curl"
+    ],
+    "equipment": [
+      "ez_bar"
+    ],
+    "unit": "reps",
+    "laterality": "bilateral"
+  },
+  {
+    "id": 715,
+    "slug": "straight-bar-pushdown",
+    "name": "Straight-Bar Pushdown",
+    "aliases": [
+      "bar pushdown",
+      "triceps pushdown",
+      "tricep pushdown",
+      "cable pressdown"
+    ],
+    "equipment": [
+      "cable"
+    ],
+    "unit": "reps",
+    "laterality": "bilateral",
+    "action": "Elbow extension",
+    "primary": [
+      "triceps_brachii"
+    ],
+    "secondary": []
+  },
+  {
+    "id": 716,
+    "slug": "seated-overhead-dumbbell-extension",
+    "name": "Seated Overhead Dumbbell Extension",
+    "aliases": [
+      "seated triceps extension",
+      "overhead db extension",
+      "dumbbell french press",
+      "overhead tricep extension"
+    ],
+    "equipment": [
+      "dumbbell",
+      "adjustable_bench"
+    ],
+    "unit": "reps",
+    "laterality": "bilateral",
+    "action": "Elbow extension",
+    "primary": [
+      "triceps_brachii"
+    ],
+    "secondary": []
+  },
+  {
+    "id": 717,
+    "slug": "dumbbell-kickback",
+    "name": "Dumbbell Kickback",
+    "aliases": [
+      "triceps kickback",
+      "tricep kickback",
+      "db kickback"
+    ],
+    "equipment": [
+      "dumbbell",
+      "flat_bench"
+    ],
+    "unit": "reps",
+    "laterality": "unilateral",
+    "action": "Elbow extension",
+    "primary": [
+      "triceps_brachii"
+    ],
+    "secondary": []
+  },
+  {
+    "id": 718,
+    "slug": "upright-triceps-dip",
+    "name": "Triceps Dip",
+    "aliases": [
+      "upright dip",
+      "parallel bar dip",
+      "dips",
+      "bar dip"
+    ],
+    "equipment": [
+      "dip_station"
+    ],
+    "unit": "reps",
+    "laterality": "bilateral"
+  },
+  {
+    "id": 719,
+    "slug": "rope-hammer-curl",
+    "name": "Rope Hammer Curl",
+    "aliases": [
+      "cable hammer curl",
+      "rope curl",
+      "cable rope curl"
+    ],
+    "equipment": [
+      "cable"
+    ],
+    "unit": "reps",
+    "laterality": "bilateral"
+  },
+  {
+    "id": 720,
+    "slug": "ez-bar-preacher-curl",
+    "name": "EZ-Bar Preacher Curl",
+    "aliases": [
+      "preacher curl",
+      "EZ preacher curl",
+      "Scott curl"
+    ],
+    "equipment": [
+      "ez_bar",
+      "preacher_bench"
+    ],
+    "unit": "reps",
+    "laterality": "bilateral",
+    "action": "Elbow flexion",
+    "primary": [
+      "biceps_brachii"
+    ],
+    "secondary": []
+  },
+  {
+    "id": 721,
+    "slug": "dumbbell-preacher-curl",
+    "name": "Dumbbell Preacher Curl",
+    "aliases": [
+      "DB preacher curl",
+      "one-arm preacher curl",
+      "single-arm preacher curl"
+    ],
+    "equipment": [
+      "dumbbell",
+      "preacher_bench"
+    ],
+    "unit": "reps",
+    "laterality": "unilateral",
+    "action": "Elbow flexion",
+    "primary": [
+      "biceps_brachii"
+    ],
+    "secondary": []
+  },
+  {
+    "id": 722,
+    "slug": "bayesian-cable-curl",
+    "name": "Bayesian Cable Curl",
+    "aliases": [
+      "Bayesian curl",
+      "behind-the-body cable curl",
+      "face-away cable curl"
+    ],
+    "equipment": [
+      "cable"
+    ],
+    "unit": "reps",
+    "laterality": "unilateral",
+    "action": "Elbow flexion",
+    "primary": [
+      "biceps_brachii"
+    ],
+    "secondary": []
+  },
+  {
+    "id": 723,
+    "slug": "barbell-drag-curl",
+    "name": "Barbell Drag Curl",
+    "aliases": [
+      "drag curl",
+      "BB drag curl"
+    ],
+    "equipment": [
+      "barbell"
+    ],
+    "unit": "reps",
+    "laterality": "bilateral",
+    "action": "Elbow flexion",
+    "primary": [
+      "biceps_brachii"
+    ],
+    "secondary": []
+  },
+  {
+    "id": 724,
+    "slug": "concentration-curl",
+    "name": "Concentration Curl",
+    "aliases": [
+      "seated concentration curl",
+      "DB concentration curl"
+    ],
+    "equipment": [
+      "dumbbell",
+      "flat_bench"
+    ],
+    "unit": "reps",
+    "laterality": "unilateral",
+    "action": "Elbow flexion",
+    "primary": [
+      "biceps_brachii"
+    ],
+    "secondary": []
+  },
+  {
+    "id": 725,
+    "slug": "zottman-curl",
+    "name": "Zottman Curl",
+    "aliases": [
+      "Zottman",
+      "rotating curl"
+    ],
+    "equipment": [
+      "dumbbell"
+    ],
+    "unit": "reps",
+    "laterality": "bilateral"
+  },
+  {
+    "id": 726,
+    "slug": "cross-body-hammer-curl",
+    "name": "Cross-Body Hammer Curl",
+    "aliases": [
+      "cross-body curl",
+      "pinwheel curl",
+      "cross body hammer"
+    ],
+    "equipment": [
+      "dumbbell"
+    ],
+    "unit": "reps",
+    "laterality": "alternating"
+  },
+  {
+    "id": 727,
+    "slug": "band-curl",
+    "name": "Band Curl",
+    "aliases": [
+      "resistance band curl",
+      "band biceps curl",
+      "banded curl"
+    ],
+    "equipment": [
+      "band"
+    ],
+    "unit": "reps",
+    "laterality": "bilateral",
+    "action": "Elbow flexion",
+    "primary": [
+      "biceps_brachii"
+    ],
+    "secondary": []
+  },
+  {
+    "id": 728,
+    "slug": "ez-bar-reverse-preacher-curl",
+    "name": "EZ-Bar Reverse Preacher Curl",
+    "aliases": [
+      "reverse preacher curl",
+      "overhand preacher curl"
+    ],
+    "equipment": [
+      "ez_bar",
+      "preacher_bench"
+    ],
+    "unit": "reps",
+    "laterality": "bilateral"
+  },
+  {
+    "id": 729,
+    "slug": "high-cable-curl",
+    "name": "High Cable Curl",
+    "aliases": [
+      "overhead cable curl",
+      "double cable curl",
+      "high pulley curl"
+    ],
+    "equipment": [
+      "cable"
+    ],
+    "unit": "reps",
+    "laterality": "bilateral",
+    "action": "Elbow flexion",
+    "primary": [
+      "biceps_brachii"
+    ],
+    "secondary": []
+  },
+  {
+    "id": 730,
+    "slug": "waiter-curl",
+    "name": "Waiter Curl",
+    "aliases": [
+      "dumbbell waiter curl",
+      "goblet curl"
+    ],
+    "equipment": [
+      "dumbbell"
+    ],
+    "unit": "reps",
+    "laterality": "bilateral"
+  },
+  {
+    "id": 731,
+    "slug": "jm-press",
+    "name": "JM Press",
+    "aliases": [
+      "JM bench",
+      "JM bench press"
+    ],
+    "equipment": [
+      "barbell",
+      "flat_bench",
+      "rack"
+    ],
+    "unit": "reps",
+    "laterality": "bilateral"
+  },
+  {
+    "id": 732,
+    "slug": "diamond-push-up",
+    "name": "Diamond Push-Up",
+    "aliases": [
+      "diamond pushup",
+      "triangle push-up",
+      "close-grip push-up"
+    ],
+    "equipment": [],
+    "unit": "reps",
+    "laterality": "bilateral",
+    "action": "Narrow press",
+    "primary": [
+      "triceps_brachii",
+      "pectoralis_major"
+    ],
+    "secondary": [
+      "deltoid.anterior"
+    ]
+  },
+  {
+    "id": 733,
+    "slug": "bench-dip",
+    "name": "Bench Dip",
+    "aliases": [
+      "bench dips",
+      "triceps bench dip",
+      "chair dip"
+    ],
+    "equipment": [
+      "flat_bench"
+    ],
+    "unit": "reps",
+    "laterality": "bilateral"
+  },
+  {
+    "id": 734,
+    "slug": "single-arm-cable-pushdown",
+    "name": "Single-Arm Cable Pushdown",
+    "aliases": [
+      "one-arm pushdown",
+      "single-arm triceps pushdown",
+      "D-handle pushdown"
+    ],
+    "equipment": [
+      "cable"
+    ],
+    "unit": "reps",
+    "laterality": "unilateral",
+    "action": "Elbow extension",
+    "primary": [
+      "triceps_brachii"
+    ],
+    "secondary": []
+  },
+  {
+    "id": 735,
+    "slug": "v-bar-pushdown",
+    "name": "V-Bar Pushdown",
+    "aliases": [
+      "V-handle pushdown",
+      "V-bar triceps pushdown"
+    ],
+    "equipment": [
+      "cable"
+    ],
+    "unit": "reps",
+    "laterality": "bilateral",
+    "action": "Elbow extension",
+    "primary": [
+      "triceps_brachii"
+    ],
+    "secondary": []
+  },
+  {
+    "id": 736,
+    "slug": "reverse-grip-pushdown",
+    "name": "Reverse-Grip Pushdown",
+    "aliases": [
+      "underhand pushdown",
+      "supinated pushdown",
+      "reverse pushdown"
+    ],
+    "equipment": [
+      "cable"
+    ],
+    "unit": "reps",
+    "laterality": "bilateral",
+    "action": "Elbow extension",
+    "primary": [
+      "triceps_brachii"
+    ],
+    "secondary": []
+  },
+  {
+    "id": 737,
+    "slug": "single-arm-overhead-cable-extension",
+    "name": "Single-Arm Overhead Cable Extension",
+    "aliases": [
+      "one-arm overhead cable extension",
+      "single-arm overhead triceps extension"
+    ],
+    "equipment": [
+      "cable"
+    ],
+    "unit": "reps",
+    "laterality": "unilateral",
+    "action": "Elbow extension",
+    "primary": [
+      "triceps_brachii"
+    ],
+    "secondary": []
+  },
+  {
+    "id": 738,
+    "slug": "dumbbell-skull-crusher",
+    "name": "Dumbbell Skull Crusher",
+    "aliases": [
+      "DB skull crusher",
+      "dumbbell lying triceps extension",
+      "DB skullcrusher"
+    ],
+    "equipment": [
+      "dumbbell",
+      "flat_bench"
+    ],
+    "unit": "reps",
+    "laterality": "bilateral",
+    "action": "Elbow extension",
+    "primary": [
+      "triceps_brachii"
+    ],
+    "secondary": []
+  },
+  {
+    "id": 739,
+    "slug": "incline-dumbbell-skull-crusher",
+    "name": "Incline Dumbbell Skull Crusher",
+    "aliases": [
+      "incline skull crusher",
+      "incline lying triceps extension",
+      "incline DB extension"
+    ],
+    "equipment": [
+      "dumbbell",
+      "adjustable_bench"
+    ],
+    "unit": "reps",
+    "laterality": "bilateral",
+    "action": "Elbow extension",
+    "primary": [
+      "triceps_brachii"
+    ],
+    "secondary": []
+  },
+  {
+    "id": 740,
+    "slug": "cable-kickback",
+    "name": "Cable Kickback",
+    "aliases": [
+      "cable triceps kickback",
+      "cable tricep kickback"
+    ],
+    "equipment": [
+      "cable"
+    ],
+    "unit": "reps",
+    "laterality": "unilateral",
+    "action": "Elbow extension",
+    "primary": [
+      "triceps_brachii"
+    ],
+    "secondary": []
+  },
+  {
+    "id": 741,
+    "slug": "band-pushdown",
+    "name": "Band Pushdown",
+    "aliases": [
+      "resistance band pushdown",
+      "band triceps pushdown",
+      "banded pushdown"
+    ],
+    "equipment": [
+      "band"
+    ],
+    "unit": "reps",
+    "laterality": "bilateral",
+    "action": "Elbow extension",
+    "primary": [
+      "triceps_brachii"
+    ],
+    "secondary": []
+  },
+  {
+    "id": 742,
+    "slug": "band-overhead-triceps-extension",
+    "name": "Band Overhead Triceps Extension",
+    "aliases": [
+      "band overhead extension",
+      "band French press"
+    ],
+    "equipment": [
+      "band"
+    ],
+    "unit": "reps",
+    "laterality": "bilateral",
+    "action": "Elbow extension",
+    "primary": [
+      "triceps_brachii"
+    ],
+    "secondary": []
+  },
+  {
+    "id": 743,
+    "slug": "ring-triceps-extension",
+    "name": "Ring Triceps Extension",
+    "aliases": [
+      "ring skull crusher",
+      "bodyweight triceps extension",
+      "rings triceps extension"
+    ],
+    "equipment": [
+      "rings"
+    ],
+    "unit": "reps",
+    "laterality": "bilateral",
+    "action": "Elbow extension",
+    "primary": [
+      "triceps_brachii"
+    ],
+    "secondary": []
+  },
+  {
+    "id": 744,
+    "slug": "tate-press",
+    "name": "Tate Press",
+    "aliases": [
+      "Tate dumbbell press",
+      "elbows-out extension"
+    ],
+    "equipment": [
+      "dumbbell",
+      "flat_bench"
+    ],
+    "unit": "reps",
+    "laterality": "bilateral",
+    "action": "Elbow extension",
+    "primary": [
+      "triceps_brachii"
+    ],
+    "secondary": []
+  },
+  {
+    "id": 745,
+    "slug": "seated-ez-bar-overhead-extension",
+    "name": "Seated EZ-Bar Overhead Extension",
+    "aliases": [
+      "EZ-bar French press",
+      "seated EZ overhead extension",
+      "seated French press"
+    ],
+    "equipment": [
+      "ez_bar",
+      "adjustable_bench"
+    ],
+    "unit": "reps",
+    "laterality": "bilateral",
+    "action": "Elbow extension",
+    "primary": [
+      "triceps_brachii"
+    ],
+    "secondary": []
+  },
+  {
+    "id": 746,
+    "slug": "barbell-wrist-curl",
+    "name": "Barbell Wrist Curl",
+    "aliases": [
+      "BB wrist curl",
+      "palms-up barbell wrist curl"
+    ],
+    "equipment": [
+      "barbell",
+      "flat_bench"
+    ],
+    "unit": "reps",
+    "laterality": "bilateral",
+    "action": "Wrist flexion",
+    "primary": [
+      "forearm.flexors"
+    ],
+    "secondary": []
+  },
+  {
+    "id": 747,
+    "slug": "barbell-reverse-wrist-curl",
+    "name": "Barbell Reverse Wrist Curl",
+    "aliases": [
+      "BB reverse wrist curl",
+      "barbell wrist extension",
+      "palms-down barbell wrist curl"
+    ],
+    "equipment": [
+      "barbell",
+      "flat_bench"
+    ],
+    "unit": "reps",
+    "laterality": "bilateral",
+    "action": "Wrist extension",
+    "primary": [
+      "forearm.extensors"
+    ],
+    "secondary": []
+  },
+  {
+    "id": 748,
+    "slug": "cable-wrist-curl",
+    "name": "Cable Wrist Curl",
+    "aliases": [
+      "cable forearm curl",
+      "low pulley wrist curl"
+    ],
+    "equipment": [
+      "cable"
+    ],
+    "unit": "reps",
+    "laterality": "bilateral",
+    "action": "Wrist flexion",
+    "primary": [
+      "forearm.flexors"
+    ],
+    "secondary": []
+  },
+  {
+    "id": 749,
+    "slug": "behind-the-back-barbell-wrist-curl",
+    "name": "Behind-the-Back Barbell Wrist Curl",
+    "aliases": [
+      "behind the back wrist curl",
+      "standing wrist curl",
+      "behind-back wrist curl"
+    ],
+    "equipment": [
+      "barbell"
+    ],
+    "unit": "reps",
+    "laterality": "bilateral",
+    "action": "Wrist flexion",
+    "primary": [
+      "forearm.flexors"
+    ],
+    "secondary": []
+  },
+  {
+    "id": 750,
+    "slug": "band-wrist-extension",
+    "name": "Band Wrist Extension",
+    "aliases": [
+      "band reverse wrist curl",
+      "resistance band wrist extension"
+    ],
+    "equipment": [
+      "band"
+    ],
+    "unit": "reps",
+    "laterality": "unilateral",
+    "action": "Wrist extension",
+    "primary": [
+      "forearm.extensors"
+    ],
+    "secondary": []
+  },
+  {
+    "id": 751,
+    "slug": "reverse-cable-curl",
+    "name": "Reverse Cable Curl",
+    "aliases": [
+      "cable reverse curl",
+      "overhand cable curl",
+      "pronated cable curl"
+    ],
+    "equipment": [
+      "cable"
+    ],
+    "unit": "reps",
+    "laterality": "bilateral"
+  },
+  {
+    "id": 752,
+    "slug": "band-hammer-curl",
+    "name": "Band Hammer Curl",
+    "aliases": [
+      "band neutral-grip curl",
+      "resistance band hammer curl"
+    ],
+    "equipment": [
+      "band"
+    ],
+    "unit": "reps",
+    "laterality": "bilateral"
+  },
+  {
+    "id": 753,
+    "slug": "close-grip-ez-bar-curl",
+    "name": "Close-Grip EZ-Bar Curl",
+    "aliases": [
+      "narrow EZ curl",
+      "close grip EZ curl",
+      "inner-grip EZ curl"
+    ],
+    "equipment": [
+      "ez_bar"
+    ],
+    "unit": "reps",
+    "laterality": "bilateral",
+    "action": "Elbow flexion",
+    "primary": [
+      "biceps_brachii"
+    ],
+    "secondary": []
+  },
+  {
+    "id": 754,
+    "slug": "wide-grip-barbell-curl",
+    "name": "Wide-Grip Barbell Curl",
+    "aliases": [
+      "wide curl",
+      "wide grip curl",
+      "wide BB curl"
+    ],
+    "equipment": [
+      "barbell"
+    ],
+    "unit": "reps",
+    "laterality": "bilateral",
+    "action": "Elbow flexion",
+    "primary": [
+      "biceps_brachii"
+    ],
+    "secondary": []
+  },
+  {
+    "id": 801,
+    "slug": "cable-crunch",
+    "name": "Cable Crunch",
+    "aliases": [
+      "kneeling cable crunch",
+      "rope crunch",
+      "cable ab crunch"
+    ],
+    "equipment": [
+      "cable"
+    ],
+    "unit": "reps",
+    "laterality": "bilateral",
+    "action": "Trunk flexion",
+    "primary": [
+      "rectus_abdominis"
+    ],
+    "secondary": []
+  },
+  {
+    "id": 802,
+    "slug": "hanging-leg-raise",
+    "name": "Hanging Leg Raise",
+    "aliases": [
+      "HLR",
+      "hanging straight leg raise",
+      "bar leg raise"
+    ],
+    "equipment": [
+      "pullup_bar"
+    ],
+    "unit": "reps",
+    "laterality": "bilateral"
+  },
+  {
+    "id": 803,
+    "slug": "side-plank",
+    "name": "Side Plank",
+    "aliases": [
+      "side bridge",
+      "lateral plank",
+      "side hold"
+    ],
+    "equipment": [],
+    "unit": "seconds",
+    "laterality": "unilateral",
+    "action": "Resist lateral flexion or rotation",
+    "primary": [
+      "obliques"
+    ],
+    "secondary": []
+  },
+  {
+    "id": 804,
+    "slug": "plank",
+    "name": "Plank",
+    "aliases": [
+      "front plank",
+      "forearm plank",
+      "front hold",
+      "prone bridge"
+    ],
+    "equipment": [],
+    "unit": "seconds",
+    "laterality": "bilateral",
+    "action": "Resist trunk extension",
+    "primary": [
+      "rectus_abdominis"
+    ],
+    "secondary": [
+      "obliques"
+    ]
+  },
+  {
+    "id": 805,
+    "slug": "crunch",
+    "name": "Crunch",
+    "aliases": [
+      "ab crunch",
+      "floor crunch",
+      "abdominal crunch"
+    ],
+    "equipment": [],
+    "unit": "reps",
+    "laterality": "bilateral",
+    "action": "Trunk flexion",
+    "primary": [
+      "rectus_abdominis"
+    ],
+    "secondary": []
+  },
+  {
+    "id": 806,
+    "slug": "hanging-knee-raise",
+    "name": "Hanging Knee Raise",
+    "aliases": [
+      "HKR",
+      "hanging knee tuck",
+      "knee raise"
+    ],
+    "equipment": [
+      "pullup_bar"
+    ],
+    "unit": "reps",
+    "laterality": "bilateral"
+  },
+  {
+    "id": 807,
+    "slug": "lying-leg-raise",
+    "name": "Lying Leg Raise",
+    "aliases": [
+      "floor leg raise",
+      "supine leg raise",
+      "lying straight leg raise"
+    ],
+    "equipment": [],
+    "unit": "reps",
+    "laterality": "bilateral"
+  },
+  {
+    "id": 808,
+    "slug": "pallof-press",
+    "name": "Pallof Press",
+    "aliases": [
+      "anti-rotation press",
+      "cable anti-rotation press",
+      "pallof hold"
+    ],
+    "equipment": [
+      "cable"
+    ],
+    "unit": "reps",
+    "laterality": "unilateral",
+    "action": "Resist lateral flexion or rotation",
+    "primary": [
+      "obliques"
+    ],
+    "secondary": []
+  },
+  {
+    "id": 809,
+    "slug": "cable-woodchop",
+    "name": "Cable Woodchop",
+    "aliases": [
+      "wood chop",
+      "woodchopper",
+      "cable chop",
+      "high-to-low chop"
+    ],
+    "equipment": [
+      "cable"
+    ],
+    "unit": "reps",
+    "laterality": "unilateral"
+  },
+  {
+    "id": 810,
+    "slug": "ab-wheel-rollout",
+    "name": "Ab Wheel Rollout",
+    "aliases": [
+      "standing ab wheel rollout",
+      "standing rollout",
+      "ab roller"
+    ],
+    "equipment": [
+      "ab_wheel"
+    ],
+    "unit": "reps",
+    "laterality": "bilateral",
+    "action": "Resist trunk extension",
+    "primary": [
+      "rectus_abdominis"
+    ],
+    "secondary": [
+      "obliques"
+    ]
+  },
+  {
+    "id": 811,
+    "slug": "kneeling-ab-wheel-rollout",
+    "name": "Kneeling Ab Wheel Rollout",
+    "aliases": [
+      "kneeling rollout",
+      "ab wheel from knees",
+      "ab rollout"
+    ],
+    "equipment": [
+      "ab_wheel"
+    ],
+    "unit": "reps",
+    "laterality": "bilateral",
+    "action": "Resist trunk extension",
+    "primary": [
+      "rectus_abdominis"
+    ],
+    "secondary": [
+      "obliques"
+    ]
+  },
+  {
+    "id": 812,
+    "slug": "ab-wheel-oblique-rollout",
+    "name": "Ab Wheel Oblique Rollout",
+    "aliases": [
+      "oblique rollout",
+      "diagonal rollout",
+      "angled ab wheel rollout"
+    ],
+    "equipment": [
+      "ab_wheel"
+    ],
+    "unit": "reps",
+    "laterality": "alternating"
+  },
+  {
+    "id": 813,
+    "slug": "dead-bug",
+    "name": "Dead Bug",
+    "aliases": [
+      "deadbug",
+      "dead bug exercise"
+    ],
+    "equipment": [],
+    "unit": "reps",
+    "laterality": "alternating"
+  },
+  {
+    "id": 814,
+    "slug": "bird-dog",
+    "name": "Bird Dog",
+    "aliases": [
+      "birddog",
+      "quadruped arm and leg raise",
+      "opposite arm and leg raise"
+    ],
+    "equipment": [],
+    "unit": "reps",
+    "laterality": "alternating"
+  },
+  {
+    "id": 815,
+    "slug": "hollow-body-hold",
+    "name": "Hollow Body Hold",
+    "aliases": [
+      "hollow hold",
+      "hollow body",
+      "dish hold"
+    ],
+    "equipment": [],
+    "unit": "seconds",
+    "laterality": "bilateral",
+    "action": "Resist trunk extension",
+    "primary": [
+      "rectus_abdominis"
+    ],
+    "secondary": [
+      "obliques"
+    ]
+  },
+  {
+    "id": 816,
+    "slug": "mountain-climber",
+    "name": "Mountain Climber",
+    "aliases": [
+      "mountain climbers",
+      "climbers",
+      "running plank"
+    ],
+    "equipment": [],
+    "unit": "reps",
+    "laterality": "alternating"
+  },
+  {
+    "id": 817,
+    "slug": "ghd-sit-up",
+    "name": "GHD Sit-Up",
+    "aliases": [
+      "GHD situp",
+      "glute ham sit-up",
+      "glute ham developer sit-up"
+    ],
+    "equipment": [
+      "ghd"
+    ],
+    "unit": "reps",
+    "laterality": "bilateral"
+  },
+  {
+    "id": 818,
+    "slug": "decline-sit-up",
+    "name": "Decline Sit-Up",
+    "aliases": [
+      "decline bench sit-up",
+      "decline situp"
+    ],
+    "equipment": [
+      "adjustable_bench"
+    ],
+    "unit": "reps",
+    "laterality": "bilateral"
+  },
+  {
+    "id": 819,
+    "slug": "reverse-crunch",
+    "name": "Reverse Crunch",
+    "aliases": [
+      "lying reverse crunch",
+      "floor reverse crunch"
+    ],
+    "equipment": [],
+    "unit": "reps",
+    "laterality": "bilateral",
+    "action": "Trunk flexion",
+    "primary": [
+      "rectus_abdominis"
+    ],
+    "secondary": []
+  },
+  {
+    "id": 820,
+    "slug": "bicycle-crunch",
+    "name": "Bicycle Crunch",
+    "aliases": [
+      "bicycles",
+      "cross-body crunch",
+      "elbow to knee crunch"
+    ],
+    "equipment": [],
+    "unit": "reps",
+    "laterality": "alternating"
+  },
+  {
+    "id": 821,
+    "slug": "russian-twist",
+    "name": "Russian Twist",
+    "aliases": [
+      "plate twist",
+      "weighted Russian twist",
+      "seated twist"
+    ],
+    "equipment": [
+      "plate"
+    ],
+    "unit": "reps",
+    "laterality": "alternating"
+  },
+  {
+    "id": 822,
+    "slug": "landmine-rotation",
+    "name": "Landmine Rotation",
+    "aliases": [
+      "landmine twist",
+      "landmine 180",
+      "landmine rainbow"
+    ],
+    "equipment": [
+      "landmine",
+      "barbell"
+    ],
+    "unit": "reps",
+    "laterality": "alternating"
+  },
+  {
+    "id": 823,
+    "slug": "band-pallof-press",
+    "name": "Band Pallof Press",
+    "aliases": [
+      "banded Pallof press",
+      "band anti-rotation press",
+      "Pallof press with band"
+    ],
+    "equipment": [
+      "band"
+    ],
+    "unit": "reps",
+    "laterality": "unilateral",
+    "action": "Resist lateral flexion or rotation",
+    "primary": [
+      "obliques"
+    ],
+    "secondary": []
+  },
+  {
+    "id": 824,
+    "slug": "suitcase-hold",
+    "name": "Suitcase Hold",
+    "aliases": [
+      "one-arm dumbbell hold",
+      "single-arm farmer hold",
+      "one-sided dumbbell hold"
+    ],
+    "equipment": [
+      "dumbbell"
+    ],
+    "unit": "seconds",
+    "laterality": "unilateral"
+  },
+  {
+    "id": 825,
+    "slug": "hanging-oblique-knee-raise",
+    "name": "Hanging Oblique Knee Raise",
+    "aliases": [
+      "hanging oblique raise",
+      "side knee raise",
+      "twisting knee raise"
+    ],
+    "equipment": [
+      "pullup_bar"
+    ],
+    "unit": "reps",
+    "laterality": "alternating"
+  },
+  {
+    "id": 826,
+    "slug": "captains-chair-knee-raise",
+    "name": "Captain's Chair Knee Raise",
+    "aliases": [
+      "captain's chair",
+      "vertical knee raise",
+      "VKR",
+      "roman chair knee raise"
+    ],
+    "equipment": [
+      "dip_station"
+    ],
+    "unit": "reps",
+    "laterality": "bilateral"
+  },
+  {
+    "id": 827,
+    "slug": "toes-to-bar",
+    "name": "Toes-to-Bar",
+    "aliases": [
+      "T2B",
+      "toes to bar",
+      "TTB"
+    ],
+    "equipment": [
+      "pullup_bar"
+    ],
+    "unit": "reps",
+    "laterality": "bilateral"
+  },
+  {
+    "id": 828,
+    "slug": "plank-shoulder-tap",
+    "name": "Plank Shoulder Tap",
+    "aliases": [
+      "shoulder taps",
+      "plank taps",
+      "high plank shoulder tap"
+    ],
+    "equipment": [],
+    "unit": "reps",
+    "laterality": "alternating"
+  },
+  {
+    "id": 829,
+    "slug": "long-lever-plank",
+    "name": "Long-Lever Plank",
+    "aliases": [
+      "long lever plank",
+      "extended plank",
+      "long plank"
+    ],
+    "equipment": [],
+    "unit": "seconds",
+    "laterality": "bilateral",
+    "action": "Resist trunk extension",
+    "primary": [
+      "rectus_abdominis"
+    ],
+    "secondary": [
+      "obliques"
+    ]
+  },
+  {
+    "id": 830,
+    "slug": "side-plank-hip-dip",
+    "name": "Side Plank Hip Dip",
+    "aliases": [
+      "side plank dips",
+      "hip dips",
+      "side plank hip drop"
+    ],
+    "equipment": [],
+    "unit": "reps",
+    "laterality": "unilateral",
+    "action": "Resist lateral flexion or rotation",
+    "primary": [
+      "obliques"
+    ],
+    "secondary": []
+  },
+  {
+    "id": 831,
+    "slug": "half-kneeling-cable-chop",
+    "name": "Half-Kneeling Cable Chop",
+    "aliases": [
+      "half-kneeling chop",
+      "kneeling cable chop",
+      "kneeling woodchop"
+    ],
+    "equipment": [
+      "cable"
+    ],
+    "unit": "reps",
+    "laterality": "unilateral"
+  },
+  {
+    "id": 832,
+    "slug": "low-to-high-cable-lift",
+    "name": "Low-to-High Cable Lift",
+    "aliases": [
+      "cable lift",
+      "low-to-high woodchop",
+      "reverse woodchop"
+    ],
+    "equipment": [
+      "cable"
+    ],
+    "unit": "reps",
+    "laterality": "unilateral"
+  },
+  {
+    "id": 833,
+    "slug": "band-woodchop",
+    "name": "Band Woodchop",
+    "aliases": [
+      "band chop",
+      "resistance band woodchop",
+      "banded wood chop"
+    ],
+    "equipment": [
+      "band"
+    ],
+    "unit": "reps",
+    "laterality": "unilateral"
+  },
+  {
+    "id": 834,
+    "slug": "weighted-crunch",
+    "name": "Weighted Crunch",
+    "aliases": [
+      "plate crunch",
+      "loaded crunch",
+      "crunch with plate"
+    ],
+    "equipment": [
+      "plate"
+    ],
+    "unit": "reps",
+    "laterality": "bilateral",
+    "action": "Trunk flexion",
+    "primary": [
+      "rectus_abdominis"
+    ],
+    "secondary": []
+  },
+  {
+    "id": 835,
+    "slug": "l-sit-hold",
+    "name": "L-Sit Hold",
+    "aliases": [
+      "L-sit",
+      "L sit",
+      "parallel bar L-sit"
+    ],
+    "equipment": [
+      "dip_station"
+    ],
+    "unit": "seconds",
+    "laterality": "bilateral"
+  },
+  {
+    "id": 836,
+    "slug": "flutter-kick",
+    "name": "Flutter Kick",
+    "aliases": [
+      "flutter kicks",
+      "lying flutter kick",
+      "scissor flutter"
+    ],
+    "equipment": [],
+    "unit": "reps",
+    "laterality": "alternating"
+  },
+  {
+    "id": 837,
+    "slug": "v-up",
+    "name": "V-Up",
+    "aliases": [
+      "V up",
+      "V-sit-up",
+      "jackknife"
+    ],
+    "equipment": [],
+    "unit": "reps",
+    "laterality": "bilateral"
+  },
+  {
+    "id": 838,
+    "slug": "sit-up",
+    "name": "Sit-Up",
+    "aliases": [
+      "situp",
+      "full sit-up",
+      "bodyweight sit-up"
+    ],
+    "equipment": [],
+    "unit": "reps",
+    "laterality": "bilateral"
+  },
+  {
+    "id": 839,
+    "slug": "dragon-flag",
+    "name": "Dragon Flag",
+    "aliases": [
+      "dragon flags",
+      "bench dragon flag"
+    ],
+    "equipment": [
+      "flat_bench"
+    ],
+    "unit": "reps",
+    "laterality": "bilateral"
+  },
+  {
+    "id": 840,
+    "slug": "standing-cable-crunch",
+    "name": "Standing Cable Crunch",
+    "aliases": [
+      "standing rope crunch",
+      "standing cable ab crunch"
+    ],
+    "equipment": [
+      "cable"
+    ],
+    "unit": "reps",
+    "laterality": "bilateral",
+    "action": "Trunk flexion",
+    "primary": [
+      "rectus_abdominis"
+    ],
+    "secondary": []
+  },
+  {
+    "id": 841,
+    "slug": "bear-plank",
+    "name": "Bear Plank",
+    "aliases": [
+      "bear hold",
+      "hovering bear",
+      "bear crawl hold"
+    ],
+    "equipment": [],
+    "unit": "seconds",
+    "laterality": "bilateral"
+  },
+  {
+    "id": 842,
+    "slug": "superman-hold",
+    "name": "Superman Hold",
+    "aliases": [
+      "superman",
+      "prone superman",
+      "superman extension"
+    ],
+    "equipment": [],
+    "unit": "seconds",
+    "laterality": "bilateral"
+  },
+  {
+    "id": 9001,
+    "name": "Farmer carry",
+    "slug": "farmer-carry",
+    "aliases": [],
+    "equipment": [],
+    "unit": "time",
+    "laterality": "unknown"
+  },
+  {
+    "id": 9002,
+    "name": "Suitcase carry",
+    "slug": "suitcase-carry",
+    "aliases": [],
+    "equipment": [],
+    "unit": "time",
+    "laterality": "unknown"
+  },
+  {
+    "id": 9003,
+    "name": "Overhead carry",
+    "slug": "overhead-carry",
+    "aliases": [],
+    "equipment": [],
+    "unit": "time",
+    "laterality": "unknown"
+  }
+]

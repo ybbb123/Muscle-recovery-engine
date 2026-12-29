@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Recovery studies · Muscle Recovery Engine</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f3f4f0;color:#172e30;font:16px/1.5 system-ui,sans-serif}
+main{width:min(1080px,92%);margin:32px auto}
+header,nav,.key,footer{display:flex;align-items:center;gap:15px;flex-wrap:wrap}
+header{justify-content:space-between;border-bottom:1px solid #c4cfcb;padding-bottom:20px}
+.brand{display:flex;align-items:center;font-weight:700;gap:10px;letter-spacing:-.5px}
+.logo{background:#163d3b;border-radius:50%;width:36px;height:36px;display:grid;place-items:center}
+button{font:inherit;background:transparent;color:inherit;cursor:pointer;border:1px solid #acbcb7;min-height:44px;padding:8px 16px;border-radius:24px;font-size:14px;font-weight:550}
+button[aria-pressed=true]{background:#163d3b;color:white;border-color:#163d3b}
+button:focus-visible,a:focus-visible{outline:3px solid #ae4709;outline-offset:3px}
+nav{gap:6px}
+section{margin:40px 0 24px}
+h1{font-size:clamp(32px,4.5vw,54px);line-height:1.07;letter-spacing:-.05em;margin:12px 0}
+p{margin:10px 0 22px;max-width:64ch}
+small,.eyebrow,footer{font:600 12px/1.5 ui-monospace,monospace;letter-spacing:.07em;text-transform:uppercase;color:#40615e}
+.grid{display:grid;grid-template-columns:1.85fr 1fr;border:1px solid #d1d9d4;border-radius:20px;background:white;overflow:hidden;margin-top:22px}
+figure,aside{padding:30px;margin:0;min-width:0}
+aside{background:#153b39;color:white}
+aside small{color:#b4ddcf}
+aside p{font-size:15px;color:#e2eeeb}
+h2{font-size:24px;letter-spacing:-.04em;margin:12px 0 6px;line-height:1.22}
+.row{display:grid;grid-template-columns:135px 1fr 52px;align-items:center;gap:12px;font-size:14px;padding:16px 0;border-top:1px solid #e6ece9}
+.row b{text-align:right;font-variant-numeric:tabular-nums}
+.track{background:#eff2ef;height:15px;border-radius:4px;overflow:hidden}
+.bar{height:100%;background:#829996}
+.best{background:#087a6a}
+figure p,figcaption{font-size:14px;color:#476361}
+figure p{margin-bottom:18px}
+figcaption{margin-top:18px}
+footer{justify-content:space-between;font-size:11px}
+a{color:inherit;text-underline-offset:3px}
+img{width:100%;display:block}
+.key{font-size:14px;margin-top:15px}
+.key i{display:inline-block;border-radius:12px;width:12px;height:12px;margin-right:6px}
+aside button{color:white;border-color:#719592}
+aside button[aria-pressed=true]{background:#d6f6e9;color:#163d3b}
+aside nav{margin-top:16px}
+@media(max-width:760px){main{margin:18px auto}section{margin-top:28px}.grid{grid-template-columns:1fr}figure,aside{padding:20px}.row{grid-template-columns:110px 1fr 42px;font-size:13px;gap:8px}button{padding:8px 12px}}
+</style>
+<main>
+<header>
+<div class="brand"><span class="logo"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 16 8 7M9 18l7-12m0 10 5-9" stroke="#b2e9d6" stroke-width="3" stroke-linecap="round"/></svg></span>Muscle Recovery Engine</div>
+<nav aria-label="Study mode"><button aria-pressed="true">Performance</button><button aria-pressed="false">Involvement</button></nav>
+</header>
+<section id="performance">
+<div class="eyebrow">01 / Research · Held-out participants</div>
+<h1>Does feedback help?</h1>
+<p>Compare errors when predicting the next strength test. Each study uses its own test and timing. Smaller errors are better.</p>
+<nav aria-label="Study cohort" id="studies"></nav>
+<div class="grid" aria-live="polite">
+<figure>
+<small>Mean absolute error · percentage points</small>
+<h2 id="title"></h2>
+<p id="sample"></p>
+<div id="chart"></div>
+<figcaption>Feedback uses earlier strength tests from the same bout. The simple correction adds the group’s expected change to the person’s last result.</figcaption>
+</figure>
+<aside><small>Reading the result</small><h2 id="result"></h2><p id="note"></p>
+<small>Predictive uncertainty</small><h2 id="coverage"></h2><p id="width"></p>
+<a href="../research/phase-05/results.csv">Full results (CSV)</a></aside>
+</div>
+</section>
+<section id="involvement" hidden>
+<div class="eyebrow">02 / Teaching · Synthetic example</div>
+<h1>Incline dumbbell press</h1>
+<p>Explore the actions involved in a bilateral press at 30°. Colours describe teaching roles. The figure stays the same regardless of recovery.</p>
+<div class="grid">
+<figure><img src="../research/phase-03/regions.jpg" alt="Front and back torso. Chest is coral, front shoulders and triceps are amber.">
+<div class="key"><span><i style="background:#ff7352"></i>Primary · chest</span><span><i style="background:#efb064"></i>Supporting · shoulders and triceps</span></div>
+<figcaption>BodyParts3D © The Database Center for Life Science · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · <a href="https://dbarchive.biosciencedbc.jp/en/bodyparts3d/lic.html">Source</a>. Selected, smoothed, coloured, rendered and cropped.</figcaption>
+</figure>
+<aside><small>Explore a muscle</small>
+<nav id="regions" aria-label="Muscle"></nav>
+<div aria-live="polite"><h2 id="muscle"></h2><p id="action"></p></div>
+<small>Local recovery</small><h2>Unknown</h2><p>A press tests several muscles together. It cannot tell us how much each one has recovered.</p>
+</aside></div>
+</section>
+<footer><span>Evidence study · 19 Dec 2026</span><span>Offline / No connected account</span></footer>
+</main>
+<script>
+const el = id => document.getElementById(id);
+const cohorts = [
+ ["Knee · jumps","Knee extension force","Wellauer · 30 people · 60 forecasts at 48 and 72 h",
+ [11.824,10.569,6.634,7.130],91.7,38.07,"Simple correction leads","After drop jumps, the last observation plus the group’s expected change gave the smallest error of these four methods."],
+ ["Knee · eccentric","Knee extension torque","Macgregor & Hunter · 14 people · 42 forecasts at 72, 168 and 336 h",
+ [13.710,12.172,10.319,9.729],92.9,45.79,"The effect varies by day","Feedback improved average error, but did worse than the group forecast at 168 hours."],
+ ["Elbow · first","Elbow flexion torque","Hight · 9 people · 27 forecasts at 24, 72 and 168 h",
+ [8.711,15.688,7.281,9.519],77.8,29.17,"Narrower can mislead","The feedback model was less accurate than the group forecast. Its intervals also missed more observations than intended."],
+ ["Elbow · repeat","Elbow flexion torque","Hight · same 9 people, three weeks later · 27 forecasts at 24, 72 and 168 h",
+ [5.144,15.364,7.340,5.813],81.5,17.84,"The group forecast leads","The group forecast beat both corrections here. This comparison uses feedback within the second bout only."]
+];
+function buttons(parent, labels, select){
+ if(labels) for(const label of labels){const b=document.createElement('button');b.textContent=label;parent.append(b)}
+ const group=[...parent.children];
+ group.forEach((b,i)=> b.onclick=()=>{group.forEach(x=>x.setAttribute('aria-pressed',String(x===b)));select(i)});
+ group[0].click();
+}
+buttons(el('studies'),cohorts.map(c=>c[0]),i=>{
+ const [,name,sample,values,cover,width,result,note]=cohorts[i];
+ el('title').textContent=name; el('sample').textContent=sample;
+ el('result').textContent=result;el('note').textContent=note;
+ el('coverage').textContent=cover+'% covered';
+ el('width').textContent='The feedback model’s 90% intervals spanned '+width.toFixed(1)+' points on average. Coverage describes this sample only.';
+ el('chart').innerHTML=values.map((v,j)=>'<div class="row"><span>'+['Group forecast','Last result','Simple correction','Feedback model'][j]+'</span><div class="track"><div class="bar '+(v===Math.min(...values)?'best':'')+'" style="width:'+v/16*100+'%"></div></div><b>'+v.toFixed(2)+'</b></div>').join('');
+});
+buttons(el('regions'),['Chest','Shoulder','Triceps'],i=>{
+ el('muscle').textContent=['Pectoralis major','Anterior deltoid','Triceps brachii'][i];
+ el('action').textContent=['Brings the upper arm across the body and helps raise it. The contribution of individual fibres is unresolved.','Helps raise the upper arm. Bench angle and technique can change the demand.','Straightens the elbow as the weights rise. A supporting label does not mean a small contribution.'][i];
+});
+buttons(document.querySelector('header nav'),null,i=>{
+ el('performance').hidden=i!==0;el('involvement').hidden=i!==1;
+});
+</script>
+</html>

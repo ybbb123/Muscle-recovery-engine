@@ -30,3 +30,10 @@ dist/
 build/
 coverage/
 *.log
+*.egg-info/
+*.sqlite*
+*.db
+*.db-*
+
+# Private visual reference supplied for the local Phase 8A study
+/prototype/static/local-hevy.png
