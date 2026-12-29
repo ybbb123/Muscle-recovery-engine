@@ -10,7 +10,10 @@ Inspired by MiroFish's simulation approach, not its social-agent physiology. Sci
 
 ## Current first-set estimator
 
-The [personal load baseline](docs/personal/README.md) predicts the previous result when weight repeats. When the load changes, it takes the median reps from the three closest weights in the last six comparable first sets. None of 26 recovery corrections passed the first comparison screen on two additional public logs. Neither log recorded usable effort. On [two further logs with timestamps and set RPE](docs/median/README.md), searching the full history for the closest three loads raised mean absolute error from 0.823 to 0.875 reps across 394 rated forecasts with equal weight per lifter. We kept v2. A [second comparison on 877 rated targets](docs/median/extension/README.md) found a 0.005-rep advantage for full history that reversed when earlier unrated visits were restored. A [load eligibility audit](docs/median/support/README.md) found two ties and two losses for the challenger within the previous load range on the four main logs. No file verifies pre-set effort targets.
+The [personal load baseline](docs/personal/README.md) repeats the last result at an unchanged weight. On a change it takes median reps from the three closest weights among the last six comparable first sets. None of 26 recovery corrections passed the initial public-log screen.
+
+- **Timestamped logs.** The [first comparison](docs/median/README.md) and [replication](docs/median/extension/README.md) found no reliable advantage from searching the full history. Within the [previous load range](docs/median/support/README.md), the challenger tied twice and lost twice across four main logs. These files lack verified prospective effort targets.
+- **Controlled training.** In [950 forecasts across 34 participants](docs/median/controlled/README.md), the full-history rule gained 0.025 reps on average, with uncertainty spanning both harm and benefit. Pre-training recovery ratings and soreness added no predictive benefit to a personal load-and-session regression. The study recorded visit order only.
 
 ## Earlier longitudinal benchmarks
 

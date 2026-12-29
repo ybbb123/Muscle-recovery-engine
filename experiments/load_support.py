@@ -11,7 +11,7 @@ from .median import DOC, delimiter, extract
 from .reps import verify, write
 
 
-def check(folder, extension, out):
+def load_series(folder, extension):
     series = {}
     frozen = {}
     for manifest, directory in ((DOC, folder), (DOC / "extension", extension)):
@@ -32,7 +32,11 @@ def check(folder, extension, out):
                     io.StringIO(blob.decode("utf-8-sig")), delimiter=delimiter(source)
                 )
                 series[key], _ = extract(reader, source)
+    return series, frozen
 
+
+def check(folder, extension, out):
+    series, frozen = load_series(folder, extension)
     rows = json.loads(
         subprocess.check_output(
             ["node", Path(__file__).with_suffix(".mjs")],
