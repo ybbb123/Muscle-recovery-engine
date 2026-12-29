@@ -2,6 +2,8 @@
 
 **Keep v2.** On two previously unscored public training logs with workout times and set RPE, the median of the three closest loads across all history lost once and tied once. It increased mean absolute error by 0.052 reps when each lifter counted equally. Two people cannot establish population superiority in either direction.
 
+A later [effort-rating audit](effort/README.md) found a tie in one additional archive after removing four months of constant ratings. Restoring possible defaults to earlier history changed the winner on identical targets. This exploratory source stays separate.
+
 [Fixed comparison](protocol.md) · [Source pins](sources.csv) · [Extraction counts](flow.csv) · [Results by log](sources_scored.csv) · [Equal-lifter results](timestamped.csv) · [Earlier experiment](../personal/README.md)
 
 A [second replication](extension/README.md) added two public logs and two exploratory examples. The decision remained unchanged. A later [load eligibility audit](support/README.md) separated forecasts within the previous range from extrapolations.
