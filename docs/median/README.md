@@ -4,7 +4,7 @@
 
 [Fixed comparison](protocol.md) · [Source pins](sources.csv) · [Extraction counts](flow.csv) · [Results by log](sources_scored.csv) · [Equal-lifter results](timestamped.csv) · [Earlier experiment](../personal/README.md)
 
-A [second replication](extension/README.md) added two public logs and two exploratory examples. The decision remained unchanged.
+A [second replication](extension/README.md) added two public logs and two exploratory examples. The decision remained unchanged. A later [load eligibility audit](support/README.md) separated forecasts within the previous range from extrapolations.
 
 ## What was predicted
 
@@ -61,7 +61,9 @@ mkdir -p "$D"
 tail -n +2 docs/median/sources.csv | while IFS=, read -r id clock weight sha url; do
   curl -fsSL "$url" -o "$D/$id.csv"
 done
-shasum -a 256 -c docs/median/plan.sha256
+# The historical report in twin.js has since been corrected. Check the frozen copy.
+git show 368fa17:prototype/static/twin.js > "$D/twin-frozen.js"
+sed "s@prototype/static/twin.js@$D/twin-frozen.js@" docs/median/plan.sha256 | shasum -a 256 -c -
 python -m experiments.median "$D" "$D/check"
 for file in "$D"/check/*.csv; do cmp "$file" "docs/median/${file##*/}"; done
 python -m unittest tests.test_median

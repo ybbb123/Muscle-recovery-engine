@@ -286,6 +286,14 @@ export function studio({
     el(parent, "b", name(t));
     note(parent, desc(t) + " · " + t.setup + " · " + t.side);
     note(parent, p.n + " comparable workouts · " + p.exact + " at this weight");
+    if (p.outsideRange)
+      note(
+        parent,
+        "Excluded " +
+          p.outsideRange +
+          (p.outsideRange === 1 ? " set" : " sets") +
+          " outside the weight range known at the time.",
+      );
     if (!p.mae)
       return note(
         parent,
@@ -293,13 +301,15 @@ export function studio({
       );
     note(
       parent,
-      "Average absolute error across " +
+      "Mean absolute error in reps across " +
         p.checks +
-        " later first sets, in reps",
+        (p.checks === 1 ? " eligible first set" : " eligible first sets") +
+        ". Lower is better.",
     );
     for (const [key, label] of Object.entries({
-      model: "Personal baseline",
-      median: "Rolling median",
+      model: "Current estimator",
+      closest3: "Closest three · full history",
+      median: "Median of all earlier sets",
       last: "Last set",
       frozen: "First six median",
     })) {
@@ -311,7 +321,7 @@ export function studio({
       const { hits, count, width } = p.calibration;
       note(
         parent,
-        "Earlier ranges included " +
+        "Reconstructed ranges included " +
           hits +
           " of " +
           count +
@@ -404,7 +414,7 @@ export function studio({
     if (p) learnMore(t, p, content);
     note(
       content,
-      "At the same weight, the baseline repeats your last result. When weight changes, it takes the median reps from the three closest loads in your last six sets. The range uses earlier prediction errors. Rest time and planned work have no validated adjustment.",
+      "With six comparable sets, the estimator repeats your last result at the same weight. For a new weight within your range, it takes median reps from the three closest loads in your last six sets. With fewer sets, it uses the median at this weight. Rep ranges use past errors, including estimates at weights outside your previous range.",
     );
     if (t) {
       button(content, "Log this setup", () => addTarget(t));
