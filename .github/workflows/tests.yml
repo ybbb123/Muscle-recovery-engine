@@ -1,0 +1,95 @@
+name: Tests
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event_name }}-${{ github.ref }}
+  cancel-in-progress: true
+
+defaults:
+  run:
+    # An explicit bash also turns on pipefail.
+    shell: bash
+
+env:
+  OPENBLAS_NUM_THREADS: 1
+
+jobs:
+  python:
+    name: Python, every test
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      # The replication extra pins a different SciPy from the longitudinal
+      # requirements, so the two cannot share an environment. openpyxl is the
+      # only other package the skipped-by-default tests need. Keep its version
+      # in step with pyproject.toml.
+      - run: python -m pip install -r docs/longitudinal/requirements.txt openpyxl==3.1.5
+      - name: Run the tests and fail if any is skipped
+        run: |
+          python -m unittest -v 2>&1 | tee "$RUNNER_TEMP/tests.log"
+          if grep "skipped" "$RUNNER_TEMP/tests.log"; then
+            echo "::error::Tests were skipped. Install what they need in this job."
+            exit 1
+          fi
+
+  replication:
+    name: Python, replication extra and research checks
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - run: python -m pip install ".[replication]"
+      # tests.test_duration skips itself here because it needs the longitudinal
+      # requirements. The job above runs it.
+      - run: python -m unittest -v
+      # Plain "python -m unittest" does not find these two folders.
+      - run: python -m unittest discover -v -s docs/research/phase-05
+      - run: python -m unittest discover -v -s docs/research/audit
+
+  javascript:
+    name: JavaScript
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - run: node --test
+
+  browser:
+    name: Headless browser
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - run: python -m pip install numpy==2.3.5 playwright==1.66.1
+      - run: python -m playwright install --with-deps chromium
+      - name: Start the local server
+        run: |
+          python -m prototype.server > "$RUNNER_TEMP/server.log" 2>&1 &
+          curl --silent --fail --output /dev/null --retry 20 --retry-delay 1 \
+            --retry-connrefused http://127.0.0.1:8765/
+      - run: python docs/spec/check_visual.py
+      - run: python prototype/browser_check.py
+      - run: python prototype/check_journal.py
+      - run: python prototype/check_media.py
+      - name: Show the server log
+        if: failure()
+        run: cat "$RUNNER_TEMP/server.log"
