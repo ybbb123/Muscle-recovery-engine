@@ -6,7 +6,7 @@ Custom SVG contours and colour overlays in atlas.js. Independent anatomy review 
 
 Exercise catalogue and 3D studies
 Catalogue names, aliases, equipment and units selected from the pinned Tenset snapshot.
-Role hypotheses and three carry entries added locally. Clips 102, 303 and 501 unchanged.
+Role hypotheses and three carry entries added locally. 298 MP4 loops unchanged. See loops.json for IDs.
 Exercise records, movement data, body.glb, posters and MP4 loops from
 Tenset © 2026 Vladyslav Okuskov. Licensed under CC BY 4.0.
 https://github.com/vladokuskov/tenset/tree/1b6b6b046a91b71f819d3a78652b57800d68b792
@@ -22,3 +22,16 @@ skinning weights come from MakeHuman / MPFB2 v2.0.17, MakeHuman Team, CC0 1.0.
 https://github.com/makehumancommunity/mpfb2/tree/80919fa4682335c41847f761a4d79dcad4124732
 https://creativecommons.org/publicdomain/zero/1.0/
 Phase 8A adapts the neutral pose, extracts the mesh and adds custom shading, illustrations and interactive region colours. No endorsement implied.
+
+Manrope variable typeface · The Manrope Project Authors
+SIL Open Font License 1.1 · see manrope-OFL.txt
+https://github.com/google/fonts/tree/main/ofl/manrope
+
+At playback the optional role filter desaturates the other colour in the original
+Tenset animation. The interactive map uses separate provisional exercise links.
+
+transfer.csv · Derived analysis of changes in knee strength (aggregates only)
+Macgregor & Hunter 2018 https://doi.org/10.1371/journal.pone.0195051.s001
+Wellauer et al. 2025 https://doi.org/10.1371/journal.pone.0322416.s007
+Original sources CC BY 4.0 https://creativecommons.org/licenses/by/4.0/
+Selected times, normalised to baseline, modelled, resampled and summarised.

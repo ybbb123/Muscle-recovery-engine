@@ -1,4 +1,16 @@
-# Current gym pilot
+# Current local build
+
+Start with the [personal estimator and fresh tests](personal/README.md). Version 2 uses a load-based personal reference. There is no recovery adjustment. Reserve new lifters before reconsidering the full-history median or any recovery correction. The two additional logs are now development data only.
+
+The [external first-set tests](replication/README.md) describe the former matched learner, which lost to last comparable performance in a public failure-training log. The broader experimental extension also failed the baseline comparison. Preserve these results as negative evidence. The trial's clock is simulated and the extra logs lack reliable effort. These sources are spent for confirmatory testing.
+
+Read the [longitudinal benchmark](longitudinal/README.md) before changing the model. The research estimator forecasts supervised machine-set duration. Both fit20 evaluation cohorts have been scored. Reserve new data for any further confirmatory comparison. The existing rep estimator and muscle map have different endpoints.
+
+Read [Forma](studio/README.md) and the [prospective protocol](pilot/protocol.md). The root now serves a local experimental first-set learner, minute-refreshed map, simulator and exercise library. Never interpret linked-lift signals as individual tissue readiness. Recheck prospective accuracy and calibration with independent observations before making training claims. Keep the synthetic example, retrospective studies and personal logs separate.
+
+The older briefs below record earlier decisions and are retained for context.
+
+# Previous gym pilot
 
 Read the [journal guide and research report](pilot/README.md) first. The root route opens the full workout journal. The previous study remains at `/index.html` with independent storage. The newer catalogue roles are provisional movement hypotheses. Keep manual records local, Hevy simulated and recovery scores withheld until the separate evidence and permissions checks pass.
 

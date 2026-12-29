@@ -1,4 +1,6 @@
-# Gym pilot · local evaluation build
+# Gym pilot · archived evaluation build
+
+[Current interface and model](../studio/README.md). The instructions and screenshots below describe the earlier prototype.
 
 [Desktop](desktop.png) · [Phone](phone.png) · [Benchmark results](benchmark.csv) · [Study protocol](protocol.md) · [Previous study](../phase-08a/README.md)
 

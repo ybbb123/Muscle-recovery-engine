@@ -1,0 +1,7 @@
+model,baseline,exercises,largest,min_gap,min_delta,max_delta
+matched,last,10,22,119.466667,2.052807,3.760168
+matched,nearest,10,22,119.466667,2.052807,3.760168
+matched,regular,10,22,119.466667,1.129597,2.171356
+broad,last,18,29,119.466667,0.393965,0.593705
+broad,nearest,18,29,119.466667,0.584639,0.683696
+broad,regular,18,29,119.466667,0.112689,0.269934

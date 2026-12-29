@@ -56,7 +56,9 @@ export function save(s, session, now = Date.now()) {
 export function remove(s, id) {
   s.sessions = s.sessions.filter((x) => x[0].id !== id);
   s.issues = s.issues.filter(
-    (x) => !x.sources.some(([key]) => key === id) && x.actual !== id,
+    (x) =>
+      !(x.personal?.sources ?? x.sources).some(([key]) => key === id) &&
+      x.actual !== id,
   );
   for (const [key, v] of Object.entries(s.reviews))
     if (v.id === id) delete s.reviews[key];
@@ -168,7 +170,7 @@ export function project(rows, db, from, to) {
   }
   return { groups, roles, unknown, total };
 }
-function first(row) {
+export function first(row) {
   for (const item of row.items) {
     if (!item.sets) return null;
     const set = item.sets.find((s) => s.kind !== "warmup");
@@ -176,7 +178,7 @@ function first(row) {
   }
   return null;
 }
-function kg(r) {
+export function kg(r) {
   return r.load * (r.unit === "lb" ? 0.45359237 : 1);
 }
 export function comparable(r, t) {
@@ -281,6 +283,7 @@ export function review(s, target) {
   const { linked, pending } = reconcile(s);
   const current = new Map(fresh(s).map((r) => [r.id, r]));
   const scores = { rolling: 0, last: 0, frozen: 0 };
+  const paired = { n: 0, model: 0, median: 0 };
   let attempts = 0,
     used = 0,
     flagged = 0,
@@ -296,7 +299,7 @@ export function review(s, target) {
     attempts++;
     if (
       pending.length ||
-      issue.sources.some(
+      (issue.personal?.sources ?? issue.sources).some(
         ([id, v]) => linked.has(id) || current.get(id)?.rev !== v,
       ) ||
       (issue.actual &&
@@ -308,6 +311,11 @@ export function review(s, target) {
     }
     firstMedian ??= issue.median;
     if (issue.status !== "matched" || !Number.isFinite(issue.outcome)) continue;
+    if (issue.personal) {
+      paired.n++;
+      paired.model += Math.abs(issue.personal.estimate - issue.outcome);
+      paired.median += Math.abs(issue.median - issue.outcome);
+    }
     used++;
     scores.rolling += Math.abs(issue.median - issue.outcome);
     scores.last += Math.abs(issue.values.at(-1) - issue.outcome);
@@ -317,6 +325,15 @@ export function review(s, target) {
     attempts,
     used,
     flagged,
+    ...(paired.n
+      ? {
+          paired: {
+            n: paired.n,
+            model: paired.model / paired.n,
+            median: paired.median / paired.n,
+          },
+        }
+      : {}),
     errors: used
       ? Object.fromEntries(
           Object.entries(scores).map(([k, v]) => [k, v / used]),

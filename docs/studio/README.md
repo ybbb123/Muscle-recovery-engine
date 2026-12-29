@@ -1,0 +1,69 @@
+# Forma · local research build
+
+[Launch and setup](../../README.md) · [Desktop](desktop.png) · [Phone](phone.png) · [Simulation](simulation.png) · [Movement player](movement.png) · [Reproducible synthetic example](../../examples/forecast.mjs)
+
+**What is measured?** Recorded repetitions on the first working set. The [new estimator](../personal/README.md) uses the history of the same exercise, equipment basis, setup, side and target effort. The map shows the history available for linked lifts. Tissue readiness remains unknown.
+
+## Try the workflow
+
+1. The demo has 72 scripted workouts across three targets. In **Performance forecast**, choose a lift and inspect recent results with the pointer or arrow keys. The final point is the next estimate. The horizontal axis counts visits.
+2. Use **Simulate workout** to preview the proposed volume and muscle involvement. You can set the interval before a later test. No rep difference is attributed to the plan. Nothing is saved.
+3. Open **Exercises** and search for a movement. Use play, pause, speed and scrubbing. In supported entries switch between roles. The animated figure uses colours already present in the source video. The adjacent atlas uses the project's provisional links. The two can disagree.
+4. For personal use, choose **Demo journal → Switch to my journal**. Choose **Log first set**. Use a consistent movement name, equipment, setup description, side, weight basis and effort. RIR means the planned number of repetitions in reserve. Mark “Target effort” only if that instruction ended the set. Count-only reports still inform involvement. Use **Training log** to edit, repeat or delete.
+5. For an independent later check, use **Details → Lock a forecast** before warm-up. **Model** shows the lock. Log the planned workout within one hour on either side of its start, or mark it skipped. Only the first eligible new manual entry in the window is evaluated. Changes in setup, effort and capped attempts stay separate. Revisions preserve issued values and exclude affected scores. Deleting a source removes dependent locks. A lock beyond 72 hours saves only the matched median.
+6. Use **Settings** to back up, restore or erase the current journal. The app saves unencrypted browser-local data under the loopback origin, with a 3.9 MB journal limit. Backups contain personal data. Store privately. There is no cloud sync, cross-device recovery or production identity system. Browser clocks, backfills and editable backups make this a personal experiment. The Hevy example is simulated. Do not use it as a live importer.
+
+## What changed and why
+
+The [browser and Node estimator](../../prototype/static/twin.js) uses the [same personal rule](../../prototype/static/personal.js) as the public benchmark. The old regression remains available for reproducing the [independent first-set tests](../replication/README.md). The [Python engine](../phase-07-engine.md) is separate.
+
+### From workout to forecast
+
+- Select manual revisions known at the forecast time. Exclude future, linked and imported records. Pending overlaps block forecasting. A training example must start with a normal first working set stopped at the declared target. Ignore simultaneous ambiguous matches.
+- After three exact matches the median is available. With six comparable observations the baseline uses the last result for repeats or the median of the three closest loads among the last six for weight changes. Within a setup the estimator converts pounds to kilograms. Weights beyond the observed range receive no new prediction.
+- Recheck up to 40 later results against earlier records. Backfills cannot create forecasts before their receipt. The 80th percentile of five or more prior absolute errors gives a descriptive range. Zero-width bands are withheld. Old locks keep their estimates and version.
+- Lift history maps the availability of forecasts for primary movements. Other lifts, timing and planned work add no adjustment. The [two-log challenge](../personal/README.md) explains the exclusions and the absence of usable effort ratings.
+
+The [Jones et al. abstract](https://pubmed.ncbi.nlm.nih.gov/17194226/) illustrates the measurement problem. Ten trained men repeated a six-exercise protocol with rep tests after 48, 72, 96 and 120 hours. The abstract reports poorer stability for individual muscle groups than pooled performance. No timing or effect size from that study is used as a parameter. For a confirmatory design see the [independent prospective protocol](../pilot/protocol.md). The gym estimator remains experimental even when it beats the median on scripted history.
+
+## Independent study stress test
+
+**Question.** Given the same person's knee strength at 48 hours, can a regression trained on another study predict the 72-hour result? This uses the archived regression primitive, with one prior test as its sole input. It does not test the 12 gym features or estimate a treatment effect.
+
+- **M** covers 14 recreationally active men after exhaustive eccentric knee extensions. [Macgregor & Hunter, 2018](https://doi.org/10.1371/journal.pone.0195051), Methods and Results, [S1](https://doi.org/10.1371/journal.pone.0195051.s001), exercised leg code 2, days 0, 2, 3, final peak torque column in N·m.
+- **W** covers 30 women after five sets of 20 drop jumps. Pool cold, hot and control arms as a heterogeneous test. [Wellauer et al., 2025](https://doi.org/10.1371/journal.pone.0322416), Methods and [S3 Dataset](https://doi.org/10.1371/journal.pone.0322416.s007), Minimal data set rows 2–31, AJ, AL and AM for baseline, 48 and 72 hours. Source units are unclear in the workbook. Use within-person ratios only.
+- Both use 100 × (test / own baseline − 1). Each participant supplies one held-out target per test direction. No person from the test study is used to train that direction. The same two cohorts have appeared in earlier work. They are independent of each other, previously explored, and do not constitute a new preregistered replication. [Extraction ledger, discrepancies and CC BY 4.0 attribution](../research/phase-05/README.md).
+
+Mean absolute errors in percentage points of baseline change, lower is better. The offset adds the training cohort's mean 48-to-72-hour change to the test person's 48-hour result.
+
+| Train → test | Frozen mean | Last test | Offset | Regression | Regression minus offset, paired 95% interval |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| M → W | 12.704 | 9.665 | 5.489 | 5.898 | +0.409 [−0.638, 1.463] |
+| W → M | 17.431 | 11.611 | 9.174 | 9.364 | +0.191 [−1.439, 1.738] |
+
+The regression beat the frozen study mean in both directions. It showed no reliable advantage over the offset. The nominal 80% range from training-only leave-one-out absolute errors covered 30/30 at a width of 40.927 points in W and 8/14 at 18.545 points in M. Calibration did not transfer reliably. The paired intervals use 10,000 percentile bootstrap draws over test participants with training held fixed. They omit refit uncertainty and between-study sampling. [CSV including bias](../../prototype/static/transfer.csv) · [Analysis code](../../experiments/transfer.py).
+
+## Reproduction
+
+From the project root use Python 3.12, NumPy 2.3.5, openpyxl 3.1.5, Node 24 and Playwright with headless Chromium. The last two checks require the local server. Downloaded participant files belong only under ignored local storage.
+
+```sh
+python -m unittest
+node --test prototype/*.test.mjs
+node examples/forecast.mjs
+python docs/research/phase-05/data.py artifacts/local/replication
+python experiments/transfer.py artifacts/local/replication > artifacts/local/transfer.csv
+cmp prototype/static/transfer.csv artifacts/local/transfer.csv
+python prototype/check_journal.py
+python prototype/check_media.py
+```
+
+The [existing repeated-session analysis](../pilot/README.md) also reproduced byte for byte from the locally pinned workbook. Its endpoints are cue and failure counts with changing loads. It supplies no gym coefficients. The original Zenodo landing page was unavailable for fresh review during this pass.
+
+## Visual provenance and checks
+
+[Credit notices](../../prototype/static/credits.txt) · [Tenset pinned attribution](https://github.com/vladokuskov/tenset/blob/1b6b6b046a91b71f819d3a78652b57800d68b792/ATTRIBUTION.md) · [Rebuild script](../../prototype/catalogue.py). The archive hash is verified before copying descriptive metadata and 298 unchanged CC BY 4.0 MP4 files. No Tenset runtime code was added. Browser role isolation desaturates one colour using a hue heuristic. Compression and overlaps can cause misclassification. The atlas paths and labels are separate. Unsupported video APIs fall back to native playback and the atlas. Anatomy, role accuracy and exercise technique require independent review.
+
+Manrope is self-hosted with [SIL OFL 1.1](../../prototype/static/manrope-OFL.txt), [upstream variable TTF](https://github.com/google/fonts/tree/main/ofl/manrope), SHA-256 3ae11c49db0455a3cc33e37d380f20fdb8c7f8b41dc07625c177e3d87a9d6ae6. This does not select a project licence.
+
+Headless checks exercise 52 selectable shapes across 23 regions, three playback examples, role controls, all 298 first-frame decodes, a planned workout preview, forecast locking and settlement, overlap handling, backup restoration, and an empty journal progressing through 12 synthetic entries. Viewports include 320, 390, 768, 1024 and 1280 pixels. Physical devices, assistive technology and comprehension with independent lifters remain untested.

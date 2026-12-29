@@ -1,7 +1,14 @@
+import { benchmark } from "./evidence.js";
+import { player } from "./motion.js";
+import { studio } from "./studio.js";
+import { demo as sample } from "./fixture.js";
+import { learn } from "./twin.js";
 import { atlas, anatomy } from "./atlas.js";
 import { recency } from "./coverage.js";
 import {
   empty,
+  first,
+  comparable,
   save,
   remove,
   project,
@@ -17,6 +24,7 @@ import {
 const $ = (id) => document.getElementById(id),
   content = $("content"),
   sheet = $("sheet");
+const clips = new Set(await (await fetch("/loops.json")).json());
 const list = await (await fetch("/catalogue.json")).json(),
   db = new Map(list.map((m) => [m.id, m]));
 const regions = anatomy.slice(1),
@@ -35,12 +43,11 @@ const local = (t) =>
     .toISOString()
     .slice(0, 16);
 const roles = {
-    primary: "Primary",
-    secondary: "Secondary",
-    mixed: "Mixed",
-    reported: "Reported",
-  },
-  ages = { day: "<24h", two: "24–48h", week: "2–7 days", older: "7+ days" };
+  primary: "Primary",
+  secondary: "Secondary",
+  mixed: "Mixed",
+  reported: "Reported",
+};
 function el(parent, tag, text, cls) {
   const n = document.createElement(tag);
   if (text != null) n.textContent = text;
@@ -71,20 +78,27 @@ function input(p, t, v = "", type = "text") {
 }
 function select(p, t, options, v) {
   const i = el(el(p, "label", t), "select");
+  i.setAttribute("aria-label", t);
   for (const [k, s] of Object.entries(options)) i.add(new Option(s, k));
   if (v != null) i.value = v;
   return i;
 }
 function modal(title) {
+  sheet.className = "";
+  content.querySelectorAll("video").forEach((v) => v.pause());
   content.oninput = null;
   $("title").textContent = title;
   content.replaceChildren();
   $("error").textContent = "";
   if (!sheet.open) sheet.showModal();
   sheet.scrollTop = 0;
+  $("close").focus();
 }
 $("close").onclick = () => sheet.close();
+sheet.onclose = () =>
+  content.querySelectorAll("video").forEach((v) => v.pause());
 let mode = localStorage.formaMode === "mine" ? "mine" : "sample",
+  historyLimit = 15,
   active = 1,
   view = "both",
   zoom = false,
@@ -92,43 +106,6 @@ let mode = localStorage.formaMode === "mine" ? "mine" : "sample",
   state,
   stored;
 const key = () => "forma.journal.v1." + mode;
-function sample() {
-  const s = empty();
-  for (const [i, reps] of [6, 9, 8].entries())
-    save(s, {
-      id: "press" + i,
-      origin: "manual",
-      at: Date.now() - (6 - i * 2) * day,
-      items: [
-        {
-          move: 102,
-          basis: "per hand",
-          unit: "kg",
-          side: "both",
-          setup: "30° pronated",
-          sets: [reps, 6, 5].map((reps) => ({
-            kind: "normal",
-            load: 12,
-            reps,
-            rir: 2,
-            reason: "target",
-          })),
-        },
-        { move: 715, count: 2 },
-      ],
-    });
-  save(s, {
-    id: "legs",
-    origin: "manual",
-    at: Date.now() - day,
-    items: [
-      { move: 401, count: 3 },
-      { move: 501, count: 3 },
-      { move: 303, count: 4 },
-    ],
-  });
-  return s;
-}
 function load() {
   stored = localStorage.getItem(key());
   state = stored ? JSON.parse(stored) : mode === "sample" ? sample() : empty();
@@ -151,15 +128,15 @@ function change(fn) {
 }
 load();
 $("mode").onclick = () => {
+  $("saved").textContent = "";
   mode = mode === "mine" ? "sample" : "mine";
   localStorage.formaMode = mode;
   load();
   render();
 };
 const paint = atlas($("atlas"), (i, face) => {
-  active = i;
   focus = face;
-  render();
+  app.inspect(i);
 });
 regions.forEach((g, i) => $("region").add(new Option(g.name, i + 1)));
 $("region").onchange = (e) => {
@@ -188,10 +165,16 @@ const summary = (r) =>
 function render() {
   const now = Date.now(),
     { visible, pending, linked } = reconcile(state);
-  $("mode").textContent = mode === "mine" ? "View demo" : "My journal";
-  $("status").textContent =
-    mode === "mine" ? "Personal · Local only" : "Sample journal · Demo";
+  $("mode").textContent =
+    mode === "mine" ? "View demo" : "Switch to my journal";
   const range = project(visible, db, now - day * +$("days").value, now);
+  const signals = app.render({ state, range, now, mode, active });
+  const historyMode = $("metric").selectedIndex === 2;
+  const labels = {
+    Established: "above",
+    Early: "uncertain",
+    "No baseline": "none",
+  };
   const times = $("metric").selectedIndex === 1;
   const shown = times
     ? Object.fromEntries(
@@ -217,15 +200,35 @@ function render() {
           : unique.size === 1
             ? items[0].role
             : "mixed";
-    path.dataset.role = role;
-    path.classList.toggle("logged", role !== "none");
+    const modeRole = historyMode
+      ? labels[signals(path.dataset.region, side)]
+      : role;
+    path.dataset.role = modeRole;
+    path.classList.toggle("logged", modeRole !== "none");
   }
   $("region").value = active;
-  $("zoom").textContent = zoom ? "Reset zoom" : "Zoom in";
+  $("zoom").setAttribute("aria-label", zoom ? "Reset zoom" : "Zoom in");
+  $("zoom").setAttribute("aria-pressed", zoom);
+  $("atlas").classList.toggle("focused", zoom);
   for (const b of $("views").children)
     b.setAttribute("aria-pressed", b.textContent.toLowerCase() === view);
   $("legend").replaceChildren();
-  for (const [k, t] of Object.entries(times ? ages : roles))
+  const legend = historyMode
+    ? {
+        above: "Established",
+        uncertain: "Early",
+        none: "No baseline",
+      }
+    : times
+      ? {
+          day: "<24h",
+          two: "24–48h",
+          week: "2–7d",
+          ...($("days").value !== "7" ? { older: "7d+" } : {}),
+          none: "No log",
+        }
+      : roles;
+  for (const [k, t] of Object.entries(legend))
     el($("legend"), "span", t).dataset.role = k;
   const details = $("details"),
     id = anatomy[active].id,
@@ -277,10 +280,17 @@ function render() {
         ? "Review possible duplicates above."
         : "Start with a muscle, an exercise or individual sets.",
     );
-  for (const r of visible) {
+  for (const r of visible.slice(0, historyLimit)) {
     const box = el(log, "div", null, "record");
+    const body = el(box, "div");
     el(
-      box,
+      body,
+      "h3",
+      label(r.items[0]) +
+        (r.items.length > 1 ? " + " + (r.items.length - 1) + " more" : ""),
+    );
+    el(
+      body,
       "b",
       fmt(r.at) +
         " · " +
@@ -293,10 +303,10 @@ function render() {
         r.items.reduce((n, i) => n + work(i), 0) +
         " sets",
     );
-    note(box, summary(r));
+    note(body, summary(r));
     const detailed = r.items.filter((i) => i.sets);
     if (detailed.length) {
-      const disclosure = el(box, "details");
+      const disclosure = el(body, "details");
       el(disclosure, "summary", "Set details");
       for (const i of detailed) {
         el(
@@ -367,6 +377,11 @@ function render() {
         });
     }
   }
+  if (visible.length > historyLimit)
+    button(log, "Load earlier workouts", () => {
+      historyLimit += 20;
+      render();
+    });
   const history = $("history");
   history.replaceChildren();
   const issue = state.issues.at(-1);
@@ -386,6 +401,14 @@ function render() {
             " reps reference" +
             (entry.outcome != null ? " · " + entry.outcome + " observed" : ""),
         );
+        if (entry.personal)
+          note(
+            box,
+            "Locked model · " +
+              (entry.personal.model === "matched-ridge-v1" ? "legacy · " : "") +
+              entry.personal.estimate.toFixed(1) +
+              " reps",
+          );
       }
     });
   if (issue) {
@@ -398,7 +421,36 @@ function render() {
         " reps reference" +
         (issue.outcome != null ? " · " + issue.outcome + " observed" : ""),
     );
-    const result = review(state, issue.target);
+    if (issue.personal)
+      note(
+        history,
+        "Locked model · " +
+          (issue.personal.model === "matched-ridge-v1" ? "legacy · " : "") +
+          issue.personal.estimate.toFixed(1) +
+          " reps" +
+          (issue.personal.band
+            ? " · " + issue.personal.band.join("–") + " range"
+            : ""),
+      );
+    const version = issue.personal?.model;
+    const result = review(
+      {
+        ...state,
+        issues: state.issues.filter((x) => x.personal?.model === version),
+      },
+      issue.target,
+    );
+    if (result.paired)
+      note(
+        history,
+        "Same " +
+          result.paired.n +
+          " locked attempts · model error " +
+          result.paired.model.toFixed(2) +
+          " reps · median error " +
+          result.paired.median.toFixed(2) +
+          " reps.",
+      );
     if (result.flagged)
       note(
         history,
@@ -481,36 +533,90 @@ function library(pick, cancel) {
 }
 function info(m) {
   modal(m.name);
-  note(content, m.equipment.join(" · ").replaceAll("_", " "));
-  if (m.primary) {
-    el(content, "b", m.action + " · provisional");
-    for (const k of ["primary", "secondary"])
-      if (m[k].length)
-        note(content, roles[k] + " · " + m[k].map(area).join(", "));
-  } else note(content, "Log only. Muscle mapping pending.");
-  if ([102, 303, 501].includes(m.id)) {
-    const video = el(content, "video");
-    video.src = "/demo-" + m.id + ".mp4";
-    video.controls = true;
-    video.muted = true;
-    video.playsInline = true;
-    video.preload = "metadata";
-    video.setAttribute("aria-label", m.name + " movement example");
-    note(
-      content,
-      {
-        102: "Angled bench · weights move from chest level to above the shoulders.",
-        303: "Seated pull · the bar descends as the elbows bend and returns overhead.",
-        501: "Standing hinge · the hips move back as the bar descends, then return upright.",
-      }[m.id],
-    );
-    note(
-      content,
-      "Illustrative motion · Tenset / Vladyslav Okuskov · CC BY 4.0",
-    );
-    el(content, "a", "Credits").href = "/credits.txt";
+  sheet.className = "demoSheet";
+  note(
+    content,
+    [m.action, ...m.equipment].filter(Boolean).join(" · ").replaceAll("_", " "),
+  );
+  const media = el(content, "div", null, "media");
+  let filter = () => {};
+  if (clips.has(m.id)) {
+    filter = player(media, m);
   }
-  button(content, "Back to exercises", () => library());
+  const side = el(media, "div", null, "roleMap");
+  if (m.primary) {
+    const svg = $("atlas").cloneNode(true);
+    svg.removeAttribute("id");
+    svg.setAttribute("viewBox", "0 0 1774 1774");
+    svg.classList.remove("focused");
+    svg.classList.add("movement");
+    svg.querySelector("g").removeAttribute("clip-path");
+    svg.querySelectorAll("[id]").forEach((n) => n.removeAttribute("id"));
+    side.append(svg);
+    for (const k of ["primary", "secondary"])
+      if (m[k].length) {
+        const key = el(
+          side,
+          "p",
+          roles[k] + " · " + m[k].map(area).join(", "),
+          "roleKey",
+        );
+        key.dataset.role = k;
+      }
+    const actions = row(side);
+    function highlight(which) {
+      filter(which);
+      for (const path of svg.querySelectorAll("path")) {
+        const role = m.primary.includes(path.dataset.region)
+          ? "primary"
+          : m.secondary.includes(path.dataset.region)
+            ? "secondary"
+            : "none";
+        path.dataset.role = role;
+        path.classList.remove("selected");
+        path.classList.toggle(
+          "logged",
+          role !== "none" && (!which || which === role),
+        );
+      }
+      for (const b of actions.children)
+        b.setAttribute("aria-pressed", b.dataset.key === which);
+    }
+    if (!m.secondary.length) actions.hidden = true;
+    for (const [key, name] of [
+      ["", "Both roles"],
+      ["primary", "Primary"],
+      ["secondary", "Secondary"],
+    ])
+      if (!key || m[key].length)
+        button(actions, name, () => highlight(key)).dataset.key = key;
+    highlight("");
+    note(
+      content,
+      "The map uses provisional roles. The clip uses the artist’s own colours, which can differ.",
+    );
+  } else note(side, "Log only. Muscle mapping pending.");
+  if (clips.has(m.id)) {
+    const credits = el(
+      content,
+      "p",
+      "Motion · Tenset / Vladyslav Okuskov · CC BY 4.0 · ",
+    );
+    el(credits, "a", "Credits").href = "/credits.txt";
+  }
+  button(
+    content,
+    "Log exercise",
+    () => {
+      const draft = newSession();
+      draft.items.push({ move: m.id, count: 1 });
+      edit(draft);
+    },
+    "strong",
+  );
+  button(content, "Back to exercises", () =>
+    location.hash === "#exercises" ? sheet.close() : library(),
+  );
 }
 $("library").onclick = () => library();
 const newSession = () => ({
@@ -552,6 +658,28 @@ function fields(parent, item) {
       side: side.value,
       setup: setup.value.trim(),
     });
+}
+function startProbe() {
+  library((i) => {
+    if (db.get(i.move)?.unit !== "reps") {
+      modal("Choose an exercise measured in reps");
+      button(content, "Choose again", startProbe);
+      return;
+    }
+    const draft = newSession();
+    draft.items.push({
+      move: i.move,
+      sets: [{ kind: "normal", reason: "unknown" }],
+    });
+    edit(draft);
+  });
+}
+let feedbackTimer;
+function feedback(text) {
+  const box = $("saved");
+  clearTimeout(feedbackTimer);
+  box.textContent = text;
+  feedbackTimer = setTimeout(() => (box.textContent = ""), 5600);
 }
 function edit(draft) {
   modal(draft.rev ? "Edit workout" : "Log workout");
@@ -723,13 +851,27 @@ function edit(draft) {
   });
   note(
     content,
-    "RIR means reps in reserve. Leave uncertain details blank. Check repeated sets before saving.",
+    "RIR means reps in reserve. Forecasts use your first working set with a known setup, side, weight basis, load and target effort. Leave uncertain details blank.",
   );
   function commit() {
     change((s) => {
       save(s, draft);
       if (!draft.rev) settle(s, freshCopy(s));
     });
+    const r = first(draft);
+    const prefix =
+      mode === "sample" ? "Demo workout saved. " : "Workout saved. ";
+    if (r && comparable(r, r)) {
+      const n = reference(state, r).values.length;
+      feedback(
+        prefix + n + " comparable first " + (n === 1 ? "set" : "sets") + ".",
+      );
+    } else if (r?.move && r.reason === "target" && r.reps != null) {
+      feedback(
+        prefix +
+          "For forecasts, include setup, side, weight basis, load and target RIR.",
+      );
+    } else feedback(prefix + "No comparable first set.");
   }
   const freshCopy = (s) => s.sessions.at(-1).at(-1);
   button(
@@ -810,11 +952,51 @@ function plan(item) {
             "–" +
             Math.max(...ref.values),
     );
+    if (!ref.blocked) {
+      const at = new Date(time.value).getTime(),
+        now = Date.now();
+      const fit = learn(state, item, db, now);
+      if (
+        fit &&
+        fit.model !== "median" &&
+        at > now &&
+        at - now <= 72 * 3600000
+      ) {
+        const point = fit.forecast(at);
+        note(
+          out,
+          (ref.median == null ? "Preview only · " : "Personal baseline · ") +
+            point.estimate.toFixed(1) +
+            " reps" +
+            (point.band
+              ? " · " + point.band.join("–") + " range"
+              : " · range pending"),
+        );
+      }
+    }
     if (ref.median != null)
       button(
         out,
         "Lock reference",
-        () => change((s) => lock(s, item, new Date(time.value).getTime())),
+        () => {
+          change((s) => {
+            const now = Date.now(),
+              at = new Date(time.value).getTime();
+            lock(s, item, at, now);
+            const personal = learn(s, item, db, now);
+            if (
+              personal &&
+              personal.model !== "median" &&
+              at - now <= 72 * 3600000
+            )
+              s.issues.at(-1).personal = {
+                ...personal.forecast(at),
+                model: personal.model,
+                sources: personal.sources,
+              };
+          });
+          location.hash = "model";
+        },
         "strong",
       );
   }
@@ -822,7 +1004,7 @@ function plan(item) {
 
   note(
     content,
-    "First work exercise only. The next new manual workout in this window records a match or deviation. This is history, not a recovery forecast.",
+    "First work exercise only. The next new manual workout in this window records a match or deviation. With six comparable first sets, locking also saves the personal baseline for tests within 72 hours.",
   );
   show();
 }
@@ -977,7 +1159,14 @@ $("settings").onclick = () => {
           !Array.isArray(issue.sources) ||
           issue.sources.some((pair) => !Array.isArray(pair)) ||
           !db.has(issue.target.move) ||
-          !Number.isFinite(issue.at)
+          !Number.isFinite(issue.at) ||
+          (issue.personal &&
+            (!Array.isArray(issue.personal.sources) ||
+              issue.personal.sources.some((pair) => !Array.isArray(pair)) ||
+              !Number.isFinite(issue.personal.estimate) ||
+              (issue.personal.band != null &&
+                (!Array.isArray(issue.personal.band) ||
+                  !issue.personal.band.every(Number.isFinite)))))
         )
           throw Error("Invalid comparison");
       for (const issue of x.data.issues)
@@ -1038,7 +1227,34 @@ $("settings").onclick = () => {
     "weak",
   );
 };
+const app = studio({
+  db,
+  clips,
+  el,
+  note,
+  button,
+  input,
+  select,
+  row,
+  modal,
+  content,
+  info,
+  edit,
+  newSession,
+  startProbe,
+  plan,
+});
 setInterval(() => {
-  if (!sheet.open && !document.hidden) render();
+  if (
+    !$("overview").hidden &&
+    !sheet.open &&
+    !document.hidden &&
+    document.activeElement === document.body
+  )
+    render();
 }, 60000);
 render();
+
+benchmark({ el, note }).catch(() =>
+  note($("benchmark"), "Benchmark unavailable. Reload to retry."),
+);
