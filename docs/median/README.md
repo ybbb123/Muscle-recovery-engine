@@ -2,6 +2,8 @@
 
 **Keep v2.** On two previously unscored public training logs with workout times and set RPE, the median of the three closest loads across all history lost once and tied once. It increased mean absolute error by 0.052 reps when each lifter counted equally. Two people cannot establish population superiority in either direction.
 
+In a [14-site trial](multisite/README.md) with 275 previously unscored lifters, v2 averaged 1.168 reps of error against 1.204 for full history. Adding elapsed days hurt the matched regression. The trial recorded days and prescribed failure, with no per-set effort ratings or clock times.
+
 In [two further controlled studies](frequency/README.md) full history beat v2 at fixed weights, where it reduces to taking the last three results. Exponential smoothing performed better there. The median had no reliable advantage in the adjusted-load study.
 
 A later [effort-rating audit](effort/README.md) found a tie in one additional archive after removing four months of constant ratings. Restoring possible defaults to earlier history changed the winner on identical targets. This exploratory source stays separate.
