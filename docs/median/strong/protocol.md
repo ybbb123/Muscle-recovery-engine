@@ -1,0 +1,15 @@
+# New Strong log with recorded effort and workout clock
+
+Internal freeze before calculating errors. Inspected source context, schema, effort availability, clock resolution, history counts and overlap. [Pinned public source](sources.csv) KK is one presumed Strong user. No exact exercise title and minute matches against the 12 earlier timestamped logs. No way to rule out aliases or to establish identity. No pooling with spent data for selection.
+
+## Primary contrast
+
+Repeat the [frozen comparison](../protocol.md) and [matched sensitivity](../extension/protocol.md). Combine Day and Hour as local start to the second. No timezone supplied. Group by exact trimmed Exercise_Name and start, order by one-based Set_Order. Exclude entire cells with gaps or repeated indices. Use set one with positive Weight and whole positive Reps. No warm-up indicator. Require recorded first-set RPE in (0, 10] for both target and history in the primary comparison. There are 62 such forecasts across 18 exercises after six earlier eligible visits. Achieved RPE is unavailable before the current set. Assume planned weight known. Do not use later sets.
+
+Compare app v2 with the median of the three closest loads across the entire history, latest ties first. Include median of all, last, nearest, median of last three and exponential average (first observation then 30% newest) as controls. Report mean absolute error and signed bias in reps, disagreements and paired differences. Repeat with all history, then all history on exactly the rated targets. Report all and app-supported targets, with repeat, changed and consecutive repeat within 72 hours strata. In the matched sensitivity preserve rated strata and support. Drop each distinct target workout from the scored errors in turn, without retraining, and report the range of overall differences and counts of unique target workouts. This is an influence diagnostic only.
+
+## Secondary timing and effort controls
+
+On rated targets evaluate the existing log-load and visit regression, adding log elapsed hours since the immediately preceding recorded exposure, previous first-set RPE, then both. Use the index of the exercise block including unusable blocks. Require consecutive valid first sets, both rated, and at least six earlier such pairs. Never cross invalid blocks or unrated exposures for the lag. Compare on identical training pairs and held-out targets. Reuse the frequency probe to rotate historical log gaps by every nonzero cyclic shift without moving today's known gap. Average losses, not forecasts. Report simple rules on the same targets. No retrospective tuning.
+
+One new log gives no population interval. Do not bootstrap individual sets. Apply the existing release requirements including a 0.05-rep improvement over the strongest simple baseline, near-universal benefit on fresh lifters and independent confirmation with known effort intent. Recovery inputs must also beat the matched regression and timing must beat displaced gaps. No change can ship from this log alone.
