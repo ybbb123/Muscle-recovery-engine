@@ -14,6 +14,7 @@ The [personal load baseline](docs/personal/README.md) repeats the last result at
 
 - **Timestamped logs.** The [first comparison](docs/median/README.md) and [replication](docs/median/extension/README.md) found no reliable advantage from searching the full history. Within the [previous load range](docs/median/support/README.md), the challenger tied twice and lost twice across four main logs. These files lack verified prospective effort targets.
 - **Controlled training.** In [950 forecasts across 34 participants](docs/median/controlled/README.md), the full-history rule gained 0.025 reps on average, with uncertainty spanning both harm and benefit. Pre-training recovery ratings and soreness added no predictive benefit to a personal load-and-session regression. The study recorded visit order only.
+- **Fixed versus adjusted loads.** In [two additional studies](docs/median/frequency/README.md), the full-history rule beat v2 at fixed loads but lost to exponential smoothing. Its benefit was uncertain when loads changed. Adding calendar gaps improved on a session trend by just 0.001 reps. Neither file supplies workout timestamps.
 
 ## Next-set forecast
 
