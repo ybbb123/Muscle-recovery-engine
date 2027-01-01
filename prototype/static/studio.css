@@ -101,6 +101,7 @@
 }
 [data-role="primary"],
 [data-role="day"],
+[data-role="wait"],
 [data-role="below"] {
   --tone: #ff5428;
 }
@@ -118,10 +119,12 @@
   --tone: #d6d7d9;
 }
 [data-role="mixed"],
+[data-role="partial"],
 [data-role="uncertain"] {
   --tone: #f6bd58;
 }
 [data-role="reported"],
+[data-role="ready"],
 [data-role="above"] {
   --tone: #40a196;
 }
@@ -162,13 +165,16 @@ aside {
   grid-template-columns: minmax(0, 1fr);
 }
 .forecast,
+.recovery,
 .load {
   padding-top: 20px;
   padding-bottom: 16px;
 }
+#recoveryInfo,
 #forecastInfo {
   color: var(--muted);
 }
+#recoveryInfo .icon,
 #forecastInfo .icon {
   width: 18px;
 }
@@ -321,6 +327,92 @@ aside {
   mix-blend-mode: multiply;
   fill: #ff6538;
 }
+.recoveryLine {
+  grid-template-columns:
+    38px minmax(86px, 1.25fr) minmax(45px, 1.3fr)
+    55px 60px 14px;
+}
+.recoveryHead {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  padding-right: 26px;
+  margin-top: 8px;
+  font-size: 11px;
+  color: var(--muted);
+}
+.who b,
+.who small {
+  display: block;
+  line-height: 1.35;
+}
+.who small {
+  font-size: 11px;
+  color: var(--muted);
+}
+.recoveryLine .thumb path {
+  fill: var(--tone);
+}
+.track {
+  display: block;
+  position: relative;
+  height: 8px;
+  border-radius: 4px;
+  background: #eceef0;
+}
+.track i {
+  position: absolute;
+  inset: 0;
+  border-radius: 4px;
+  background: var(--tone);
+  opacity: 0.5;
+}
+.track b {
+  position: absolute;
+  top: -3px;
+  width: 4px;
+  height: 14px;
+  margin-left: -4px;
+  border-radius: 2px;
+  background: var(--ink);
+}
+.recovered {
+  padding: 12px 0 16px;
+  max-width: 460px;
+}
+.recovered .line:first-child {
+  justify-content: flex-start;
+  align-items: baseline;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+.recovered strong {
+  font-size: 34px;
+  line-height: 1.2;
+  letter-spacing: -0.04em;
+}
+.recovered .scale {
+  font-size: 11px;
+  color: var(--muted);
+  margin: 7px 0 4px;
+}
+.level {
+  margin-left: auto;
+  font-size: 12px;
+  font-weight: 700;
+}
+.level:before {
+  content: "";
+  width: 10px;
+  height: 10px;
+  background: var(--tone);
+  display: inline-block;
+  margin-right: 6px;
+  border-radius: 50%;
+}
+.recovered p {
+  margin-top: 8px;
+}
 .bars {
   display: flex;
   gap: 2px;
@@ -344,7 +436,8 @@ aside {
   color: var(--muted);
   font-weight: 580;
 }
-#all {
+#all,
+#allRecovery {
   margin: 1px auto 0;
   display: flex;
   font-size: 13px;

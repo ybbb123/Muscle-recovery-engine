@@ -1,0 +1,43 @@
+counted,training,measure,value,low,high
+study (planned),all,range holds,0.8052,,
+study (planned),all,range holds, kind unknown,0.7354,,
+study (planned),all,squared error,0.1940,,
+study (planned),all,curve minus same,-0.0880,-0.1039,-0.0715
+study (planned),all,curve minus everyone,-0.2977,-0.3572,-0.2346
+study (planned),all,curve minus kind_only,0.0320,0.0160,0.0480
+study (planned),all,unknown minus same,-0.0057,-0.0099,-0.0017
+study (planned),usual,range holds,0.8159,,
+study (planned),usual,range holds, kind unknown,0.7958,,
+study (planned),usual,squared error,0.1600,,
+study (planned),usual,curve minus same,-0.1335,-0.1493,-0.1152
+study (planned),usual,curve minus everyone,0.0662,0.0361,0.0921
+study (planned),usual,curve minus kind_only,0.0674,0.0429,0.0881
+study (planned),usual,unknown minus same,-0.0275,-0.0292,-0.0255
+study (planned),unfamiliar,range holds,0.7988,,
+study (planned),unfamiliar,range holds, kind unknown,0.6991,,
+study (planned),unfamiliar,squared error,0.2144,,
+study (planned),unfamiliar,curve minus same,-0.0607,-0.0844,-0.0369
+study (planned),unfamiliar,curve minus everyone,-0.5161,-0.6117,-0.4214
+study (planned),unfamiliar,curve minus kind_only,0.0109,-0.0110,0.0327
+study (planned),unfamiliar,unknown minus same,0.0074,0.0010,0.0137
+person (in the app),all,range holds,0.8163,,
+person (in the app),all,range holds, kind unknown,0.7579,,
+person (in the app),all,squared error,0.1755,,
+person (in the app),all,curve minus same,-0.1066,-0.1271,-0.0855
+person (in the app),all,curve minus everyone,-0.3162,-0.3792,-0.2491
+person (in the app),all,curve minus kind_only,0.0135,0.0015,0.0253
+person (in the app),all,unknown minus same,-0.0013,-0.0088,0.0056
+person (in the app),usual,range holds,0.8437,,
+person (in the app),usual,range holds, kind unknown,0.8115,,
+person (in the app),usual,squared error,0.1235,,
+person (in the app),usual,curve minus same,-0.1700,-0.1928,-0.1433
+person (in the app),usual,curve minus everyone,0.0298,0.0080,0.0488
+person (in the app),usual,curve minus kind_only,0.0309,0.0145,0.0452
+person (in the app),usual,unknown minus same,-0.0449,-0.0483,-0.0410
+person (in the app),unfamiliar,range holds,0.7998,,
+person (in the app),unfamiliar,range holds, kind unknown,0.7257,,
+person (in the app),unfamiliar,squared error,0.2066,,
+person (in the app),unfamiliar,curve minus same,-0.0685,-0.0982,-0.0389
+person (in the app),unfamiliar,curve minus everyone,-0.5238,-0.6256,-0.4231
+person (in the app),unfamiliar,curve minus kind_only,0.0031,-0.0137,0.0195
+person (in the app),unfamiliar,unknown minus same,0.0249,0.0134,0.0360

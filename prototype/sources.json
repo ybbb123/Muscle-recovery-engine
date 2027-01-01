@@ -246,7 +246,7 @@
   {
     "id": "pmid:41527566",
     "topic": "days",
-    "use": "test",
+    "use": "fit",
     "note": "Strength at 24 and 48 hours after usual training. 42 people.",
     "data": [
       "Study data",
@@ -256,7 +256,7 @@
   {
     "id": "pmid:33062443",
     "topic": "days",
-    "use": "test",
+    "use": "fit",
     "note": "Performance at 24 and 48 hours after usual training. 16 people.",
     "data": [
       "Study data",
@@ -266,7 +266,7 @@
   {
     "id": "pmid:35930559",
     "topic": "days",
-    "use": "test",
+    "use": "fit",
     "note": "Strength at 24 hours after usual training. 37 people.",
     "data": [
       "Study data",
@@ -276,7 +276,7 @@
   {
     "id": "pmid:32514278",
     "topic": "days",
-    "use": "test",
+    "use": "fit",
     "note": "Strength at 24, 48 and 72 hours after damaging exercise. 24 people.",
     "data": [
       "Study data",
@@ -286,7 +286,7 @@
   {
     "id": "pmid:27069791",
     "topic": "days",
-    "use": "test",
+    "use": "fit",
     "note": "Strength at 24, 48 and 72 hours after damaging exercise. 10 people.",
     "data": [
       "Study data",
@@ -296,7 +296,7 @@
   {
     "id": "pmid:29216288",
     "topic": "days",
-    "use": "test",
+    "use": "fit",
     "note": "Elbow strength for 9 people up to a week after damaging exercise, done twice.",
     "data": [
       "Study data",
@@ -306,7 +306,7 @@
   {
     "id": "pmid:29630622",
     "topic": "days",
-    "use": "test",
+    "use": "fit",
     "note": "Knee strength for 14 men after damaging exercise. Also used for the study check on the Model page.",
     "data": [
       "Study data",
@@ -316,7 +316,7 @@
   {
     "id": "pmid:40333546",
     "topic": "days",
-    "use": "test",
+    "use": "fit",
     "note": "Knee strength for 30 women after drop jumps. Also used for the study check on the Model page.",
     "data": [
       "Study data",
@@ -344,7 +344,7 @@
   {
     "id": "pmid:37398959",
     "topic": "days",
-    "use": "read",
+    "use": "fit",
     "note": "Leg strength for four days after unfamiliar exercise. 14 people."
   },
   {
@@ -410,7 +410,7 @@
   {
     "id": "pmid:30405436",
     "topic": "days",
-    "use": "test",
+    "use": "fit",
     "note": "After the same squat session, 8 women recovered more slowly than 11 men."
   },
   {
@@ -422,7 +422,7 @@
   {
     "id": "pmid:31531144",
     "topic": "days",
-    "use": "test",
+    "use": "fit",
     "note": "Strength one and two days after a whole-body session. We used the 10 men on the carbohydrate drink."
   },
   {
