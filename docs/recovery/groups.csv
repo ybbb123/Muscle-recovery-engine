@@ -1,0 +1,12 @@
+study,people,sex,kind,hours,average,low,high,inside
+dourado2023,14,mixed,unfamiliar,24,94.6000,48.9812,94.7474,1
+dourado2023,14,mixed,unfamiliar,48,95.3500,52.5130,93.1990,0
+dourado2023,14,mixed,unfamiliar,72,98.7000,62.2668,98.6776,0
+limerick2018,11,men,usual,24,92.1852,88.2711,103.5675,1
+limerick2018,11,men,usual,48,97.3531,91.0506,104.7556,1
+limerick2018,11,men,usual,72,100.2994,96.0745,105.1464,1
+limerick2018,8,women,usual,24,75.3232,88.2711,103.5675,0
+limerick2018,8,women,usual,48,75.6899,91.0506,104.7556,0
+limerick2018,8,women,usual,72,84.0015,96.0745,105.1464,0
+lincoln2019,10,men,usual,24,89.6373,85.8256,103.4500,1
+lincoln2019,10,men,usual,48,89.6373,85.6581,104.7521,1

@@ -121,7 +121,7 @@ def sets(folder):
 
 
 def days(folder, earlier):
-    """study, kind, person, condition, then before, after, 24 h, 48 h, 72 h"""
+    """study, kind, person, condition, then before, after, 24, 48, 72 and 168 h"""
     out = []
     for r in sheet(folder / "sexes.xlsx", "Primary")[2:]:
         if isinstance(r[0], number):
@@ -178,7 +178,7 @@ def days(folder, earlier):
                     i,
                     study,
                     r[0],
-                    *(at.get(h) for h in (0, 24, 48, 72)),
+                    *(at.get(h) for h in (0, 24, 48, 72, 168)),
                 ]
             )
     return out
@@ -232,8 +232,9 @@ def main(folder):
             "h24",
             "h48",
             "h72",
+            "h168",
         ],
-        days(raw, phase05.cohorts(raw)),
+        [r + [None] * (10 - len(r)) for r in days(raw, phase05.cohorts(raw))],
     )
 
 

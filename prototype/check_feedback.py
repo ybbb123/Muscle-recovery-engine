@@ -101,7 +101,13 @@ with sync_playwright() as pw:
     page.wait_for_timeout(300)
     expect(sheet).to_be_visible()
     close.click()
-    for name in ("Simulate workout", "View all muscles", "Details", "Demo journal"):
+    for name in (
+        "Simulate workout",
+        "View all recovery",
+        "View all muscles",
+        "Details",
+        "Demo journal",
+    ):
         click(name)
         dialog(name)
         close.click()

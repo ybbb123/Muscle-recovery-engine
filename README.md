@@ -16,6 +16,10 @@ The [personal load baseline](docs/personal/README.md) repeats the last result at
 - **Controlled training.** In [950 forecasts across 34 participants](docs/median/controlled/README.md), the full-history rule gained 0.025 reps on average, with uncertainty spanning both harm and benefit. Pre-training recovery ratings and soreness added no predictive benefit to a personal load-and-session regression. The study recorded visit order only.
 - **Fixed versus adjusted loads.** In [two additional studies](docs/median/frequency/README.md), the full-history rule beat v2 at fixed loads but lost to exponential smoothing. Its benefit was uncertain when loads changed. Adding calendar gaps improved on a session trend by just 0.001 reps. Neither file supplies workout timestamps.
 
+## Recovery now
+
+For each muscle worked in the last week, Forma shows the likely strength as a share of normal, an 80% range and the chance of being ready, meaning at least 90% of normal. The numbers come from [studies of strength after training](docs/recovery/README.md). Tested on people it had not seen, the range held 82% of results. After usual training most people are close to normal within a day, so time adds little there and the chance errs low. These are odds from studies, not a measurement of a muscle.
+
 ## Next-set forecast
 
 After the first set, Forma expects the last set's reps less your usual drop. On later sets in [five public logs](docs/session/README.md) this missed by 1.22 reps on average, against 2.29 for the first-set rule. The finding is exploratory and needs new lifters to confirm. Models with recovery inputs did not help.
