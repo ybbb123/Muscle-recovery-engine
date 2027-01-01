@@ -1,5 +1,5 @@
-// A rest-aware fatigue model for sets of one exercise. Not used by any forecast
-// shown in the app. Derivation, evidence and limits: docs/rest/README.md.
+// A rest-aware fatigue model for sets of one exercise. session.js blends it with
+// the lifter's usual drop. Derivation, evidence and limits: docs/rest/README.md.
 //
 // Simplified from the three-compartment model with rest recovery (3CC-r),
 // Xia & Frey-Law 2008 and Looft et al. 2018, written from the published
@@ -11,10 +11,14 @@ export const EPLEY = 30; // reps lost per unit of capacity, 1RM = load (1 + reps
 // Per-second recovery rates at rest, and the slow share of new fatigue.
 export const published = { fast: 15 * 0.00091, slow: 0, share: 0 };
 
+const range = (low, high, n) =>
+  Array.from({ length: n }, (_, i) => low * (high / low) ** (i / (n - 1)));
+const halfLife = (minutes) => Math.LN2 / (60 * minutes);
+
 // Fitted to 18 published studies, for lifters with no history: docs/pooled/README.md.
 const halves = (fast, slow, share) => ({
-  fast: Math.LN2 / (60 * fast),
-  slow: Math.LN2 / (60 * slow),
+  fast: halfLife(fast),
+  slow: halfLife(slow),
   share,
 });
 export const pooled = {
@@ -64,9 +68,6 @@ export function replay(sets, p) {
   return out;
 }
 
-const range = (low, high, n) =>
-  Array.from({ length: n }, (_, i) => low * (high / low) ** (i / (n - 1)));
-const halfLife = (minutes) => Math.LN2 / (60 * minutes);
 export const grid = [];
 for (const fast of range(halfLife(8), halfLife(0.4), 16))
   for (const slow of [halfLife(10), halfLife(30), halfLife(120)])
@@ -75,6 +76,12 @@ for (const fast of range(halfLife(8), halfLife(0.4), 16))
 export const single = grid
   .filter((p) => p.share === 0 && p.slow === grid[0].slow)
   .map((p) => ({ ...p, slow: 0 }));
+// The finer options used to fit the studies and then each lifter.
+export const options = [];
+for (const fast of range(0.25, 8, 21))
+  for (const slow of [10, 20, 40, 80, 160])
+    for (let share = 0; share <= 0.6001; share += 0.05)
+      options.push(halves(fast, slow, share));
 
 // Squared error over complete workouts, plus a penalty for leaving `prior`.
 // noise is the SD of one set in reps. Prior widths are assumptions.

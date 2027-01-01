@@ -6,7 +6,7 @@
 
 **Update.** Fitted to 18 studies instead of one, the model [now carries over to labs it has not seen](../pooled/README.md).
 
-These are averages of small groups in a lab, not forecasts for single people. The app does not use this model yet.
+These are averages of small groups in a lab, not forecasts for single people. The app uses it only blended with a lifter's own history, as described in [the pooled study](../pooled/README.md#in-the-app).
 
 [Plan](protocol.md) · [Study averages](studies.csv) · [Every forecast](forecasts.csv) · [Results by study](summary.csv) · [Fitted rates](rates.csv) · [Model](../../prototype/static/fatigue.js) · [Test code](../../experiments/rest.mjs)
 

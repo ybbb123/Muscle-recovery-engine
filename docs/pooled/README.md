@@ -11,9 +11,9 @@ About 2,700 open papers were screened. The usable ones give 18 studies of sets t
 | Strength on the days after **unfamiliar or damaging** exercise | **Predictable.** Error falls by about 7 to 8 points |
 | Strength on the days after **usual** training | **Not shown.** People are back within about 1 to 5% after a day, close to measurement noise |
 
-The app does not use these results yet.
+The app uses the next-set results, as [described below](#in-the-app). It does not use the recovery results.
 
-[Study averages](sets.csv) · [Scores by study](new-lifter.csv) · [Totals](new-lifter-summary.csv) · [Differences with intervals](contrasts.csv) · [People](people.csv) · [Fitted rates](rates.csv) · [Repeat tests](repeats.csv) · [Recovery](recovery.csv) · [Code](../../experiments/pooled.mjs)
+[Study averages](sets.csv) · [Scores by study](new-lifter.csv) · [Totals](new-lifter-summary.csv) · [Differences with intervals](contrasts.csv) · [People](people.csv) · [Fitted rates](rates.csv) · [Repeat tests](repeats.csv) · [Recovery](recovery.csv) · [Error ranges](ranges.csv) · [Code](../../experiments/pooled.mjs)
 
 ## Later sets, no history
 
@@ -47,6 +47,33 @@ Average error in reps on the next set.
 The blend beat the app's rule by 0.18 reps (0.10 to 0.27). No single rule won everywhere. The average drop does well at short rests and badly at long ones.
 
 **Why the first-session test failed.** The model trusted set 1 completely, and one person's set 1 is noisy. An exploratory version that re-estimates the person's strength after every set closed most of the gap (0.08 reps worse than the average drop, interval −0.05 to 0.20). It was chosen after seeing the failure, so it needs new data to confirm.
+
+## In the app
+
+The app forecasts a next set this way only when it matches the tests: presses, squats and knee extensions, every set to failure, no supersets, weight logged as total, per hand or machine, and load changes of up to a fifth. Everything else keeps the [earlier rule](../session/README.md).
+
+| What the lifter has logged | Forecast |
+|---|---|
+| Never done this set number before | Last set times the average share kept in studies, up to set 6 |
+| Done it before, with rests of 30 seconds to 5 minutes | The blend |
+| Done it before, without rests | Usual drop. From six workouts, the earlier rule |
+
+The test above runs the app's own code for the usual drop and the personal model, and gives the same results as before.
+
+**Error ranges.** The app shows the range that held 80% of misses in these tests, with each file counting equally. This was worked out after seeing the scores. The last column takes the range from the other files only.
+
+| Rule | Range, reps | File | Inside the range | Range from other files |
+|---|---:|---|---:|---:|
+| Average drop, first session | ±2.6 | Bench and leg press, 1 min | 99% | 99% |
+| | | Bench, 5 min, 11 people | 98% | 100% |
+| | | Bench, 5 min, 12 people | 96% | 96% |
+| | | Bench and leg press, 5+ min | **71%** | **59%** |
+| Usual drop | ±2.7 | Bench and leg press, 1 min | 95% | 97% |
+| | | Bench and leg press, 5+ min | 85% | 79% |
+| Blend | ±2.4 | Bench and leg press, 1 min | 96% | 97% |
+| | | Bench and leg press, 5+ min | 88% | 82% |
+
+So first-session ranges are too narrow for some lifters who rest five minutes or more. Real people were tested only on bench and leg press. Squats and knee extensions come from study averages, and other variations of these lifts are assumed to behave the same.
 
 ## The ceiling
 

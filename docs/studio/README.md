@@ -13,7 +13,7 @@
 5. For an independent later check, use **Details → Lock a forecast** before warm-up. **Model** shows the lock. Log the planned workout within one hour on either side of its start, or mark it skipped. Only the first eligible new manual entry in the window is evaluated. Changes in setup, effort and capped attempts stay separate. Revisions preserve issued values and exclude affected scores. Deleting a source removes dependent locks. A lock beyond 72 hours saves only the matched median.
 6. Use **Settings** to back up, restore or erase the current journal. The app saves unencrypted browser-local data under the loopback origin, with a 3.9 MB journal limit. Backups contain personal data. Store privately. There is no cloud sync, cross-device recovery or production identity system. Browser clocks, backfills and editable backups make this a personal experiment. The Hevy example is simulated. Do not use it as a live importer.
 
-7. While logging, choose **＋ Set** to see the expected reps for the next set. It appears after six comparable workouts and uses your [usual drop](../session/README.md) from the last set. **Rest (min)** is optional and does not change the forecast yet.
+7. While logging, choose **＋ Set** to see the expected reps for the next set. It appears after six comparable workouts and uses your [usual drop](../session/README.md) from the last set. For presses, squats and knee extensions with **Target RIR** 0, it appears from the first session, gives a range, and uses **Rest (min)**. Until you type a rest, it assumes the last one you logged. [How that works](../pooled/README.md#in-the-app).
 
 ## What changed and why
 
