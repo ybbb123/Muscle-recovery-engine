@@ -4,6 +4,9 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <title>Forma · Muscle Recovery Engine</title>
+    <meta name="theme-color" content="#ffffff" />
+    <!-- Blocks on purpose, so the page never flashes the wrong mode. -->
+    <script src="/theme.js"></script>
     <link rel="icon" href="/mark.svg" />
     <link
       rel="preload"
@@ -12,6 +15,7 @@
       type="font/ttf"
       crossorigin
     />
+    <link rel="stylesheet" href="/theme.css" />
     <link rel="stylesheet" href="/gym.css" />
     <link rel="stylesheet" href="/studio.css" />
     <link rel="stylesheet" href="/sources.css" />
@@ -32,6 +36,7 @@
           <a href="#sources" data-icon="paper">Sources</a>
         </nav>
         <div class="account">
+          <button id="theme" class="plain iconOnly"></button>
           <button
             id="settings"
             aria-label="Settings"

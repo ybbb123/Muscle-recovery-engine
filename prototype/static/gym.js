@@ -1,6 +1,7 @@
 import { benchmark } from "./evidence.js";
 import { sources } from "./sources.js";
 import { icon } from "./icons.js";
+import { appearance } from "./appearance.js";
 import { player } from "./motion.js";
 import { levels, studio } from "./studio.js";
 import { demo as sample } from "./fixture.js";
@@ -1324,6 +1325,7 @@ $("settings").onclick = () => {
     note(words, about);
     return line;
   }
+  appearance(setting("Appearance", "Device follows your phone or computer."));
   const checks = button(
     setting(
       "Check-ins",

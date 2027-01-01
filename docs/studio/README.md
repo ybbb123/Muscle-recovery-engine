@@ -18,6 +18,8 @@
 
 8. **Sources** lists every study, dataset and project behind the engine, with links, downloads and first-page previews where the licence allows. To add one, edit [sources.json](../../prototype/sources.json) and run [sources.py](../../prototype/sources.py).
 
+9. The sun or moon button at the top switches between light and dark mode. Until you choose, Forma follows your device. **Settings → Appearance** has all three choices. Every colour that differs between modes is in [theme.css](../../prototype/static/theme.css), so new screens should use its names instead of fixed colours.
+
 ## What changed and why
 
 The [browser and Node estimator](../../prototype/static/twin.js) uses the [same personal rule](../../prototype/static/personal.js) as the public benchmark. The old regression remains available for reproducing the [independent first-set tests](../replication/README.md). The [Python engine](../phase-07-engine.md) is separate.
@@ -61,6 +63,7 @@ python experiments/transfer.py artifacts/local/replication > artifacts/local/tra
 cmp prototype/static/transfer.csv artifacts/local/transfer.csv
 python prototype/check_journal.py
 python prototype/check_feedback.py
+python prototype/check_theme.py
 python prototype/check_media.py
 ```
 

@@ -44,7 +44,7 @@
   height: 122px;
   padding: 0;
   overflow: hidden;
-  color: #8a8f97;
+  color: var(--dim);
   background: var(--faint);
   border: 1px solid var(--edge);
   border-radius: 7px;
@@ -72,17 +72,17 @@ button.sourceThumb:hover {
   padding: 2px 8px;
   border-radius: 6px;
   background: var(--faint);
-  color: #52565c;
+  color: var(--soft);
   font-size: 11.5px;
   font-weight: 680;
 }
 .sourceTags [data-use="fit"] {
-  background: #fce5da;
-  color: #97310f;
+  background: var(--warm);
+  color: var(--onwarm);
 }
 .sourceTags [data-use="test"] {
-  background: #dff0ee;
-  color: #1f6159;
+  background: var(--goodfaint);
+  color: var(--ongood);
 }
 .sourceAlert {
   display: inline-block;

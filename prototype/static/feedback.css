@@ -36,7 +36,7 @@ button:active {
   transform: scale(0.985);
 }
 button:not(.strong, .tile):active {
-  background: #dfe2e5;
+  background: var(--press);
 }
 #views button:active {
   background: none;
@@ -44,7 +44,7 @@ button:not(.strong, .tile):active {
 button.regionLine:active,
 button.plain:active,
 button.weak:active {
-  background: #eceef0;
+  background: var(--well);
 }
 button.strong:active {
   background: #b23110;
@@ -59,10 +59,10 @@ nav .icon {
 }
 a:active,
 main a:active {
-  color: #842708;
+  color: var(--hotter);
 }
 .identity:active {
-  color: #842708;
+  color: var(--hotter);
 }
 nav a:active .icon {
   transform: scale(0.86);
@@ -77,7 +77,7 @@ select:focus {
   }
   input:hover,
   select:hover {
-    border-color: #b9bcc1;
+    border-color: var(--firm);
   }
   input:focus,
   select:focus {
@@ -89,7 +89,7 @@ select:focus {
     color: var(--hot);
   }
   .tile:hover {
-    box-shadow: 0 6px 18px #21242c14;
+    box-shadow: 0 6px 18px var(--drop);
     transform: translateY(-2px);
   }
   .tile:hover:active {
@@ -118,11 +118,11 @@ select:focus {
     transform: scale(0.88);
   }
   button.risk:hover {
-    background: #fdece7;
-    color: #a02619;
+    background: var(--badfaint);
+    color: var(--bad);
   }
   summary:hover:not(:active) {
-    color: #842708;
+    color: var(--hotter);
   }
   nav a:hover:not(:active) .icon {
     transform: scale(1.1);
@@ -131,15 +131,15 @@ select:focus {
     color: var(--hot);
   }
   .demoSheet .row button[aria-pressed="true"]:hover {
-    background: #414347;
+    background: var(--bubblehover);
   }
 }
 summary:active {
   color: var(--accent);
 }
 button.risk:active {
-  background: #fadbd2;
-  color: #a02619;
+  background: var(--badpress);
+  color: var(--bad);
 }
 
 /* Navigation and pages */
@@ -203,7 +203,7 @@ nav a[aria-current]::after {
   left: 0;
   width: var(--w);
   transform: translateX(var(--x));
-  background: white;
+  background: var(--pill);
   border-radius: 7px;
   box-shadow: 0 1px 4px #21242c1f;
   transition:
@@ -314,7 +314,7 @@ dialog:not([open])::backdrop {
   margin-top: 16px;
 }
 #error:not(:empty) {
-  background: #fdece7;
+  background: var(--badfaint);
   border-radius: 9px;
   padding: 10px 13px;
   scroll-margin-bottom: 20px;
@@ -329,7 +329,7 @@ dialog:not([open])::backdrop {
   display: none;
 }
 .outcome .icon {
-  color: #24806f;
+  color: var(--good);
 }
 #content [tabindex="-1"]:focus:not(:focus-visible) {
   outline: none;
