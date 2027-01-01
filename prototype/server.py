@@ -6,7 +6,9 @@ from contextlib import closing
 from datetime import UTC, datetime, timedelta
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
+from threading import Thread
 
+from prototype.sources import refresh
 from recovery import Store
 from recovery.__main__ import execute
 
@@ -179,4 +181,5 @@ class Handler(BaseHTTPRequestHandler):
 if __name__ == "__main__":
     with ThreadingHTTPServer(("127.0.0.1", 8765), Handler) as server:
         print("http://127.0.0.1:8765", flush=True)
+        Thread(target=refresh, daemon=True).start()
         server.serve_forever()

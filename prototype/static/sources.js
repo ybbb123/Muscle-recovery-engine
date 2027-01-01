@@ -20,6 +20,7 @@ export const topics = {
   ],
   code: ["Open-source projects", "Software we use or reviewed."],
   ours: ["Our own results", "What this project found, with the full numbers."],
+  new: ["Just added", "Linked from our documents and not sorted yet."],
 };
 export const uses = {
   fit: "In the engine",

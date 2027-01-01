@@ -142,21 +142,64 @@ button.sourceThumb:hover {
   background: none;
 }
 
-/* The graph */
+/* The graph. Swap its colours here: the picture, panel and buttons all follow.
+   --graph-halo sets how much the points glow, from 0 to 1, and
+   --graph-strength how firm the lines are. */
 #sourceGraph {
+  --graph-back: #f6f7fb;
+  --graph-text: #1b1e2b;
+  --graph-quiet: #596077;
+  --graph-ring: #2a2f45;
+  --graph-line: #7c86a8;
+  --graph-lit: #4c5ce0;
+  --graph-halo: 0.55;
+  --graph-strength: 1.35;
+  --dot-fit: #f0603c;
+  --dot-test: #12a594;
+  --dot-read: #6a7bf0;
+  --dot-out: #a9b0c4;
+  --dot-own: #e5a100;
+}
+:root[data-theme="dark"] #sourceGraph {
+  --graph-back: #10121c;
+  --graph-text: #f3f5ff;
+  --graph-quiet: #a7afc9;
+  --graph-ring: #e6eaff;
+  --graph-line: #a3b0e0;
+  --graph-lit: #b9c4ff;
+  --graph-halo: 1;
+  --graph-strength: 1;
+  --dot-fit: #ff8562;
+  --dot-test: #4fe0c6;
+  --dot-read: #8c9dff;
+  --dot-out: #59617f;
+  --dot-own: #ffcf66;
+}
+#sourceGraph {
+  --graph-panel: color-mix(in srgb, var(--graph-back), var(--graph-text) 3%);
+  --graph-control: color-mix(in srgb, var(--graph-back), var(--graph-text) 6%);
+  --graph-edge: color-mix(in srgb, var(--graph-back), var(--graph-text) 13%);
   display: grid;
   grid-template-columns: minmax(0, 1fr) 310px;
-  height: 600px;
+  height: 640px;
   overflow: hidden;
-  color: #e9ecf1;
-  background: #17191e;
-  border-radius: 14px;
+  color: var(--graph-text);
+  background:
+    radial-gradient(
+      circle at 36% 46%,
+      color-mix(in srgb, var(--graph-back), var(--dot-read) 11%),
+      transparent 62%
+    ),
+    var(--graph-back);
+  border: 1px solid var(--graph-edge);
+  border-radius: 16px;
 }
 #sourceGraph.full {
   position: fixed;
   inset: 0;
   z-index: 5;
   height: 100dvh;
+  border: 0;
   border-radius: 0;
 }
 .graphStage {
@@ -185,9 +228,9 @@ button.sourceThumb:hover {
   gap: 6px;
 }
 #sourceGraph button:not(.sourceLink) {
-  color: #e9ecf1;
-  background: #262a32;
-  border-color: #363b45;
+  color: var(--graph-text);
+  background: var(--graph-control);
+  border-color: var(--graph-edge);
 }
 .graphTools button {
   width: 38px;
@@ -195,20 +238,23 @@ button.sourceThumb:hover {
   padding: 0;
 }
 #sourceGraph button:not(.sourceLink):hover {
-  background: #343a45;
-  border-color: #59606d;
+  background: color-mix(in srgb, var(--graph-control), var(--graph-text) 9%);
+  border-color: color-mix(in srgb, var(--graph-edge), var(--graph-text) 22%);
 }
 #sourceGraph button:not(.sourceLink):active {
-  background: #454c59;
+  background: color-mix(in srgb, var(--graph-control), var(--graph-text) 18%);
 }
 .graphKey {
   position: absolute;
-  left: 18px;
-  bottom: 14px;
+  left: 10px;
+  bottom: 10px;
   display: flex;
   flex-wrap: wrap;
   gap: 4px 14px;
-  color: #b4bac5;
+  padding: 5px 9px;
+  color: var(--graph-quiet);
+  background: color-mix(in srgb, var(--graph-back) 82%, transparent);
+  border-radius: 10px;
   font-size: 12px;
   pointer-events: none;
 }
@@ -223,28 +269,28 @@ button.sourceThumb:hover {
   background: var(--dot);
 }
 #sourceGraph [data-use="fit"] {
-  --dot: #ff6a3d;
+  --dot: var(--dot-fit);
 }
 #sourceGraph [data-use="test"] {
-  --dot: #3fc1b0;
+  --dot: var(--dot-test);
 }
 #sourceGraph [data-use="read"] {
-  --dot: #a9afba;
+  --dot: var(--dot-read);
 }
 #sourceGraph [data-use="out"] {
-  --dot: #626873;
+  --dot: var(--dot-out);
 }
 #sourceGraph [data-use="own"] {
-  --dot: #f5c451;
+  --dot: var(--dot-own);
 }
 .graphInfo {
   padding: 20px;
   overflow: auto;
   overflow-wrap: anywhere;
-  background: #1e2127;
-  border-left: 1px solid #2c3039;
+  background: var(--graph-panel);
+  border-left: 1px solid var(--graph-edge);
   scrollbar-width: thin;
-  scrollbar-color: #4a505c transparent;
+  scrollbar-color: var(--graph-edge) transparent;
 }
 .graphInfo h3 {
   margin: 0 0 4px;
@@ -253,19 +299,19 @@ button.sourceThumb:hover {
 }
 .graphInfo h4 {
   margin: 16px 0 7px;
-  color: #b4bac5;
+  color: var(--graph-quiet);
   font-size: 12px;
 }
 .graphInfo p,
 .graphInfo .sourceBy {
-  color: #b4bac5;
+  color: var(--graph-quiet);
 }
 .graphInfo .sourceLink,
 .graphInfo .sourceLink:hover {
-  color: #ff9a78;
+  color: var(--graph-lit);
 }
 .graphInfo .sourceLink:active {
-  color: #ffc4b0;
+  color: var(--graph-text);
 }
 .graphNear {
   display: flex;
@@ -295,9 +341,13 @@ button.sourceThumb:hover {
     max-height: 300px;
     padding: 16px;
     border-left: 0;
-    border-top: 1px solid #2c3039;
+    border-top: 1px solid var(--graph-edge);
   }
   .full .graphInfo {
     max-height: 38dvh;
+  }
+  /* A row leaves the points free on a narrow picture. */
+  .graphTools {
+    grid-auto-flow: column;
   }
 }

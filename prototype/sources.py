@@ -3,9 +3,14 @@
 python prototype/sources.py          fill in paper details, previews and links
 python prototype/sources.py --check  also open every link
 
-To add a paper, add its PubMed id (pmid:123) or PubMed Central id (PMC123), a
-topic, a use and a note to sources.json, then run this. Other sources need a
-title, by and url too. Needs pdftoppm (Poppler) and Pillow for new previews.
+A paper that any document under docs/ links to joins by itself, under "Just
+added", until someone gives it a topic, a use and a note in sources.json. The
+local server runs this when the list is out of date.
+
+To add a paper by hand, put its PubMed id (pmid:123) or PubMed Central id
+(PMC123), a topic, a use and a note in sources.json. Other sources need a title,
+by and url too. New previews need pdftoppm (Poppler) and Pillow, and are skipped
+without them.
 """
 
 import io
@@ -23,6 +28,7 @@ from urllib.request import Request, urlopen
 
 ROOT = Path(__file__).resolve().parent
 STATIC = ROOT / "static"
+LIST = ROOT / "sources.json"
 NCBI = "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi?retmode=json&db="
 CITES = "https://icite.od.nih.gov/api/pubs?fl=pmid,references,cited_by&pmids="
 DOCS = "https://github.com/ybbb123/Muscle-recovery-engine/blob/main/"
@@ -96,8 +102,13 @@ def files(item):
         source["pdf"] = f"{OPEN}{name}/{name}.pdf"
         if licence in SHARED:
             source["preview"] = f"paper-{pmc}.webp"
-            if not (STATIC / source["preview"]).exists():
-                preview(source["pdf"], STATIC / source["preview"])
+            path = STATIC / source["preview"]
+            if not path.exists():
+                try:
+                    preview(source["pdf"], path)
+                except (ImportError, FileNotFoundError):
+                    print("no preview without Poppler and Pillow:", source["id"])
+                    del source["preview"]
     return source
 
 
@@ -157,8 +168,72 @@ def working(url):
         return str(error)
 
 
+def unlisted():
+    """Papers our documents link to that the list does not have yet."""
+    known = LIST.read_text()
+    for name in ("sources.json", "links.json"):
+        known += (STATIC / name).read_text()
+    found = {}
+    for path in sorted((ROOT.parent / "docs").glob("**/*.md")):
+        for kind, number in re.findall(
+            r"(pubmed\.ncbi\.nlm\.nih\.gov/|articles/PMC)(\d+)", path.read_text()
+        ):
+            name = f"PMC{number}" if kind.endswith("PMC") else f"pmid:{number}"
+            if not re.search(rf"{name}\b", known):
+                found.setdefault(name, path.relative_to(ROOT.parent).as_posix())
+    return found
+
+
+def adopt():
+    """Add unlisted papers to the list, by PubMed id where they have one."""
+    found = unlisted()
+    if not found:
+        return
+    sources = json.loads(LIST.read_text())
+    central = [name[3:] for name in found if name.startswith("PMC")]
+    records = summaries("pmc", central) if central else {}
+    for name, where in found.items():
+        ids = {
+            a["idtype"]: a["value"]
+            for a in records.get(name[3:], {}).get("articleids", [])
+        }
+        if ids.get("pmid", "0") != "0":
+            name = "pmid:" + ids["pmid"]
+        if any(s["id"] == name for s in sources):
+            continue
+        note = f"Linked from {where}. Not sorted yet."
+        sources.append({"id": name, "topic": "new", "use": "read", "note": note})
+        print("added:", name, "from", where)
+    LIST.write_text(json.dumps(sources, indent=2, ensure_ascii=False) + "\n")
+
+
+def stale():
+    """Whether the page is missing something the list or documents have."""
+    edited = json.loads(LIST.read_text())
+    built = json.loads((STATIC / "sources.json").read_text())
+    links = json.loads((STATIC / "links.json").read_text())
+    return (
+        len(edited) != len(built)
+        or any(e != {k: b.get(k) for k in e} for e, b in zip(edited, built))
+        or mentions(built) != links["uses"]
+        or bool(unlisted())
+    )
+
+
+def refresh():
+    """Bring the page up to date if needed. The app still works if this fails."""
+    try:
+        if stale():
+            print("Adding new sources to the Sources page", flush=True)
+            main()
+            print("Sources page is up to date. Reload to see it.", flush=True)
+    except (OSError, ValueError, KeyError) as error:
+        print("Sources page not updated:", error, flush=True)
+
+
 def main():
-    sources = json.loads((ROOT / "sources.json").read_text())
+    adopt()
+    sources = json.loads(LIST.read_text())
     pubmed = [s["id"][5:] for s in sources if s["id"].startswith("pmid:")]
     central = [s["id"][3:] for s in sources if s["id"].startswith("PMC")]
     records = {f"pmid:{k}": v for k, v in summaries("pubmed", pubmed).items()}

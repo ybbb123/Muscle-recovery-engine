@@ -2291,5 +2291,38 @@
   "by": "This project",
   "url": "https://github.com/ybbb123/Muscle-recovery-engine/blob/main/docs/engine-plan.md",
   "licence": "CC BY"
+ },
+ {
+  "id": "doi:10.1115/1.3662552",
+  "topic": "models",
+  "use": "read",
+  "note": "The classic method for tracking something hidden from noisy readings.",
+  "title": "A New Approach to Linear Filtering and Prediction Problems",
+  "by": "Kalman",
+  "url": "https://doi.org/10.1115/1.3662552",
+  "year": 1960,
+  "where": "Journal of Basic Engineering"
+ },
+ {
+  "id": "doi:10.1111/ecog.02881",
+  "topic": "models",
+  "use": "read",
+  "note": "How to test a model fairly when people or dates are grouped.",
+  "title": "Cross‐validation strategies for data with temporal, spatial, hierarchical, or phylogenetic structure",
+  "by": "Roberts et al.",
+  "url": "https://doi.org/10.1111/ecog.02881",
+  "year": 2017,
+  "where": "Ecography"
+ },
+ {
+  "id": "doi:10.1198/016214506000001437",
+  "topic": "models",
+  "use": "read",
+  "note": "How to score forecasts that come with a range or chance.",
+  "title": "Strictly Proper Scoring Rules, Prediction, and Estimation",
+  "by": "Gneiting & Raftery",
+  "url": "https://doi.org/10.1198/016214506000001437",
+  "year": 2007,
+  "where": "Journal of the American Statistical Association"
  }
 ]
