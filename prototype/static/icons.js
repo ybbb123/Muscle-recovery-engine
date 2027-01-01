@@ -21,6 +21,8 @@ const paths = {
   code: "m8 7-5 5 5 5m8-10 5 5-5 5M14 4l-4 16",
   download: "M12 4v11m-5-5 5 5 5-5M5 20h14",
   open: "M14 4h6v6m0-6-9 9M18 14v6H4V6h6",
+  pause: "M9 5v14M15 5v14",
+  check: "m5 12.5 4.5 4.5L19 7",
 };
 export function icon(key) {
   const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");

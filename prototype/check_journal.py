@@ -173,11 +173,15 @@ with sync_playwright() as pw:
     with page.expect_download() as download:
         click("Export journal")
     backup = download.value.path()
-    page.on("dialog", lambda d: d.accept())
     click("Erase my journal")
+    click("Cancel")
+    expect(page.locator("#summary")).to_contain_text("6 work sets")
+    click("Erase my journal")
+    click("Erase journal")
     expect(page.locator("#summary")).to_contain_text("0 work sets")
     click("Settings")
     page.locator("input[type=file]").set_input_files(backup)
+    click("Replace journal")
     expect(page.locator("#summary")).to_contain_text("6 work sets")
     fits()
     click("Repeat")
@@ -217,6 +221,7 @@ with sync_playwright() as pw:
     fits()
     page.screenshot(path=OUT / "next-set.png")
     click("Close")
+    click("Discard changes")
     # Sets to failure: the average drop first, then the lifter's own sets and rest.
     def set_up(load, reps, n):
         for name, value in (("Weight", load), ("Reps", reps), ("Target RIR", 0)):
@@ -249,6 +254,7 @@ with sync_playwright() as pw:
     hint.scroll_into_view_if_needed()
     page.screenshot(path=OUT / "next-failure.png")
     click("Close")
+    click("Discard changes")
     assert not errors, errors
     print("journal passed")
     browser.close()

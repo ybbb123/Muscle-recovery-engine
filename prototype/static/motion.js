@@ -1,3 +1,5 @@
+import { icon } from "./icons.js";
+
 // Keep the original MP4 and a native controls fallback. While a role is
 // isolated, desaturate the other colour in the source animation, frame by
 // frame. These are the illustrator's two colours, not muscle measurements.
@@ -24,7 +26,8 @@ export function player(parent, move) {
       seek = document.createElement("input"),
       speed = document.createElement("select");
     controls.className = "transport";
-    toggle.textContent = "Play";
+    const say = (glyph, text) => toggle.replaceChildren(icon(glyph), text);
+    say("play", "Play");
     seek.type = "range";
     seek.value = 0;
     seek.step = 0.01;
@@ -39,12 +42,12 @@ export function player(parent, move) {
     speed.onchange = () => (video.playbackRate = +speed.value);
     video.onloadedmetadata = () => (seek.max = video.duration);
     video.ontimeupdate = () => (seek.value = video.currentTime);
-    video.onpause = () => (toggle.textContent = "Play");
-    video.onplaying = () => (toggle.textContent = "Pause");
+    video.onpause = () => say("play", "Play");
+    video.onplaying = () => say("pause", "Pause");
     seek.oninput = () => (video.currentTime = +seek.value);
     toggle.onclick = video.onclick = () =>
       video.paused
-        ? video.play().catch(() => (toggle.textContent = "Retry"))
+        ? video.play().catch(() => say("play", "Retry"))
         : video.pause();
   }
   let filter = "",

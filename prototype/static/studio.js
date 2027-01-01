@@ -2,6 +2,7 @@ import { icon } from "./icons.js";
 import { anatomy } from "./atlas.js";
 import { learn, targets, hour, signal } from "./twin.js";
 import { project } from "./journal.js";
+import { enter, still } from "./feedback.js";
 
 const $ = (id) => document.getElementById(id);
 const dec = (n) => n.toFixed(1);
@@ -101,6 +102,7 @@ function chart(parent, p, next, show) {
   );
   draw("text", { x: x(n), y: 140, "text-anchor": "middle" }, "Next");
   const marker = draw("circle", {
+    class: "marker",
     r: 6,
     fill: "#ef4d22",
     stroke: "white",
@@ -223,7 +225,8 @@ export function studio({
     window.scrollTo(0, 0);
   }
   for (const g of moves) $("filter").add(new Option(g.name, g.id));
-  function library() {
+  // Show more adds tiles and leaves the ones on screen alone.
+  function library(more) {
     const q = $("search").value.toLowerCase().trim().split(/\s+/),
       id = $("filter").value;
     const found = list.filter(
@@ -239,9 +242,11 @@ export function studio({
     );
     $("results").textContent = found.length + " exercises";
     const shelf = $("shelf");
-    previews.disconnect();
-    shelf.replaceChildren();
-    for (const m of found.slice(0, limit)) {
+    if (!more) {
+      previews.disconnect();
+      shelf.replaceChildren();
+    }
+    for (const m of found.slice(shelf.children.length, limit)) {
       const b = button(shelf, null, () => info(m), "tile");
       if (clips.has(m.id)) {
         const v = el(b, "video");
@@ -251,14 +256,15 @@ export function studio({
         v.loop = true;
         v.dataset.clip = gif(m.id) + "#t=0.1";
         previews.observe(v);
-        if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
-          b.onmouseenter = () => v.play().catch(() => {});
-          b.onmouseleave = () => v.pause();
+        if (!still()) {
+          b.onmouseenter = b.onfocus = () => v.play().catch(() => {});
+          b.onmouseleave = b.onblur = () => v.pause();
         }
         b.append(icon("play"));
       } else el(b, "span", "Log only", "noClip");
       el(b, "b", m.name);
       el(b, "span", m.primary?.map(area).join(", ") || "Unmapped");
+      if (more) enter(b);
     }
     if (!found.length)
       note(shelf, "No matches. Try another muscle or equipment name.");
@@ -270,8 +276,14 @@ export function studio({
   };
   $("more").onclick = () => {
     limit += 12;
-    library();
+    library(true);
   };
+  for (const a of document.querySelectorAll("nav a"))
+    a.addEventListener("click", (e) => {
+      if (!a.hasAttribute("aria-current")) return;
+      e.preventDefault();
+      window.scrollTo({ top: 0, behavior: still() ? "auto" : "smooth" });
+    });
   window.addEventListener("hashchange", route);
   route();
 
@@ -332,11 +344,18 @@ export function studio({
       );
     }
   }
+  // Animate a figure only when it shows something new. The overview redraws
+  // every minute.
+  function renew(node, signature) {
+    node.classList.toggle("fresh", node.dataset.shown !== signature);
+    node.dataset.shown = signature;
+  }
   function forecast() {
     const { ts, models, now } = current;
     const f = $("forecast"),
       t = ts[selected],
       p = models[selected];
+    renew(f, t ? title(t) + (p?.n ?? t.n) : "");
     f.replaceChildren();
     if (!t) {
       el(f, "h3", "Build your baseline");
@@ -488,6 +507,7 @@ export function studio({
         (a, b) =>
           b.n - a.n || (b.rows[0]?.row.at || 0) - (a.rows[0]?.row.at || 0),
       );
+    renew(parent, entries.map((r) => r.g.id + r.n).join());
     parent.replaceChildren();
     for (const { g, n, i, rows } of all
       ? entries
@@ -617,7 +637,7 @@ export function studio({
             box.remove();
             update();
           },
-          "weak",
+          "weak risk",
         );
       move.onchange = () => {
         load.value = +move.value === t?.move ? t.load : 0;
@@ -719,6 +739,9 @@ export function studio({
     button(actions, "Add exercise", () => {
       add();
       update();
+      const { box, move } = items.at(-1);
+      enter(box);
+      move.focus();
     });
     if (target)
       target.onchange = () => {
