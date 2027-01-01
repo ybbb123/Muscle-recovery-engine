@@ -17,11 +17,25 @@ from zipfile import ZipFile
 
 from experiments.people import fetch, number, sheet
 
-COLUMNS = ["study", "kind", "person", "sex", "arm", "test", "hours", "before", "now", "soreness"]
+COLUMNS = [
+    "study",
+    "kind",
+    "person",
+    "sex",
+    "arm",
+    "test",
+    "hours",
+    "before",
+    "now",
+    "soreness",
+]
 
 
 def velocity(folder):
-    """Squats stopped at a 20 or 40% loss of speed, before and after 8 weeks."""
+    """Squats stopped at a 20 or 40% loss of speed, before and after 8 weeks.
+
+    The forecast was built on this file, so it is described but never scored.
+    """
     for r in sheet(folder / "velocity.xlsx", "Leg press"):
         if r[2] not in (1, 2, 3, 4):
             continue
@@ -30,7 +44,7 @@ def velocity(folder):
             before, after, day = r[start : start + 3]
             # One person's next-day value repeats the value right after: a copy error.
             if day != after:
-                yield ["velocity", "usual", r[1], sex, arm, test, 24, before, day, ""]
+                yield ["velocity", "seen", r[1], sex, arm, test, 24, before, day, ""]
 
 
 def table(text):
@@ -38,14 +52,20 @@ def table(text):
     part = text[text.index("Table S7") :]
     part = part[: part.index("Table S8. A")].replace("−", "-")
     for line in part.splitlines():
-        found = [(m.end(), float(m[0])) for m in re.finditer(r"-?\d+(?:\.\d+)?(?![\d.])", line)]
+        found = [
+            (m.end(), float(m[0]))
+            for m in re.finditer(r"-?\d+(?:\.\d+)?(?![\d.])", line)
+        ]
         if len(found) < 16:
             continue
         person, *rest = found
         placebo = [v for end, v in rest if end < 70]
         if rest[0][0] > 15:  # the first number wrapped onto other lines
             placebo.insert(0, placebo[0] - placebo[1])
-        for arm, cells in (("placebo", placebo), ("cannabidiol", [v for end, v in rest if end >= 70])):
+        for arm, cells in (
+            ("placebo", placebo),
+            ("cannabidiol", [v for end, v in rest if end >= 70]),
+        ):
             for k in range(0, len(cells) - 1, 3):
                 before, now, *change = cells[k : k + 3]
                 if change and now - before != change[0]:
@@ -58,7 +78,9 @@ def squat(folder):
     with ZipFile(folder / "squat.zip") as z:
         pdf = next(z.read(n) for n in z.namelist() if n.endswith(".pdf"))
     run = ["pdftotext", "-layout", "-", "-"]
-    text = subprocess.run(run, input=pdf, capture_output=True, check=True).stdout.decode()
+    text = subprocess.run(
+        run, input=pdf, capture_output=True, check=True
+    ).stdout.decode()
     for person, arm, hours, before, now in table(text):
         yield ["squat", "usual", person, "", arm, "1RM squat", hours, before, now, ""]
 
@@ -71,7 +93,18 @@ def complex_(folder):
         for test in ("1RM", "IMTP"):
             first = rows[0].index(f"{test}-1")
             for hours, k in ((24, 2), (48, 3)):
-                yield ["complex", "usual", n, "men", "control", test, hours, r[first], r[first + k], ""]
+                yield [
+                    "complex",
+                    "usual",
+                    n,
+                    "men",
+                    "control",
+                    test,
+                    hours,
+                    r[first],
+                    r[first + k],
+                    "",
+                ]
 
 
 def overload(folder):
@@ -90,8 +123,18 @@ def overload(folder):
     for i in range(n):
         for test in ("1RM squat", "1RM bench", "MVIC squat", "MVIC bench"):
             for hours, tag in ((24, "P1"), (96, "P4")):
-                yield ["overload", "overload", i, ("women", "men")[seen["Sex"][i] - 1], "", test, hours,
-                       seen[f"{test}_Pre"][i], seen[f"{test}_{tag}"][i], ""]
+                yield [
+                    "overload",
+                    "overload",
+                    i,
+                    ("women", "men")[seen["Sex"][i] - 1],
+                    "",
+                    test,
+                    hours,
+                    seen[f"{test}_Pre"][i],
+                    seen[f"{test}_{tag}"][i],
+                    "",
+                ]
 
 
 def cooling(folder):
@@ -103,8 +146,18 @@ def cooling(folder):
         if not row["id"]:
             continue
         for hours in (24, 48, 72):
-            yield ["cooling", "unfamiliar", row["id"], {"m": "men", "w": "women"}[row["sex"]], row["condition"],
-                   "isometric", hours, row["MVIC_t0"], row[f"MVIC_t{hours}"], row[f"DOMS_t{hours}"]]
+            yield [
+                "cooling",
+                "unfamiliar",
+                row["id"],
+                {"m": "men", "w": "women"}[row["sex"]],
+                row["condition"],
+                "isometric",
+                hours,
+                row["MVIC_t0"],
+                row[f"MVIC_t{hours}"],
+                row[f"DOMS_t{hours}"],
+            ]
 
 
 def ages(folder):
@@ -112,7 +165,18 @@ def ages(folder):
     for r in rows:
         before, now = r[head.index("MVC (PRE)")], r[head.index("MVC (24h)")]
         if r[0] and isinstance(now, number):
-            yield ["ages", "unfamiliar", r[0], "men", str(r[0])[0], "isometric", 24, before, now, ""]
+            yield [
+                "ages",
+                "unfamiliar",
+                r[0],
+                "men",
+                str(r[0])[0],
+                "isometric",
+                24,
+                before,
+                now,
+                "",
+            ]
 
 
 def rested(folder):
@@ -120,7 +184,18 @@ def rested(folder):
     for r in sheet(folder / "rested.xlsx", "IMTP"):
         if isinstance(r[0], number):
             for hours, k in ((24, 5), (48, 6)):
-                yield ["rested", "none", r[0], "", "control", "mid-thigh pull", hours, r[2], r[k], ""]
+                yield [
+                    "rested",
+                    "none",
+                    r[0],
+                    "",
+                    "control",
+                    "mid-thigh pull",
+                    hours,
+                    r[2],
+                    r[k],
+                    "",
+                ]
 
 
 def rows(folder):

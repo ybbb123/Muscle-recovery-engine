@@ -84,7 +84,7 @@ with sync_playwright() as pw:
     page.locator(".plot").press("End")
     expect(page.locator(".prediction")).to_contain_text("reps next set")
     go("Sources")
-    expect(page.locator("#sourceCount")).to_have_text("171 sources")
+    expect(page.locator("#sourceCount")).to_have_text("205 sources")
     for width in (320, 768, 390):
         page.set_viewport_size({"width": width, "height": 844})
         fits()

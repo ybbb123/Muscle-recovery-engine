@@ -1,5 +1,7 @@
 # Fixed plan: does "Recovery now" hold on people it never saw?
 
+> **Corrected on 1 January 2027, after the first scoring.** The velocity file was listed as new, but it is the "loss" file the forecast was already built on. It is removed from tests 1, 2 and 10 and kept only for tests 6 and 7, which describe people and do not score the forecast. Everything else is as first written. The earlier text is in the Git history.
+
 Written on 1 January 2027, before any forecast was scored on these studies. The papers' averages and some results had been read while choosing them, so this plan is fixed before scoring, not before reading.
 
 ## What is tested
@@ -14,7 +16,7 @@ A third search added 4,549 open papers to the 7,712 already screened. A script f
 
 | File | Kind | People | Session | Strength test | Hours |
 |---|---|---:|---|---|---|
-| [velocity](https://doi.org/10.1113/EP090371) | usual | 37 trained men and women | 5 sets of squats at 70%, stopped at a 20 or 40% loss of speed, twice 8 weeks apart | Leg press hold | 24 |
+| [velocity](https://doi.org/10.1113/EP090371) | already used | 37 trained men and women | 5 sets of squats at 70%, stopped at a 20 or 40% loss of speed, twice 8 weeks apart | Leg press hold | 24 |
 | [squat](https://doi.org/10.3390/nu13093028) | usual | 16 trained | 3x12 squats at 70% and 45 drop jumps, six times | 1RM squat | 24, 48, 72 |
 | [complex](https://doi.org/10.7717/peerj.21649) | usual | 8 trained men, controls | Squats and jumps | 1RM squat, mid-thigh pull | 24, 48 |
 | [cooling](https://doi.org/10.3390/ijerph23070887) | unfamiliar | 48 students, mostly women | 6 sets of one-leg knee extension | Knee extension hold | 24, 48, 72 |
@@ -30,7 +32,7 @@ A third search added 4,549 open papers to the 7,712 already screened. A script f
 
 People count equally within a file, files count equally. Intervals come from resampling people within files.
 
-1. **Usual training, main test.** Velocity, squat and complex files. The forecast holds if the 80% range contains 70 to 90% of results, and the stated chance is within 10 points of the share actually ready. Its squared error is also compared with two rules: one fixed chance (the share ready after usual training in the first studies) and "everybody is ready".
+1. **Usual training, main test.** Squat and complex files. The forecast holds if the 80% range contains 70 to 90% of results, and the stated chance is within 10 points of the share actually ready. Its squared error is also compared with two rules: one fixed chance (the share ready after usual training in the first studies) and "everybody is ready".
 2. **The two changes made after seeing scores.** (a) Counting people equally must have a lower squared error on these files than counting studies equally. (b) The seven-day point has no new data unless a file reaches it, and then stays unconfirmed.
 3. **Unfamiliar work.** Same as test 1 on the cooling and ages files.
 4. **Group averages.** How often the range holds the average, and the mean error of the middle forecast, by kind and by muscle.
