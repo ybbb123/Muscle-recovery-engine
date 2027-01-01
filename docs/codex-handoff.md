@@ -1,6 +1,8 @@
 # Current local build
 
-Start with the [personal estimator and fresh tests](personal/README.md). Version 2 uses a load-based personal reference. There is no recovery adjustment. Read the [subsequent median comparison](median/README.md). Two new public logs with RPE and workout clocks produced one loss and one tie for the full-history median. A [second replication](median/extension/README.md) found a small win and a tie that did not survive restoring unrated history. See the [load eligibility audit](median/support/README.md) for the corrected retrospective checks. Keep v2. Reserve fresh lifters with prospective effort targets for confirmation. All previously scored files, including the date-only comparison, are now development data only.
+Read the [engine plan](engine-plan.md) first, then the [every-set comparison](session/README.md) behind it. The app forecasts later sets with [session.js](../prototype/static/session.js) and records optional rest. No forecast uses rest yet.
+
+Start with the [personal estimator and fresh tests](personal/README.md). Version 2 uses a load-based personal reference. There is no recovery adjustment. Read the [subsequent median comparison](median/README.md). Two new public logs with RPE and workout clocks produced one loss and one tie for the full-history median. A [second replication](median/extension/README.md) found a small win and a tie that did not survive restoring unrated history. See the [load eligibility audit](median/support/README.md) for the corrected retrospective checks. The [controlled curl and bench tests](median/controlled/README.md) are order-only. The regression that worked well in curls struggled on the timestamped logs. Keep v2. Reserve fresh lifters with prospective effort targets for confirmation. All previously scored files, including the date-only comparison, are now development data only.
 
 The [external first-set tests](replication/README.md) describe the former matched learner, which lost to last comparable performance in a public failure-training log. The broader experimental extension also failed the baseline comparison. Preserve these results as negative evidence. The trial's clock is simulated and the extra logs lack reliable effort. These sources are spent for confirmatory testing.
 
@@ -24,7 +26,7 @@ Read the [Phase 7 implementation and verification record](phase-07-engine.md), [
 
 ## Archived Phase 3 brief
 
-We are creating an open-source, research-driven, self-learning muscle recovery simulation engine: a personalised physiological digital twin for resistance training, inspired by MiroFish's simulation approach. It should predict measurable exercise performance, infer muscle-specific readiness with uncertainty, learn from longitudinal observations and simulate hypothetical workouts. It is not a generic fitness tracker or an arbitrary recovery timer.
+We are creating an open-source, research-driven, self-learning muscle recovery simulation engine: a personalised physiological digital twin for resistance training, to be built on sports science models and tested against real workouts. It should predict measurable exercise performance, infer muscle-specific readiness with uncertainty, learn from longitudinal observations and simulate hypothetical workouts. It is not a generic fitness tracker or an arbitrary recovery timer.
 
 Read the [scientific foundation](research/phase-01-scientific-foundation.md) and [dataset and recovery parameter research](research/phase-02-datasets-and-recovery-parameters.md). Both are preliminary research snapshots, not validated specifications. The major remaining scientific challenge is usable individual-level data and identifiability of muscle states.
 

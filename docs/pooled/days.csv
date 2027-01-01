@@ -1,0 +1,11 @@
+study,source,kind,exercise,measure,people,hours,percent
+pareja2019,PMC6473797,usual,squat,V1 load speed 60-20,17,24 48,92.2 95.5
+pareja2019,PMC6473797,usual,squat,V1 load speed 60-40,17,24 48,92.6 93.0
+pareja2019,PMC6473797,usual,squat,V1 load speed 80-20,17,24 48,95.9 100.8
+pareja2019,PMC6473797,usual,squat,V1 load speed 80-40,17,24 48,89.2 95.9
+flatt2019,PMC6835520,usual,squat,V1 load speed (median),10,24 48,95 93
+flatt2019,PMC6835520,usual,bench press,V1 load speed (median),10,24 48,94 95
+dourado2023,PMC10286608,unfamiliar,knee extension,peak torque,14,24 48 72 96,95.3 95.8 98.4 99.3
+dourado2023,PMC10286608,unfamiliar,leg press,peak torque,14,24 48 72 96,93.9 94.9 99.0 100.6
+martins2026,PMC13140689,usual,bench press,first-set reps after one session,44,48,92.9
+martins2026,PMC13140689,usual,squat,first-set reps after one session,44,48,85.4

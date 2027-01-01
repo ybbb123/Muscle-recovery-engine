@@ -273,19 +273,19 @@ A model can update continuously without being demonstrably more accurate. Show i
 
 | Project | Licence | Reuse and limitation |
 | --- | --- | --- |
-| [MiroFish](https://github.com/666ghj/MiroFish) | AGPL-3.0 | Scenario management, persistent simulation state, reporting and lifecycle as architecture references. Social LLM agents do not model physiology. |
 | [OASIS](https://github.com/camel-ai/oasis) | Apache 2.0 | Permissive social simulation infrastructure; selectively reuse utilities only if justified. |
 | [MyoSuite](https://github.com/MyoHub/myosuite) | Apache 2.0 | MuJoCo musculoskeletal environments, motor-unit fatigue and recovery wrappers; mainly acute mechanics, not multi-day validation. |
 | [OpenSim Core](https://github.com/opensim-org/opensim-core) | Apache 2.0 | C++/Python biomechanics, inverse kinematics/dynamics and muscle models; useful for anatomy, not a readiness predictor. |
 | [rtSD](https://github.com/JacobBowie/rtsd) | MIT | Fitness/fatigue/signal system dynamics, scenario building and seven-test structural plausibility validator; defaults require empirical calibration. |
 | [OpenCap Core](https://github.com/opencap-org/opencap-core) | Apache 2.0 | Optional later video-derived kinematics; unnecessary for initial engine. |
+| [MiroFish](https://github.com/666ghj/MiroFish) | AGPL-3.0 | Background reference for scenario and run management only. Social LLM agents do not model physiology. |
 
 ### Reuse boundary
 
-- MiroFish: study the [simulation runner](https://github.com/666ghj/MiroFish/blob/main/backend/app/services/simulation_runner.py) and independently implement state, scenarios, seeds, event history, execution lifecycle and report interfaces. Direct derivative code would need AGPL compliance, including applicable network-source obligations. [Licence](https://github.com/666ghj/MiroFish/blob/main/LICENSE)
 - MyoSuite: examine its FatigueWrapper and motor-unit fatigue tutorial/documentation. [Repository](https://github.com/MyoHub/myosuite) · [Licence](https://github.com/MyoHub/myosuite/blob/main/LICENSE).
 - OpenSim: study its APIs and musculoskeletal models; check separately licensed third-party components and assets.
 - rtSD: examine ODE/event skeleton and reference-mode tests, not default constants as scientific truth.
+- MiroFish: background reference only, with no code reused. Copying its code would need AGPL compliance, including applicable network-source obligations. [Licence](https://github.com/666ghj/MiroFish/blob/main/LICENSE)
 
 Maintain upstream commit IDs, attribution, NOTICE files, dependency and data provenance; decide our own licence only after auditing actual copied components. Apache 2.0 remains a proposal.
 

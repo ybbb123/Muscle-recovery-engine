@@ -1,0 +1,17 @@
+# Separate order-only comparison in controlled training
+
+Internal freeze before computing prediction errors, after reading study methods, schemas, dimensions, missingness and rating scales. No external registration. Both source versions are pinned. The [earlier timestamped comparisons](../README.md) remain unchanged. No cross-study pooling, invented times, elapsed-hour features or deployment decisions from this analysis.
+
+## Main comparison
+
+Use the first work set on each limb of the 20-session unilateral curl study (pump worksheet). Split by participant and limb. Check condition consistency. Both conditions prescribe momentary failure, with alternating starting limbs and a load protocol targeting roughly ten reps. Do not designate one limb as the first exercise. Ignore later sets for prediction. Assume today's recorded load known in advance, in native units. Sort by recorded session number. Require a positive load and positive integer completed reps. Exclude missing first sets without substituting later sets. Record eligibility losses. No conditioning on current post-workout reports.
+
+After six valid prior visits, predict first-set reps sequentially using only earlier visits of that limb. Compare frozen v2 with full-history closest-three using the identical rules and tie breaks as before. Primary difference is challenger minus v2 absolute error, averaged within person over both arms then equally across people. Report both biases, wins, ties, two-sided exact sign test without ties and percentile interval from 20,000 paired whole-person resamples with seed 7103. Report all, load-supported, changed load, repeated load, FIX, AUTO, and last five scheduled sessions separately. Only the all-visit contrast is primary. Check a constant ten, previous reps, previous nearest weight, expanding personal median and first-six median. These are controls. Positive evidence would require the upper 95% bound below zero and sign p below .05. Independent replication with actual clocks, matched effort and app-compatible first-set order remains mandatory before promotion.
+
+## Challenge the added value of perceived recovery
+
+Exploratory tests on the same first-set rows. Use only the two limb ratings recorded before training (perceived recovery and soreness) and, separately, the prior scheduled session's post-training limb RPE. No RIR conversion. Fit the existing standardised ridge function within person and arm from six earlier complete first sets. Compare a base fit of reps on log load and session number with the identical fit adding (a) perceived recovery, (b) soreness, (c) previous session RPE, (d) all three. For each contrast match complete histories, require at least six fitting rows and compare on the identical available cases against the base fit and v2. No tuning. Report missing or ineligible opportunities. No selection or inference of readiness from these diagnostics.
+
+## Different endpoint
+
+Separately stress-test the two frozen rules and shared personal controls on the six-week bench study's final failure-intent set (TREPS), ordered by week and session. Use only positive loads and positive integer completed reps. Use neither current exertion nor RIR error as input. The workbook's Actual RPE includes 11 and is not a 0–10 input. Never combine these results with first sets. No claims about observed hours, biological recovery, individual stopping compliance or independent participant identity across studies.

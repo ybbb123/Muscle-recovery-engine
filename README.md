@@ -6,11 +6,19 @@ An open-source, science-driven, self-learning muscle recovery simulation engine 
 
 A personalised physiological digital twin that forecasts exercise-specific performance recovery, infers muscle-specific readiness with uncertainty, learns from longitudinal feedback, and simulates hypothetical workouts. The eventual experience includes an interactive anatomical recovery map and animated exercise demonstrations with dynamically highlighted muscles.
 
-Inspired by MiroFish's simulation approach, not its social-agent physiology. Scientific validity, reproducibility and measurable predictive improvement are the priorities. This is not a clinically validated system or a literal measurement of muscle recovery.
+The aim is to build on sports science models and keep only what predicts real workouts better than simple baselines. Scientific validity, reproducibility and measurable predictive improvement are the priorities. This is not a clinically validated system or a literal measurement of muscle recovery.
 
 ## Current first-set estimator
 
-The [personal load baseline](docs/personal/README.md) predicts the previous result when weight repeats. When the load changes, it takes the median reps from the three closest weights in the last six comparable first sets. None of 26 recovery corrections passed the first comparison screen on two additional public logs. Neither log recorded usable effort. On [two further logs with timestamps and set RPE](docs/median/README.md), searching the full history for the closest three loads raised mean absolute error from 0.823 to 0.875 reps across 394 rated forecasts with equal weight per lifter. We kept v2. A [second comparison on 877 rated targets](docs/median/extension/README.md) found a 0.005-rep advantage for full history that reversed when earlier unrated visits were restored. A [load eligibility audit](docs/median/support/README.md) found two ties and two losses for the challenger within the previous load range on the four main logs. No file verifies pre-set effort targets.
+The [personal load baseline](docs/personal/README.md) repeats the last result at an unchanged weight. On a change it takes median reps from the three closest weights among the last six comparable first sets. None of 26 recovery corrections passed the initial public-log screen.
+
+- **Timestamped logs.** The [first comparison](docs/median/README.md) and [replication](docs/median/extension/README.md) found no reliable advantage from searching the full history. Within the [previous load range](docs/median/support/README.md), the challenger tied twice and lost twice across four main logs. One [further Strong log](docs/median/strong/README.md) added 62 rated forecasts with 0.597 reps of error for v2 against 0.726 for full history. These files lack verified prospective effort targets.
+- **Controlled training.** In [950 forecasts across 34 participants](docs/median/controlled/README.md), the full-history rule gained 0.025 reps on average, with uncertainty spanning both harm and benefit. Pre-training recovery ratings and soreness added no predictive benefit to a personal load-and-session regression. The study recorded visit order only.
+- **Fixed versus adjusted loads.** In [two additional studies](docs/median/frequency/README.md), the full-history rule beat v2 at fixed loads but lost to exponential smoothing. Its benefit was uncertain when loads changed. Adding calendar gaps improved on a session trend by just 0.001 reps. Neither file supplies workout timestamps.
+
+## Next-set forecast
+
+After the first set, Forma expects the last set's reps less your usual drop. On later sets in [five public logs](docs/session/README.md) this missed by 1.22 reps on average, against 2.29 for the first-set rule. The finding is exploratory and needs new lifters to confirm. Models with recovery inputs did not help. The [engine plan](docs/engine-plan.md) sets out what comes next.
 
 ## Earlier longitudinal benchmarks
 

@@ -16,7 +16,7 @@ Status checked against the code and docs on 2026-12-29. The original item wordin
 - [x] Find experimental datasets and check usage rights. Evidence: [audit manifest](research/audit/sources.tsv) and [public log sources](median/sources.csv). Rights were checked and recorded. Some remain unresolved, so those files are not redistributed.
 - [x] Assess dataset quality, coverage and limitations. Evidence: [Phases 1–6 audit](research/audit/README.md) and [replication field checks](replication/README.md#provenance-and-field-checks). Dated logs with planned effort from several lifters are still missing.
 - [x] Build reproducible data ingestion and preprocessing. Evidence: hash-checked loaders for [studies](research/phase-05/data.py), [public logs](../experiments/public_logs.py) and [fit20](../experiments/fit20_data.py).
-- [ ] Finalise architecture, repository and licence. Remaining: the [specification](technical-specification.md) and repository exist. No licence is selected.
+- [ ] Finalise architecture, repository and licence. Remaining: the [specification](technical-specification.md) and repository exist, and the [licences](../LICENSING.md) are chosen. Production architecture is not settled.
 
 ## Core prediction engine
 
@@ -72,10 +72,10 @@ Status checked against the code and docs on 2026-12-29. The original item wordin
 - [x] Document setup, API and example workflows. Evidence: [README](../README.md) and the [engine guide](phase-07-engine.md).
 - [x] Publish scientific methodology and citations. Evidence: [modelling](research/phase-05-modelling.md) and [evidence ledger](research/audit/evidence.md), in the public repository.
 - [x] Publish reproducible benchmarks and limitations. Evidence: [longitudinal](longitudinal/README.md), [replication](replication/README.md), [personal](personal/README.md) and [median](median/README.md) reports with aggregate results.
-- [ ] Audit dependency, asset and dataset licences. Remaining: [sources](research/phase-04-open-source.md) and [assets](../prototype/static/credits.txt) are recorded. The redistribution review is still required before release.
+- [ ] Audit dependency, asset and dataset licences. Remaining: [sources](research/phase-04-open-source.md) and [assets](../prototype/static/credits.txt) are recorded. [LICENSING.md](../LICENSING.md) states the terms. The front and back body drawings are not licensed for reuse, some datasets have no stated licence, and the redistribution review is still required before release.
 - [ ] Set up automated tests and release workflow. Remaining: [tests run on GitHub](../.github/workflows/tests.yml) for every push and pull request. There is no release workflow.
 - [ ] Build public demo with non-personal sample data. Remaining: the synthetic demo runs locally only.
 - [ ] Prepare README, contribution guide and issues. Remaining: the README exists. No contribution guide or prepared issues.
-- [ ] Release initial version after validation gates. Remaining: prospective validation and the licence are outstanding.
+- [ ] Release initial version after validation gates. Remaining: prospective validation is outstanding.
 
 

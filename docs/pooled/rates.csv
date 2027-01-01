@@ -1,0 +1,4 @@
+group,fast_half_life_min,slow_half_life_min,slow_share,fit_error_percent
+all,0.5000,40,0.2500,10.6021
+upper,0.3536,10,0.4500,9.4693
+lower,0.4204,10,0.2500,4.9903

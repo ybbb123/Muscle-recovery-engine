@@ -1,0 +1,17 @@
+test,contrast,gap,low,high
+new lifter, % of set 1,region minus repeat,-33.3236,-42.7479,-23.7360
+new lifter, % of set 1,region minus share,-3.8928,-7.3100,-1.1297
+new lifter, % of set 1,region minus published,-16.5820,-22.9472,-7.5533
+new lifter, % of set 1,region minus pooled,-3.3639,-6.3031,-0.4718
+people, no history, reps,model minus share,0.6893,0.4936,0.8891
+people, no history, reps,model minus repeat,-0.5238,-0.8604,-0.1867
+people, with history, reps,blend minus usual,-0.1788,-0.2654,-0.0972
+people, with history, reps,own minus usual,0.0982,-0.0742,0.2675
+people, with history, reps,model minus usual,0.6170,0.3815,0.8545
+exploratory, no history, reps,relearn minus share,0.0755,-0.0466,0.2026
+exploratory, with history, reps,mix minus usual,-0.2195,-0.3115,-0.1352
+exploratory, with history, reps,mix minus blend,-0.0407,-0.1305,0.0480
+recovery, usual, % (better in 1 of 3 studies),average minus no change,-0.0346,-0.3016,0.2272
+recovery, usual, % (better in 2 of 2 studies),fade minus no change,-0.1979,-1.0858,0.6368
+recovery, damaging, % (better in 4 of 5 studies),average minus no change,-8.0275,-10.4283,-5.6632
+recovery, damaging, % (better in 3 of 3 studies),fade minus no change,-6.9028,-9.5330,-4.3568

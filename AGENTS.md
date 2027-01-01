@@ -6,7 +6,7 @@ Build a scientifically defensible, open-source muscle recovery prediction and si
 ## How to work
 - Read README.md, ROADMAP.md, docs/codex-handoff.md and the relevant research before starting. Treat historical research as leads and proposals, not established specifications.
 - Own the technical investigation. Choose appropriate tools, languages, model architecture, data formats and rendering approaches based on evidence, maintainability, performance and actual integration tests. Challenge assumptions; explain meaningful tradeoffs and record decisions. Do not freeze the stack prematurely.
-- Prefer reusable, verified existing work. Inspect relevant repositories, documentation, data and assets; check exact licences, dependencies and provenance before copying or distributing anything. MiroFish is architectural inspiration, not a physiological model.
+- Prefer reusable, verified existing work. Inspect relevant repositories, documentation, data and assets; check exact licences, dependencies and provenance before copying or distributing anything. Build on sports science models and judge them by how well they predict real workouts. Do not present the engine as a copy of another project.
 - Work in coherent, testable increments. Run relevant tests or experiments, inspect actual outputs, fix issues, and document what was verified and what remains blocked. For visual work, render and inspect actual output; use the reference as a quality target, not as a requirement to copy proprietary assets.
 - Be autonomous within the current assignment. Do not expand research into full product implementation unless requested. Ask only for genuinely necessary missing information or approval for consequential actions.
 
@@ -19,8 +19,8 @@ Build a scientifically defensible, open-source muscle recovery prediction and si
 - Do not commit credentials, personal workout records, restricted raw datasets or unlicensed assets. Verify permissions and integration terms. Do not contact study authors, purchase assets, change repository visibility or select a final licence without approval.
 
 ## Current assignment
-Phase 8: prepare the prospective validation study. Chosen by the project owner on 2026-12-29. Start from the draft protocol in docs/pilot/protocol.md. This covers preparation only. Do not recruit people or collect their data without the owner's approval and the consent and privacy review the protocol requires.
+Perfect the recovery prediction engine before building the product. Chosen by the project owner on 2026-12-29, replacing study preparation as the main work. Follow docs/engine-plan.md. The owner has no lifter data to give, so accuracy must come from published studies. The rest-aware fatigue model fitted to 18 studies passed on unseen labs (docs/pooled/README.md) but is not used by the app. The next step is to put it in the app. The draft study protocol in docs/pilot/protocol.md stays a proposal. Do not recruit people or collect their data without the owner's approval and the consent and privacy review the protocol requires.
 
 Phase 3 research is complete, with empirical validation pending. ROADMAP.md gives the status of every phase, docs/project-checklist.md lists open items, and docs/codex-handoff.md describes the current build and the limits on further model tests. Its Phase 3 brief is archived.
 
-A Python reference engine and a local browser app exist. Read docs/technical-specification.md before changing their design. Production architecture and the project licence are not settled. Phase 2 data acquisition may proceed separately when requested.
+A Python reference engine and a local browser app exist. Read docs/technical-specification.md before changing their design. Production architecture is not settled. The code is AGPL-3.0-only, and LICENSING.md lists what each licence covers. Phase 2 data acquisition may proceed separately when requested.
