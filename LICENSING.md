@@ -14,4 +14,4 @@ Copyright (C) 2026 ybbb123 for the project's own code and documentation. Third-p
 
 The repository holds aggregate results, not raw workout rows. Neither licence above covers the original datasets. Several logs, including two on Kaggle, have no stated licence. Check each source's terms before downloading or reusing it. The research guides under `docs/` link to every source.
 
-The Sources page shows the first page of 48 papers (`prototype/static/paper-*.webp`). Each stays under its authors' own licence, CC BY or CC BY-SA, listed beside it. Papers under other terms are linked, never copied.
+The Sources page shows the first page of 63 papers (`prototype/static/paper-*.webp`). Each stays under its authors' own licence, CC BY or CC BY-SA, listed beside it. Papers under other terms are linked, never copied.
