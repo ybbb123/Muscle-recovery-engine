@@ -1,4 +1,5 @@
 import { benchmark } from "./evidence.js";
+import { icon } from "./icons.js";
 import { player } from "./motion.js";
 import { studio } from "./studio.js";
 import { demo as sample } from "./fixture.js";
@@ -6,6 +7,7 @@ import { follow } from "./session.js";
 import { learn } from "./twin.js";
 import { atlas, anatomy } from "./atlas.js";
 import { recency } from "./coverage.js";
+import { ask, enter, reflow, segmented, shake, toast } from "./feedback.js";
 import {
   empty,
   first,
@@ -58,14 +60,19 @@ function el(parent, tag, text, cls) {
 }
 const row = (p) => el(p, "div", null, "row"),
   note = (p, t) => el(p, "p", t);
+function fail(e) {
+  if (!sheet.open) return toast(e.message, "error");
+  $("error").textContent = e.message;
+  $("error").scrollIntoView({ block: "nearest" });
+  shake($("error"));
+}
 function button(p, t, fn, cls) {
   const b = el(p, "button", t, cls);
-  b.onclick = () => {
+  b.onclick = async () => {
     try {
-      fn();
+      await fn();
     } catch (e) {
-      if (sheet.open) $("error").textContent = e.message;
-      else alert(e.message);
+      fail(e);
     }
   };
   return b;
@@ -91,11 +98,14 @@ function modal(title) {
   $("title").textContent = title;
   content.replaceChildren();
   $("error").textContent = "";
+  delete content.dataset.draft;
   if (!sheet.open) sheet.showModal();
+  else enter(content);
   sheet.scrollTop = 0;
   $("close").focus();
 }
 $("close").onclick = () => sheet.close();
+sheet.addEventListener("input", () => ($("error").textContent = ""));
 sheet.onclose = () =>
   content.querySelectorAll("video").forEach((v) => v.pause());
 let mode = localStorage.formaMode === "mine" ? "mine" : "sample",
@@ -111,7 +121,7 @@ function load() {
   stored = localStorage.getItem(key());
   state = stored ? JSON.parse(stored) : mode === "sample" ? sample() : empty();
 }
-function change(fn) {
+function change(fn, message) {
   if (localStorage.getItem(key()) !== stored)
     throw Error("This journal changed in another tab. Reload before editing.");
   const next = structuredClone(state);
@@ -126,14 +136,17 @@ function change(fn) {
   state = next;
   sheet.close();
   render();
+  if (message) toast(message);
 }
 load();
 $("mode").onclick = () => {
-  $("saved").textContent = "";
   mode = mode === "mine" ? "sample" : "mine";
   localStorage.formaMode = mode;
   load();
   render();
+  toast(
+    mode === "mine" ? "Showing your journal." : "Showing the demo journal.",
+  );
 };
 const paint = atlas($("atlas"), (i, face) => {
   focus = face;
@@ -146,6 +159,7 @@ $("region").onchange = (e) => {
   if (view !== "both") view = focus;
   render();
 };
+const slide = segmented($("views"));
 for (const b of $("views").children)
   b.onclick = () => {
     view = b.textContent.toLowerCase();
@@ -213,6 +227,7 @@ function render() {
   $("atlas").classList.toggle("focused", zoom);
   for (const b of $("views").children)
     b.setAttribute("aria-pressed", b.textContent.toLowerCase() === view);
+  slide();
   $("legend").replaceChildren();
   const legend = historyMode
     ? {
@@ -267,11 +282,18 @@ function render() {
       ["distinct", "Separate workouts"],
     ])
       button(buttons, t, () =>
-        change((s) => {
-          s.reviews[key] = { id: y.id, choice: v };
-        }),
+        change(
+          (s) => {
+            s.reviews[key] = { id: y.id, choice: v };
+          },
+          v === "same" ? "Kept the manual workout." : "Kept as two workouts.",
+        ),
       );
   }
+  reflow($("log"), () => drawLog(visible, pending, linked));
+  drawHistory();
+}
+function drawLog(visible, pending, linked) {
   const log = $("log");
   log.replaceChildren();
   if (!visible.length)
@@ -283,6 +305,7 @@ function render() {
     );
   for (const r of visible.slice(0, historyLimit)) {
     const box = el(log, "div", null, "record");
+    box.dataset.key = r.id;
     const body = el(box, "div");
     el(
       body,
@@ -358,13 +381,17 @@ function render() {
       button(
         buttons,
         "Delete",
-        () => {
+        async () => {
           if (
-            confirm("Delete this workout, revisions and dependent comparisons?")
+            await ask(
+              "Delete this workout?",
+              "This also deletes its revisions and the comparisons that depend on it.",
+              "Delete workout",
+            )
           )
-            change((s) => remove(s, r.id));
+            change((s) => remove(s, r.id), "Workout deleted.");
         },
-        "weak",
+        "weak risk",
       );
       if (r.rev > 1)
         button(buttons, "Revisions", () => {
@@ -383,6 +410,8 @@ function render() {
       historyLimit += 20;
       render();
     });
+}
+function drawHistory() {
   const history = $("history");
   history.replaceChildren();
   const issue = state.issues.at(-1);
@@ -495,7 +524,7 @@ function render() {
         change((s) => {
           s.issues.at(-1).status = "skipped";
           s.issues.at(-1).closed = Date.now();
-        }),
+        }, "Attempt skipped."),
       );
   } else
     note(
@@ -685,20 +714,41 @@ function expected(draft, item, j) {
     next.method === "average"
       ? ", going by the average drop in studies"
       : next.method === "blend"
-        ? ", from your past sets and " + +(next.rest / 60).toFixed(1) + " min rest"
+        ? ", from your past sets and " +
+          +(next.rest / 60).toFixed(1) +
+          " min rest"
         : next.change < 0
           ? ", allowing for your usual drop"
           : "";
-  return "Expect about " + Math.round(next.estimate) + " reps" + range + why + ".";
+  return (
+    "Expect about " + Math.round(next.estimate) + " reps" + range + why + "."
+  );
 }
-let feedbackTimer;
-function feedback(text) {
-  const box = $("saved");
-  clearTimeout(feedbackTimer);
-  box.textContent = text;
-  feedbackTimer = setTimeout(() => (box.textContent = ""), 5600);
+// Lets the editor recognise the same exercise or set after it redraws.
+const keys = new WeakMap();
+let lastKey = 0;
+function keyed(node, entry) {
+  if (!keys.has(entry)) keys.set(entry, "k" + ++lastKey);
+  node.dataset.key = keys.get(entry);
+  node.tabIndex = -1;
 }
-function edit(draft) {
+// Redraw the editor in place. Focus moves to the entry that changed.
+function edit(draft, changed) {
+  if (content.dataset.draft !== draft.id) drawEditor(draft);
+  else {
+    const top = sheet.scrollTop;
+    reflow(content, () => {
+      drawEditor(draft, true);
+      sheet.scrollTop = top;
+    });
+  }
+  content.dataset.draft = draft.id;
+  const target =
+    changed && content.querySelector(`[data-key="${keys.get(changed)}"]`);
+  target?.focus({ preventScroll: true });
+  target?.scrollIntoView({ block: "nearest" });
+}
+function drawEditor(draft, again) {
   modal(draft.rev ? "Edit workout" : "Log workout");
   if (mode === "sample")
     note(
@@ -714,11 +764,11 @@ function edit(draft) {
   }
   const update = (fn) => () => {
     read();
-    fn();
-    edit(draft);
+    edit(draft, fn());
   };
   for (const [idx, i] of draft.items.entries()) {
     const box = el(content, "div", null, "record");
+    keyed(box, i);
     el(box, "b", idx + 1 + ". " + label(i));
     if (i.sets) {
       const hints = [];
@@ -728,6 +778,7 @@ function edit(draft) {
       for (const [j, r] of i.sets.entries()) {
         const part = el(box, "div", null, "set"),
           a = row(part);
+        keyed(part, r);
         const kind = select(
           a,
           "Set " + (j + 1),
@@ -792,7 +843,11 @@ function edit(draft) {
           button(
             b,
             "Remove set",
-            update(() => i.sets.splice(j, 1)),
+            update(() => {
+              i.sets.splice(j, 1);
+              return i.sets[Math.min(j, i.sets.length - 1)];
+            }),
+            "risk",
           );
       }
       const refresh = () => hints.forEach((fn) => fn());
@@ -809,7 +864,7 @@ function edit(draft) {
       button(
         box,
         "＋ Set",
-        update(() =>
+        update(() => {
           i.sets.push({
             ...i.sets.at(-1),
             reps: null,
@@ -817,8 +872,9 @@ function edit(draft) {
             rest: null,
             asked: false,
             reason: "unknown",
-          }),
-        ),
+          });
+          return i.sets.at(-1);
+        }),
       );
     } else {
       const a = row(box),
@@ -842,7 +898,7 @@ function edit(draft) {
           library(
             (x) => {
               draft.items[idx] = { ...x, count: i.count };
-              edit(draft);
+              edit(draft, draft.items[idx]);
             },
             () => edit(draft),
           );
@@ -856,6 +912,7 @@ function edit(draft) {
               throw Error("Choose 1–200 sets.");
             i.sets = Array.from({ length: i.count }, () => ({}));
             delete i.count;
+            return i;
           }),
         );
     }
@@ -866,14 +923,18 @@ function edit(draft) {
         update(() => {
           draft.items.splice(idx, 1);
           draft.items.splice(idx - 1, 0, i);
+          return i;
         }),
         "weak",
       );
     button(
       box,
       "Remove",
-      update(() => draft.items.splice(idx, 1)),
-      "weak",
+      update(() => {
+        draft.items.splice(idx, 1);
+        return draft.items[Math.min(idx, draft.items.length - 1)];
+      }),
+      "weak risk",
     );
   }
   const actions = row(content);
@@ -882,7 +943,7 @@ function edit(draft) {
     library(
       (i) => {
         draft.items.push(i);
-        edit(draft);
+        edit(draft, i);
       },
       () => edit(draft),
     );
@@ -898,7 +959,7 @@ function edit(draft) {
     );
     button(content, "Add muscle", () => {
       draft.items.push({ region: selectRegion.value, count: 1 });
-      edit(draft);
+      edit(draft, draft.items.at(-1));
     });
   });
   note(
@@ -915,15 +976,15 @@ function edit(draft) {
       mode === "sample" ? "Demo workout saved. " : "Workout saved. ";
     if (r && comparable(r, r)) {
       const n = reference(state, r).values.length;
-      feedback(
+      toast(
         prefix + n + " comparable first " + (n === 1 ? "set" : "sets") + ".",
       );
     } else if (r?.move && r.reason === "target" && r.reps != null) {
-      feedback(
+      toast(
         prefix +
           "For forecasts, include setup, side, weight basis, load and target RIR.",
       );
-    } else feedback(prefix + "No comparable first set.");
+    } else toast(prefix + "No comparable first set.");
   }
   const freshCopy = (s) => s.sessions.at(-1).at(-1);
   button(
@@ -1046,7 +1107,7 @@ function plan(item) {
                 model: personal.model,
                 sources: personal.sources,
               };
-          });
+          }, "Forecast locked.");
           location.hash = "model";
         },
         "strong",
@@ -1138,11 +1199,27 @@ $("settings").onclick = () => {
   button(
     content,
     state.prompts ? "Disable check-ins" : "Enable check-ins",
-    () => change((s) => (s.prompts = !s.prompts)),
+    () =>
+      change(
+        (s) => (s.prompts = !s.prompts),
+        state.prompts ? "Check-ins are off." : "Check-ins are on.",
+      ),
   );
-  button(row(content), "Reset comparisons", () => {
-    if (confirm("Clear saved comparisons?")) change((s) => (s.issues = []));
-  });
+  button(
+    row(content),
+    "Reset comparisons",
+    async () => {
+      if (
+        await ask(
+          "Clear saved comparisons?",
+          "Your workouts stay. Locked forecasts and their results are removed.",
+          "Clear comparisons",
+        )
+      )
+        change((s) => (s.issues = []), "Comparisons cleared.");
+    },
+    "risk",
+  );
   el(content, "h3", "Manual backup");
   note(
     content,
@@ -1151,7 +1228,7 @@ $("settings").onclick = () => {
   button(content, "Export journal", () => {
     const copy = structuredClone(state);
     disconnect(copy);
-    const a = el(content, "a", "Download");
+    const a = document.createElement("a");
     a.href = URL.createObjectURL(
       new Blob([JSON.stringify({ mode, version: 1, data: copy })], {
         type: "application/json",
@@ -1160,7 +1237,11 @@ $("settings").onclick = () => {
     a.download = "forma-" + mode + ".json";
     a.click();
     setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+    exported.replaceChildren(icon("check"), "Download started · " + a.download);
+    enter(exported);
   });
+  const exported = el(content, "p", null, "outcome");
+  exported.setAttribute("role", "status");
   const file = input(content, "Restore a backup from this journal", "", "file");
   file.accept = "application/json";
   file.onchange = async () => {
@@ -1231,10 +1312,19 @@ $("settings").onclick = () => {
           throw Error("Incomplete reference");
       check.issues = x.data.issues;
       check.prompts = x.data.prompts === true;
-      if (confirm("Replace this journal and its comparisons with this backup?"))
-        change((s) => Object.assign(s, check));
+      if (
+        await ask(
+          "Replace this journal?",
+          "The backup replaces every workout and comparison in this journal.",
+          "Replace journal",
+        )
+      )
+        change((s) => Object.assign(s, check), "Backup restored.");
     } catch (e) {
-      $("error").textContent = e.message;
+      fail(e);
+    } finally {
+      // Lets the same file be chosen again.
+      file.value = "";
     }
   };
   el(content, "h3", "Hevy · simulation only");
@@ -1265,18 +1355,32 @@ $("settings").onclick = () => {
           },
           { 401: 401, 501: 501, 303: 303 },
         );
-      }),
+      }, "Simulated import added."),
     );
-    button(row(content), "Disconnect simulation", () => change(disconnect));
+    button(row(content), "Disconnect simulation", () =>
+      change(disconnect, "Simulation disconnected."),
+    );
   }
   button(
     row(content),
     mode === "sample" ? "Reset sample" : "Erase my journal",
-    () => {
-      if (confirm("Erase this journal, all revisions and comparisons?"))
-        change((s) => Object.assign(s, mode === "sample" ? sample() : empty()));
+    async () => {
+      const demo = mode === "sample";
+      if (
+        await ask(
+          demo ? "Reset the demo journal?" : "Erase your journal?",
+          demo
+            ? "Your changes to the demo are removed. Your own journal stays."
+            : "Every workout, revision and comparison is deleted. Export a backup first if you might want them.",
+          demo ? "Reset demo" : "Erase journal",
+        )
+      )
+        change(
+          (s) => Object.assign(s, demo ? sample() : empty()),
+          demo ? "Demo journal reset." : "Journal erased.",
+        );
     },
-    "weak",
+    "weak risk",
   );
 };
 const app = studio({

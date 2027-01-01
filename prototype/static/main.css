@@ -584,3 +584,90 @@ input {
     font-size: 18px;
   }
 }
+
+/* Interaction feedback */
+#atlas #frontArt,
+#atlas #backArt {
+  transition: opacity 0.2s ease;
+}
+#atlas[data-view="front"] #backArt,
+#atlas[data-view="back"] #frontArt {
+  opacity: 0;
+}
+button,
+select,
+input {
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    background-color 0.16s ease,
+    color 0.16s ease,
+    border-color 0.16s ease,
+    transform 0.16s ease;
+}
+button:not(:disabled):active {
+  transform: scale(0.97);
+  transition-duration: 0.05s;
+}
+button:disabled {
+  cursor: default;
+}
+.cta:hover {
+  background: #0f5fa9;
+}
+select:hover,
+input:hover {
+  border-color: var(--blue);
+}
+button[aria-pressed="true"]:hover {
+  border-color: var(--blue);
+}
+summary {
+  transition: color 0.16s ease;
+}
+summary:hover {
+  color: var(--blue);
+}
+summary:active {
+  color: #0a4580;
+}
+#atlas path {
+  transition:
+    fill 0.2s ease,
+    fill-opacity 0.2s ease;
+}
+#atlas path:hover {
+  stroke: #183853;
+  stroke-width: 1;
+}
+dialog[open],
+#palette,
+#legacy,
+details[open] > :not(summary) {
+  animation: rise 0.2s ease-out;
+}
+dialog[open]::backdrop {
+  animation: appear 0.2s ease-out;
+}
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+@keyframes appear {
+  from {
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after,
+  *::backdrop {
+    transition: none !important;
+    animation: none !important;
+  }
+  button:not(:disabled):active {
+    transform: none;
+  }
+}

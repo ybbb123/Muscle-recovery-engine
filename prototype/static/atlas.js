@@ -157,6 +157,35 @@ export function atlas(svg, select) {
       }
     }
   }
+  const clip = svg.querySelector("#crop rect");
+  let shown, goal, frame;
+  function show(box, moving) {
+    shown = box;
+    // While gliding, the other figure fades out instead of being sliced.
+    clip.setAttribute("x", moving ? 0 : box[0]);
+    clip.setAttribute("width", moving ? 2 * width : box[2]);
+    svg.setAttribute("viewBox", box.join(" "));
+  }
+  // Glide between views so it stays clear which part of the body is shown.
+  function glide(box) {
+    if (String(box) === String(goal)) return;
+    goal = box;
+    cancelAnimationFrame(frame);
+    if (!shown || matchMedia("(prefers-reduced-motion: reduce)").matches)
+      return show(box);
+    const from = shown,
+      began = performance.now();
+    const step = (now) => {
+      const t = Math.min(1, Math.max(0, (now - began) / 300)),
+        k = 1 - (1 - t) ** 3;
+      show(
+        t === 1 ? box : box.map((v, i) => from[i] + (v - from[i]) * k),
+        t < 1,
+      );
+      if (t < 1) frame = requestAnimationFrame(step);
+    };
+    frame = requestAnimationFrame(step);
+  }
   return (active, roles, side, zoom, focus) => {
     const view = zoom && side === "both" ? focus : side;
     const offset = view === "back" ? width : 0;
@@ -175,10 +204,8 @@ export function atlas(svg, select) {
       view === "both" ? 2 * width : width,
       zoom ? width : height,
     ];
-    const clip = svg.querySelector("#crop rect");
-    clip.setAttribute("x", box[0]);
-    clip.setAttribute("width", box[2]);
-    svg.setAttribute("viewBox", box.join(" "));
+    svg.dataset.view = view;
+    glide(box);
     for (const { index, path } of paths) {
       const role = roles[anatomy[index].id] || "none";
       path.dataset.role = role;

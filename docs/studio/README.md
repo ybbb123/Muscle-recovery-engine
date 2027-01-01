@@ -57,6 +57,7 @@ python docs/research/phase-05/data.py artifacts/local/replication
 python experiments/transfer.py artifacts/local/replication > artifacts/local/transfer.csv
 cmp prototype/static/transfer.csv artifacts/local/transfer.csv
 python prototype/check_journal.py
+python prototype/check_feedback.py
 python prototype/check_media.py
 ```
 

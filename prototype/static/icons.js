@@ -16,6 +16,8 @@ const paths = {
   info: "M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0 M12 11v5m0-9v.3",
   calendar: "M4 5h16v16H4z M8 3v4m8-4v4M4 10h16",
   play: "M8 5v14l11-7z",
+  pause: "M9 5v14M15 5v14",
+  check: "m5 12.5 4.5 4.5L19 7",
 };
 export function icon(key) {
   const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");

@@ -1,0 +1,185 @@
+"""Press every control on every screen and check that it visibly responds.
+
+Run against the local server. Each press is released away from the control, so
+nothing is activated and one visit covers a whole screen.
+"""
+
+from playwright.sync_api import expect, sync_playwright
+
+URL = "http://127.0.0.1:8765/"
+# Appearance of a control, its icon and its marker.
+LOOK = """n=>{
+  const s=getComputedStyle(n), i=n.querySelector('.icon');
+  return [s.backgroundColor,s.color,s.borderColor,s.boxShadow,s.transform,
+    s.fill,s.fillOpacity,s.stroke,s.outlineStyle,
+    i?getComputedStyle(i).transform:''].join('|')
+}"""
+CONTROLS = ",".join(
+    tag + ":visible" for tag in ("button", "a", "summary", "select", "input")
+)
+pressed, silent = {}, []
+
+
+def press_all(page, screen, scope):
+    # Transitions run 20 times faster, so each state settles almost at once.
+    speed = page.context.new_cdp_session(page)
+    speed.send("Animation.enable")
+    speed.send("Animation.setPlaybackRate", {"playbackRate": 20})
+    page.wait_for_timeout(50)
+    controls = page.locator(scope).locator(CONTROLS)
+    for i in range(controls.count()):
+        control = controls.nth(i)
+        control.scroll_into_view_if_needed()
+        page.mouse.move(0, 0)
+        page.wait_for_timeout(25)
+        rest = control.evaluate(LOOK)
+        control.hover()
+        page.wait_for_timeout(25)
+        hover = control.evaluate(LOOK)
+        # Pressing a field opens its own picker or keyboard.
+        field = control.evaluate("n=>n.matches('select,input')")
+        if not field:
+            page.mouse.down()
+            page.wait_for_timeout(25)
+        down = control.evaluate(LOOK)
+        page.mouse.move(0, 0)
+        if not field:
+            page.mouse.up()
+        name = control.evaluate(
+            "n=>n.getAttribute('aria-label')||n.innerText.split('\\n')[0]"
+        )
+        if hover == rest:
+            silent.append(f"hover: {screen} / {name}")
+        if down == hover and not field:
+            silent.append(f"press: {screen} / {name}")
+        pressed[screen] = pressed.get(screen, 0) + 1
+    speed.send("Animation.setPlaybackRate", {"playbackRate": 1})
+    speed.detach()
+
+
+with sync_playwright() as pw:
+    browser = pw.chromium.launch()
+    page = browser.new_page(viewport={"width": 1280, "height": 860})
+    page.set_default_timeout(4000)
+    errors = []
+    page.on("pageerror", lambda e: errors.append(str(e)))
+    page.on("dialog", lambda d: errors.append("Browser pop-up: " + d.message))
+    page.goto(URL)
+    sheet = page.locator("#sheet")
+    close = page.locator("#close")
+
+    def click(name):
+        page.get_by_role("button", name=name, exact=True).first.click()
+
+    def go(name):
+        page.get_by_role("link", name=name, exact=True).first.click()
+
+    def dialog(screen):
+        expect(sheet).to_be_visible()
+        press_all(page, screen, "#sheet")
+
+    press_all(page, "Overview", "body")
+    for name in ("Simulate workout", "View all muscles", "Details", "Demo journal"):
+        click(name)
+        dialog(name)
+        close.click()
+    click("Settings")
+    dialog("Settings")
+    # Destructive actions ask inside the app, and Cancel changes nothing.
+    click("Reset sample")
+    expect(page.locator("#ask")).to_be_visible()
+    press_all(page, "Confirmation", "#ask")
+    click("Cancel")
+    expect(page.locator("#ask")).to_be_hidden()
+    assert page.evaluate("localStorage.length") == 0
+    click("Simulate delayed import")
+    expect(page.locator("#saved")).to_contain_text("Simulated import added")
+    press_all(page, "Overlap", "#conflict")
+    click("Same · keep manual")
+    expect(page.locator("#saved")).to_contain_text("Kept the manual workout")
+
+    go("Training log")
+    press_all(page, "Training log", "#journal .record:first-child")
+    click("Delete")
+    press_all(page, "Delete workout", "#ask")
+    page.keyboard.press("Escape")
+    expect(page.locator("#ask")).to_be_hidden()
+    count = page.locator("#log .record").count()
+    click("Delete")
+    click("Delete workout")
+    expect(page.locator("#saved")).to_contain_text("Workout deleted")
+    assert page.locator("#log .record").count() <= count
+
+    # The editor keeps its place, and focus follows the change.
+    click("Log workout")
+    for _ in range(2):
+        click("＋ Exercise")
+        page.locator("#choices button").first.click()
+    click("Add set details")
+    for n in range(2, 5):
+        click("＋ Set")
+        expect(page.locator(".set")).to_have_count(n)
+    assert page.evaluate("document.querySelector('#sheet').scrollTop") > 0
+    assert page.evaluate("document.activeElement.matches('.set')")
+    dialog("Workout editor")
+    page.get_by_label("Workout start").fill("")
+    click("Save workout")
+    expect(page.locator("#error")).to_be_in_viewport()
+    expect(page.locator("#error")).to_have_text("Enter the workout start time.")
+    page.get_by_label("Workout start").fill("2026-01-02T10:00")
+    expect(page.locator("#error")).to_be_empty()
+    close.click()
+
+    go("Exercises")
+    press_all(page, "Exercises", "#exercises")
+    page.evaluate("document.querySelector('.tile').dataset.kept = 'yes'")
+    click("Show more")
+    expect(page.locator(".tile")).to_have_count(24)
+    expect(page.locator(".tile").first).to_have_attribute("data-kept", "yes")
+    page.locator(".tile").first.click()
+    dialog("Exercise player")
+    close.click()
+    go("Model")
+    press_all(page, "Model", "#model")
+
+    # The map glides to its new view, then rests exactly on it.
+    go("Overview")
+    click("Front")
+    expect(page.locator("#atlas")).to_have_attribute("viewBox", "0 0 887 1774")
+    page.evaluate("scrollTo(0, 300)")
+    go("Overview")
+    page.wait_for_function("scrollY === 0")
+    part = page.locator('#atlas [data-region="pectoralis_major"]').first
+    rest = part.evaluate(LOOK)
+    part.hover()
+    page.wait_for_timeout(250)
+    assert part.evaluate(LOOK) != rest
+    page.goto(URL + "index.html")
+    press_all(page, "Earlier study", "body")
+    page.close()
+
+    # Touch screens: no lingering hover. Reduced motion: no movement at all.
+    phone = browser.new_context(
+        viewport={"width": 390, "height": 844},
+        has_touch=True,
+        is_mobile=True,
+        reduced_motion="reduce",
+    ).new_page()
+    phone.on("pageerror", lambda e: errors.append(str(e)))
+    phone.goto(URL)
+    button = phone.locator("#simulate")
+    rest = button.evaluate(LOOK)
+    button.tap()
+    assert phone.evaluate("document.getAnimations().length") == 0
+    phone.locator("#close").tap()
+    expect(phone.locator("#sheet")).to_be_hidden()
+    assert button.evaluate(LOOK).split("|")[0] == rest.split("|")[0]
+    phone.get_by_role("button", name="Back", exact=True).tap()
+    expect(phone.locator("#atlas")).to_have_attribute("viewBox", "887 0 887 1774")
+    assert phone.evaluate("document.getAnimations().length") == 0
+    assert not errors, errors
+    browser.close()
+
+print(pressed)
+assert not silent, "No feedback on " + "; ".join(silent)
+print(sum(pressed.values()), "controls respond to hover and press")
