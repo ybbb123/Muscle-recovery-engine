@@ -1,0 +1,39 @@
+study,lab,source,exercise,region,load,people,rest,reps
+willardson2006,willardson,docs/rest,bench press,upper,50,16,60,29.88 10.00 7.06 6.13 6.06
+willardson2006,willardson,docs/rest,bench press,upper,50,16,120,29.94 14.81 11.19 9.75 9.13
+willardson2006,willardson,docs/rest,bench press,upper,50,16,180,30.44 18.25 14.13 12.63 12.25
+willardson2006,willardson,docs/rest,bench press,upper,80,16,60,9.38 3.31 2.06 1.69 1.63
+willardson2006,willardson,docs/rest,bench press,upper,80,16,120,9.13 5.19 3.38 2.81 2.56
+willardson2006,willardson,docs/rest,bench press,upper,80,16,180,9.13 5.94 4.69 3.81 3.50
+sustainability2006,willardson,docs/rest,squat,lower,,15,30,15.60 10.13 6.80 5.93 5.47
+sustainability2006,willardson,docs/rest,squat,lower,,15,60,15.53 10.67 8.40 6.27 6.33
+sustainability2006,willardson,docs/rest,squat,lower,,15,120,15.47 12.53 10.60 9.47 8.60
+sustainability2006,willardson,docs/rest,bench press,upper,,15,30,14.93 4.93 2.47 1.87 1.53
+sustainability2006,willardson,docs/rest,bench press,upper,,15,60,14.67 5.93 3.60 3.33 2.80
+sustainability2006,willardson,docs/rest,bench press,upper,,15,120,14.60 8.67 5.60 5.33 4.93
+squat2005,rahimi,docs/rest,squat,lower,85,20,60,7.70 4.80 3.50 2.20
+squat2005,rahimi,docs/rest,squat,lower,85,20,120,7.35 5.40 4.45 3.20
+squat2005,rahimi,docs/rest,squat,lower,85,20,300,7.35 6.70 6.00 4.65
+senna2009,rio,docs/rest,leg press,lower,,14,120,9.7 7.7 6.7
+senna2009,rio,docs/rest,leg press,lower,,14,300,10.0 9.6 8.0
+senna2009,rio,docs/rest,bench press,upper,,14,120,10.0 9.0 7.1
+senna2009,rio,docs/rest,bench press,upper,,14,300,10.0 9.7 9.1
+miranda2009,rio,docs/rest,bench press,upper,,12,60,8.40 6.42 4.17
+miranda2009,rio,docs/rest,bench press,upper,,12,180,8.30 7.33 5.92
+jambassi2013,jambassi,docs/rest,leg press,lower,,17,60,14.2 8.0 7.2
+jambassi2013,jambassi,docs/rest,leg press,lower,,17,180,14.7 12.4 11.0
+lopes2014,lopes,PMC4096096,bench press,upper,80,12,180,10 7 5 4
+martin2017,martin,PMC5615454,leg extension,lower,80,,180,18 15 11 11
+krzysztofik2020,katowice,PMC7177703,bench press,upper,60,12,240,25.8 16.3 10.0
+krzysztofik2021,katowice,PMC8295374,bench press,upper,50,18,300,25.8 17.7 15.6
+gepfert2021,katowice,PMC8670800,bench press,upper,80,14,180,8.14 6.79 5.71
+chycki2024,katowice,PMC11242161,bench press,upper,50,11,180,37 23 19 16 14
+chycki2024,katowice,PMC11242161,leg press,lower,50,11,180,34 25 21 20 20
+heredia2022,heredia,PMC9220145,bench press,upper,70,30,120,12.50 6.06 4.20
+hornikel2023,hornikel,PMC9959773,squat,lower,75,13,180,13.54 10.77 9.15 8.69
+janicijevic2024,janicijevic,PMC11235847,squat,lower,75,29,120,12.6 9.7 7.2 5.6
+martins2024,martins,PMC11326731,bench press,upper,65,10,120,18.9 10.6 7.1 6.1
+martins2024,martins,PMC11326731,leg press,lower,65,10,120,19.4 14.0 10.9 9.6
+tsoukos2024,tsoukos,PMC11057609,bench press,upper,65,10,120,16.0 9.9 6.3
+williams2025,williams,PMC12736795,knee extension,lower,70,12,60,13.46 8.71 7.2 6.5 5.6 6.03
+williams2025,williams,PMC12736795,chest press,upper,70,12,60,15.04 7.81 5.62 4.80 4.51 4.58
