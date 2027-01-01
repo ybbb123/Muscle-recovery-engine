@@ -14,8 +14,9 @@ from prototype.server import Handler
 KEY = "test-key-0000"
 WORKOUT = {
     "id": "w1",
-    "title": "Private title",
-    "description": "private",
+    "title": "Leg day",
+    "description": "Felt strong",
+    "profile_picture": "Private",
     "start_time": "2026-12-01T10:00:00Z",
     "end_time": "2026-12-01T11:00:00Z",
     "updated_at": "2026-12-01T11:00:00Z",
@@ -23,7 +24,7 @@ WORKOUT = {
         {
             "index": 0,
             "title": "Squat (Barbell)",
-            "notes": "private",
+            "notes": "Slow",
             "exercise_template_id": "SQ",
             "superset_id": None,
             "sets": [{"index": 0, "type": "normal", "weight_kg": 100, "rpe": 8}],
@@ -105,7 +106,8 @@ class HevyTest(unittest.TestCase):
         for request in ({"kind": "workouts", "page": 1}, ask):
             _, body = self.post("/hevy/page", request)
             text = json.dumps(body)
-            self.assertIn("Squat (Barbell)", text)
+            for shown in ("Squat (Barbell)", "Leg day", "Felt strong", "Slow"):
+                self.assertIn(shown, text)
             self.assertNotIn("rivate", text)
             self.assertNotIn(KEY, text)
             self.assertIsInstance(body["now"], int)

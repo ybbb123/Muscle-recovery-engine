@@ -27,7 +27,8 @@ Open **Training log → Connect Hevy** in your own journal.
 - **Exercises.** Titles are matched to Forma's library, then to Hevy's muscle group. Anything left appears under **Match your exercises**.
 - **What is used.** Every set counts towards muscle load and recovery. The first work set of each exercise feeds the rep forecast, and later sets give the expected drop. Lifts are compared only under the same Hevy title. A workout logged in both places is offered for review.
 - **RPE.** Choose **Planned effort** to say how hard the next set will be. Only then do your logged ratings move the forecast, and the range widens. [Why not every time](../effort/README.md).
-- **Limits.** Notes, photos, workout titles and your profile are dropped. A journal holds about 2,000 workouts. Everything synced is removed when you disconnect, and Hevy itself is never changed.
+- **Training log.** Each workout appears as in Hevy: title, start, length, notes, supersets, and every set with its weight, reps, time, distance and RPE.
+- **Limits.** Photos and your profile are not read. A journal holds about 2,000 workouts. Everything synced is removed when you disconnect, and Hevy itself is never changed.
 
 ## What changed and why
 

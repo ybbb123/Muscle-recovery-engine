@@ -17,6 +17,7 @@ import {
 import { changes, load, merge, parse, refresh, when } from "./static/imports.js";
 import { left, moved } from "./static/effort.js";
 import { builtIn, match, titleKey } from "./static/hevy-exercises.js";
+import { length, pairs, result, steps, time } from "./static/hevy-log.js";
 import { ahead } from "./static/session.js";
 import { learn, targets } from "./static/twin.js";
 
@@ -174,6 +175,12 @@ test("an export file is read with its quotes, dates, pounds and repeats", () => 
   assert.equal(rows[0].items[0].move, 101);
   assert.equal(rows[0].items[0].sets[0].rir, 1.5);
   assert.ok(Math.abs(rows[0].items[0].sets[0].load - 83.9146) < 1e-4);
+  assert.equal(rows[0].title, "Push, pull");
+  assert.equal(rows[0].notes, 'a "quoted"\nnote');
+  const run = line(...day1, "Running", 0, "").replace("185,,,,", "0,,2,600,");
+  const { state: ran } = load(s, [head, run].join("\n"), find);
+  const [lap] = imported(ran)[0].items[0].sets;
+  assert.equal(result(lap, "lb"), "2 mi · 10:00");
   // A later export replaces the earlier one, and unchanged files add nothing.
   const again = load(first, text, find).state;
   assert.deepEqual(Object.keys(again.feed), Object.keys(first.feed));
@@ -240,4 +247,27 @@ test("a sync keeps work logged while it ran and scores the locked forecast", asy
   assert.deepEqual(live.feed, {});
   assert.equal(live.issues.length, 0);
   assert.equal(live.sessions.length, 1);
+});
+
+test("the log shows every kind of set", () => {
+  assert.equal(result({ load: 82.5, reps: 1 }, "kg"), "82.5 kg × 1 rep");
+  assert.equal(result({ load: 0, reps: 12 }, "kg"), "12 reps");
+  assert.equal(result({ load: 20, seconds: 45 }, "kg"), "20 kg · 0:45");
+  assert.equal(result({ distance: 400, seconds: 3905 }, "kg"), "400 m · 1:05:05");
+  assert.equal(result({ customMetric: 30 }, "kg"), "30 floors or steps");
+  assert.equal(result({}, "kg"), "No result logged");
+  assert.equal(time(59.6), "1:00");
+  const kinds = ["warmup", "normal", "dropset", "normal", "failure"];
+  assert.deepEqual(
+    steps(kinds.map((kind) => ({ kind }))),
+    ["Warm-up", "Set 1", "Drop set", "Set 3", "Failure"],
+  );
+  assert.deepEqual(pairs([{}, { superset: 7 }, { superset: 7 }, { superset: 2 }]), [
+    null,
+    "Superset 1",
+    "Superset 1",
+    "Superset 2",
+  ]);
+  assert.equal(length({ start: 0, at: 75 * 60000 }), "1 h 15 min");
+  assert.equal(length({ start: 5, at: 5 }), null);
 });

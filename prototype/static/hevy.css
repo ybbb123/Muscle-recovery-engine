@@ -95,3 +95,63 @@
     flex-wrap: wrap;
   }
 }
+
+/* A synced workout in the training log. */
+#log .said {
+  font-weight: 500;
+  padding-left: 10px;
+  border-left: 2px solid var(--edge);
+  white-space: pre-line;
+}
+#log .record > div:first-child {
+  flex: 1;
+  min-width: 0;
+}
+#log .synced {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
+  gap: 22px 32px;
+  margin-top: 12px;
+}
+#log .lift {
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+  margin: 0;
+}
+#log .lift b {
+  display: inline;
+  margin: 0;
+  font-weight: 700;
+}
+.pair {
+  margin-left: 8px;
+  color: var(--hot);
+  font-size: 12px;
+  font-weight: 650;
+}
+.setList {
+  padding: 0;
+  margin: 6px 0 0;
+  list-style: none;
+  font-size: 13px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+.setList li {
+  display: grid;
+  grid-template-columns: 66px 1fr auto;
+  gap: 10px;
+  padding: 6px 0;
+  border-bottom: 1px solid var(--edge);
+}
+.setList li:last-child {
+  border: 0;
+}
+.setList span:first-child,
+.setList span:last-child,
+.setList [data-kind="warmup"] {
+  color: var(--muted);
+}

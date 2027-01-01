@@ -2,6 +2,7 @@ import { benchmark } from "./evidence.js";
 import { sources } from "./sources.js";
 import { icon } from "./icons.js";
 import { player } from "./motion.js";
+import { begun, drawSets, length } from "./hevy-log.js";
 import { hevyLink } from "./hevy-link.js";
 import { levels, studio } from "./studio.js";
 import { demo as sample } from "./fixture.js";
@@ -252,7 +253,9 @@ $("zoom").onclick = () => {
 };
 $("metric").onchange = $("days").onchange = () => render();
 const summary = (r) =>
-  r.items.map((i) => label(i) + " × " + work(i)).join(" · ");
+  r.items
+    .map((i) => (r.origin === "hevy" ? i.custom : label(i)) + " × " + work(i))
+    .join(" · ") || "No exercises";
 function render() {
   const now = Date.now(),
     { visible, pending, linked } = reconcile(state);
@@ -403,17 +406,21 @@ function drawLog(visible, pending, linked) {
   for (const r of visible.slice(0, historyLimit)) {
     const box = el(log, "div", null, "record");
     box.dataset.key = r.id;
-    const body = el(box, "div");
+    const body = el(box, "div"),
+      synced = r.origin === "hevy";
     el(
       body,
       "h3",
-      label(r.items[0]) +
-        (r.items.length > 1 ? " + " + (r.items.length - 1) + " more" : ""),
+      r.title ??
+        (r.items.length ? label(r.items[0]) : "Workout") +
+          (r.items.length > 1 ? " + " + (r.items.length - 1) + " more" : ""),
     );
     el(
       body,
       "b",
-      fmt(r.at) +
+      (synced
+        ? [begun(r.start), length(r)].filter(Boolean).join(" · ")
+        : fmt(r.at)) +
         " · " +
         (r.origin === "hevy"
           ? mode === "sample"
@@ -427,18 +434,20 @@ function drawLog(visible, pending, linked) {
         " sets",
     );
     note(body, summary(r));
+    if (r.notes) note(body, r.notes).className = "said";
     const detailed = r.items.filter((i) => i.sets);
     if (detailed.length) {
       const disclosure = el(body, "details");
       el(disclosure, "summary", "Set details");
+      if (synced) {
+        drawSets(el(disclosure, "div", null, "synced"), r, { el, note });
+        continue;
+      }
       for (const i of detailed) {
         el(
           disclosure,
           "b",
-          (i.basis === LOGGED
-            ? [i.setup]
-            : [label(i), i.setup, i.basis, i.side]
-          )
+          [label(i), i.setup, i.basis, i.side]
             .filter(Boolean)
             .join(" · "),
         );
@@ -455,7 +464,7 @@ function drawLog(visible, pending, linked) {
                 : set.rir == null
                   ? null
                   : set.rir + " RIR",
-              set.reason === "logged" ? null : set.reason,
+              set.reason,
             ]
               .filter(Boolean)
               .join(" · "),
@@ -513,11 +522,16 @@ function drawLog(visible, pending, linked) {
         });
     }
   }
-  if (visible.length > historyLimit)
+  if (visible.length > historyLimit) {
+    note(
+      log,
+      "Showing the latest " + historyLimit + " of " + visible.length + " workouts.",
+    );
     button(log, "Load earlier workouts", () => {
-      historyLimit += 20;
+      historyLimit += 50;
       render();
     });
+  }
 }
 function drawHistory() {
   const history = $("history");

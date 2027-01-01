@@ -2,7 +2,7 @@
 
 The key stays in this process and in one private file outside the repository.
 The browser can set or delete it but never read it back. Only the fields the
-journal needs are passed on: no notes, photos, titles of workouts or profile.
+journal shows or uses are passed on: no photos, profile or visibility settings.
 """
 
 import json
@@ -19,8 +19,8 @@ API = "https://api.hevyapp.com"
 FILE = Path(
     os.environ.get("FORMA_HEVY_FILE") or Path.home() / ".config/forma/hevy.json"
 )
-WORKOUT = ("id", "start_time", "end_time", "updated_at")
-EXERCISE = ("index", "title", "exercise_template_id", "superset_id")
+WORKOUT = ("id", "title", "description", "start_time", "end_time", "updated_at")
+EXERCISE = ("index", "title", "notes", "exercise_template_id", "superset_id")
 SET = (
     "index",
     "type",

@@ -109,9 +109,12 @@ export function sync(s, event, templates) {
     const put = (to, key, value) => {
       if (value != null) to[key] = value;
     };
+    put(next, "title", event.title || null);
+    put(next, "notes", event.description || null);
     next.items = ordered(event.exercises).map((x) => {
       const item = { custom: x.title || "Unmapped exercise", ...find(x) };
       put(item, "template", x.exercise_template_id);
+      put(item, "notes", x.notes || null);
       put(item, "superset", x.superset_id);
       item.sets = ordered(x.sets).map((t) => {
         const set = { kind: t.type };

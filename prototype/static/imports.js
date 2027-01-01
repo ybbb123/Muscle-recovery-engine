@@ -187,6 +187,8 @@ export function load(state, text, templates, now = Date.now()) {
         start_time: start.toISOString(),
         end_time: when(get("end_time") ?? "").toISOString(),
         updated_at: new Date(now).toISOString(),
+        title: get("title"),
+        description: get("description"),
         exercises: [],
       });
     const { exercises } = workouts.get(id);
@@ -200,11 +202,14 @@ export function load(state, text, templates, now = Date.now()) {
           index: exercises.length,
           title,
           superset_id: get("superset_id"),
+          notes: get("exercise_notes"),
           sets: [],
         }),
       );
     const weight = figure(pounds ? "weight_lbs" : "weight_kg");
-    const far = figure("distance_km") ?? null;
+    const far = "distance_miles" in at
+      ? figure("distance_miles") * 1609.344
+      : figure("distance_km") * 1000;
     last.sets.push({
       index,
       type: get("set_type") ?? "normal",
@@ -214,7 +219,7 @@ export function load(state, text, templates, now = Date.now()) {
           : Math.round(weight * 45359.237) / 100000,
       reps: figure("reps"),
       duration_seconds: figure("duration_seconds"),
-      distance_meters: far == null ? null : far * 1000,
+      distance_meters: far || null,
       rpe: figure("rpe"),
     });
   }

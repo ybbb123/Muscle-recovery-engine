@@ -31,9 +31,9 @@ def lift(index, title, template, load, reps, rpe):
     return {
         "index": index,
         "title": title,
-        "notes": "private note",
+        "notes": "Elbows in",
         "exercise_template_id": template,
-        "superset_id": None,
+        "superset_id": 0 if index > 1 else None,
         "sets": [warm, *sets],
     }
 
@@ -42,10 +42,11 @@ def session(i):
     start = NOW - timedelta(days=3 * i, hours=5)
     return {
         "id": f"w{i}",
-        "title": "Private title",
-        "description": "private text",
+        "title": f"Push day {i}",
+        "description": "Felt strong\nSlept well",
         "start_time": iso(start),
-        "end_time": iso(start + timedelta(hours=1)),
+        "end_time": iso(start + timedelta(minutes=75)),
+        "profile_picture": "Private",
         "updated_at": iso(start + timedelta(hours=1)),
         "created_at": iso(start),
         "exercises": [
@@ -53,12 +54,26 @@ def session(i):
             lift(1, "Bench Press (Barbell)", "BP", 80, [8 + i % 3 % 2, 7, 6], [8, 9, 10]),
             lift(2, "Garage Press Thing", "MINE", 30, [10], [None]),
             lift(3, "Mystery Move", "ODD", 20, [12], [None]),
+            {
+                "index": 4,
+                "title": "Treadmill",
+                "exercise_template_id": "RUN",
+                "sets": [
+                    {
+                        "index": 0,
+                        "type": "normal",
+                        "distance_meters": 2500,
+                        "duration_seconds": 905,
+                    }
+                ],
+            },
         ],
     }
 
 
 class Hevy(BaseHTTPRequestHandler):
-    workouts = [session(i) for i in range(23)]
+    # The last one has no exercises, which Hevy allows.
+    workouts = [session(i) for i in range(22)] + [session(22) | {"exercises": []}]
     events = []
     asked = []
 
@@ -101,6 +116,7 @@ class Hevy(BaseHTTPRequestHandler):
                         "primary_muscle_group": "chest",
                         "secondary_muscle_groups": ["triceps"],
                     },
+                    {"id": "RUN", "title": "x", "primary_muscle_group": "cardio"},
                     {"id": "ODD", "title": "x", "primary_muscle_group": "other"},
                 ],
             )
@@ -237,7 +253,28 @@ def main():
         expect(page.locator(".matchLine")).to_have_count(0)
         click("Close")
         press_all(page, "Hevy strip", "#hevy")
-        page.screenshot(path=OUT / "log.png")
+        # The log shows the workout as it is in Hevy.
+        record = page.locator("#log .record").first
+        expect(record.locator("h3")).to_have_text("Push day 0")
+        expect(record).to_contain_text("1 h 15 min · Hevy · 9 sets")
+        expect(record).to_contain_text("Felt strong")
+        record.locator("summary").click()
+        lifts = record.locator(".lift")
+        expect(lifts).to_have_count(5)
+        expect(lifts.nth(1)).to_contain_text("Bench Press (Barbell)")
+        expect(lifts.nth(1)).to_contain_text("Elbows in")
+        sets = lifts.nth(1).locator("li")
+        expect(sets.nth(0)).to_have_text("Warm-up40 kg × 10 reps")
+        expect(sets.nth(1)).to_have_text("Set 180 kg × 8 repsRPE 8")
+        expect(lifts.nth(3)).to_contain_text("Superset 1")
+        expect(lifts.nth(4)).to_contain_text("2.5 km · 15:05")
+        for width in (320, 390, 1280):
+            page.set_viewport_size({"width": width, "height": 900})
+            fits()
+            page.screenshot(path=OUT / f"log-{width}.png")
+        expect(page.locator("#log")).to_contain_text("latest 15 of 23 workouts")
+        click("Load earlier workouts")
+        expect(page.locator("#log .record")).to_have_count(23)
 
         # Forecasts start from the synced history.
         page.get_by_role("link", name="Overview", exact=True).first.click()
@@ -257,7 +294,7 @@ def main():
         expect(page.locator("#recovery")).to_contain_text("Glutes")
         click("Details")
         click("Lock a forecast")
-        expect(page.locator("#content")).to_contain_text("23 matches")
+        expect(page.locator("#content")).to_contain_text("22 matches")
         click("Lock reference")
         locked = feed()["issues"][0]
 

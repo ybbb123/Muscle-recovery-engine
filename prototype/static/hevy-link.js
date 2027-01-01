@@ -61,12 +61,15 @@ export function hevyLink({
     );
   const rows = () =>
     Object.values(read().state.feed).filter((r) => !r.deleted);
+  const cardio = (i) =>
+    settings().templates?.[i.template]?.primary_muscle_group === "cardio" ||
+    i.sets.every((s) => s.distance && s.reps == null);
   // Exercises with no muscles to count towards, most used first.
   function unmatched() {
     const seen = new Map();
     for (const r of rows())
       for (const i of r.items)
-        if (!i.muscles && !db.get(i.move)?.primary && !i.move)
+        if (!i.muscles && !i.move && !cardio(i))
           seen.set(i.custom, (seen.get(i.custom) ?? 0) + 1);
     const { picks = {} } = settings();
     return [...seen]
