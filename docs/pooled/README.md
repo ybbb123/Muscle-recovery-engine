@@ -2,6 +2,8 @@
 
 About 2,700 open papers were screened. The usable ones give 18 studies of sets to failure from 13 labs, four files with real people's sets, and eight files with real people's strength on the days after training. Test rules were [fixed first](protocol.md).
 
+**Update, 1 January 2027:** a [second sweep](../wider/README.md) confirmed the blend on new people. It did not confirm the engine's lead over the average drop for new groups.
+
 | Question | Answer |
 |---|---|
 | Forecast later sets for a **group the engine has never seen**, from set 1 and the rest time | **Passed.** Off by 1.1 reps, or 8.5% of set 1. The average drop is off by 1.8 reps, or 12.4% |

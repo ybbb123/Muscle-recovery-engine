@@ -1,0 +1,33 @@
+test,studies,rule,error
+1. groups to failure (new labs) % of set 1,9,repeat,41.0010
+1. groups to failure (new labs) % of set 1,9,share,14.6288
+1. groups to failure (new labs) % of set 1,9,engine,13.9367
+1. groups to failure (known lab) % of set 1,2,repeat,32.5291
+1. groups to failure (known lab) % of set 1,2,share,16.2032
+1. groups to failure (known lab) % of set 1,2,engine,20.7846
+1. old labs % of set 1,18,without,8.4958
+1. old labs % of set 1,18,with,8.0967
+2. groups stopping early (refalo2023) % of set 1,1,repeat,41.3059
+2. groups stopping early (refalo2023) % of set 1,1,share,21.0683
+2. groups stopping early (refalo2023) % of set 1,1,engine,16.6360
+2. groups stopping early (granada2024) % of set 1,1,repeat,16.9602
+2. groups stopping early (granada2024) % of set 1,1,share,27.7046
+2. groups stopping early (granada2024) % of set 1,1,engine,34.9710
+2. groups stopping early (percussion2021) % of set 1,1,repeat,17.1091
+2. groups stopping early (percussion2021) % of set 1,1,share,26.6734
+2. groups stopping early (percussion2021) % of set 1,1,engine,32.8287
+2. groups stopping early (myotonometry2026) % of set 1,1,repeat,17.5060
+2. groups stopping early (myotonometry2026) % of set 1,1,share,26.2766
+2. groups stopping early (myotonometry2026) % of set 1,1,engine,32.4318
+5. recovery after usual training (limerick2018) points,1,none,12.6244
+5. recovery after usual training (limerick2018) points,1,average,12.1807
+5. recovery after usual training (capsaicin2023) points,1,none,2.1978
+5. recovery after usual training (capsaicin2023) points,1,average,0.3635
+5. recovery after usual training (refalo2023) points,1,none,3.0000
+5. recovery after usual training (refalo2023) points,1,average,0.4387
+5. recovery after usual training (lincoln2019) points,1,none,10.3627
+5. recovery after usual training (lincoln2019) points,1,average,8.9852
+5. recovery after usual training (cherry2021) points,1,none,0.9242
+5. recovery after usual training (cherry2021) points,1,average,2.3018
+5. recovery after damaging training (damage2019) points,1,none,8.8767
+5. recovery after damaging training (damage2019) points,1,average,11.1583

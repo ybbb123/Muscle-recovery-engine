@@ -1,0 +1,14 @@
+test,contrast,gap,low,high
+1. groups to failure (all new labs) % of set 1,engine minus average share,-0.6921,-6.2277,6.4253
+1. groups to failure (lifts already in the app) % of set 1,engine minus average share,-2.0796,-6.1449,3.0877
+1. groups to failure (curls and calf raises) % of set 1,engine minus average share,-0.6714,-14.7119,13.3691
+1. old labs % of set 1,fitted with new studies minus without,-0.3991,-1.1688,0.3087
+2. people stopping early (reps),usual drop minus repeat last set,0.0672,0.0006,0.1346
+2. people stopping early (reps),usual drop minus average share,-0.1057,-0.2243,-0.0051
+3. people to failure first session (reps),relearn minus share,0.3842,0.1563,0.6017
+3. people to failure first session (reps),both minus share,0.0838,-0.0468,0.2120
+3. people to failure first session (reps),model minus share,0.9192,0.6133,1.2230
+3. people to failure first session (reps),repeat minus share,1.0421,0.7009,1.3951
+3. people to failure later sessions (reps),blend minus usual,-0.3065,-0.4631,-0.1531
+3. people to failure later sessions (reps),blend minus share,-0.7415,-1.1334,-0.3961
+3. people to failure later sessions (reps),usual minus share,-0.4350,-0.8279,-0.0662

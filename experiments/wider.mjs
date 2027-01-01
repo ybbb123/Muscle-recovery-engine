@@ -108,41 +108,49 @@ if (process.argv[1] === import.meta.filename) {
   const save = (name, rows) => writeFileSync(`${docs}/${name}.csv`, csv(rows));
   const old = read(readFileSync("docs/pooled/sets.csv", "utf8"));
   const fresh = read(readFileSync(`${docs}/sets.csv`, "utf8"));
-  const contrasts = [];
+  const contrasts = [], totals = [];
+  const total = (test, rows, names, each = (k) => perStudy(rows, (r) => r[k])) =>
+    names.forEach((rule) => totals.push({ test, studies: new Set(rows.map((r) => r.study)).size, rule, error: each(rule) }));
 
   const one = newGroups(fresh, old);
   save("groups", one);
+  const engines = ["repeat", "share", "engine"];
+  total("1. groups to failure (new labs) % of set 1", one.filter((r) => r.lab !== "katowice"), engines);
+  total("1. groups to failure (known lab) % of set 1", one.filter((r) => r.lab === "katowice"), engines);
   const unseen = one.filter((r) => r.lab !== "katowice");
   const studied = ["bench press", "squat", "half squat", "knee extension"];
   for (const [name, rows] of [["all new labs", unseen], ["lifts already in the app", unseen.filter((r) => studied.includes(r.exercise))], ["curls and calf raises", unseen.filter((r) => !studied.includes(r.exercise))]])
-    contrasts.push({ test: `1. groups to failure, ${name}, % of set 1`, contrast: "engine minus average share", ...labGap(rows, (r) => r.engine - r.share) });
+    contrasts.push({ test: `1. groups to failure (${name}) % of set 1`, contrast: "engine minus average share", ...labGap(rows, (r) => r.engine - r.share) });
   const added = adding(old, fresh);
   save("adding", added);
-  contrasts.push({ test: "1. old labs, % of set 1", contrast: "fitted with new studies minus without", ...labGap(added, (r) => r.with - r.without) });
+  total("1. old labs % of set 1", added, ["without", "with"]);
+  contrasts.push({ test: "1. old labs % of set 1", contrast: "fitted with new studies minus without", ...labGap(added, (r) => r.with - r.without) });
 
-  save("early-groups", early(load(`${docs}/early.csv`), old));
+  const stopped = early(load(`${docs}/early.csv`), old);
+  save("early-groups", stopped);
+  for (const [study, rows] of group(stopped, (r) => r.study)) total(`2. groups stopping early (${study}) % of set 1`, rows, engines);
   const kept = shares(old, "previous");
   const live = earlyPeople(load(`${local}/early.csv`), kept);
   const keys = ["repeat", "share", "usual"];
   const tidy = (test, f, names) => f.map(({ each, ...r }) => ({ test, study: r.study, people: r.people, sets: r.sets, ...Object.fromEntries(["repeat", "share", "model", "relearn", "both", "usual", "blend"].map((k) => [k, names.includes(k) ? r[k] : ""])) }));
   const scored = [];
-  for (const [name, rows] of [["stopped early", live], ...["bench press", "squat"].map((e) => [`stopped early, ${e}`, live.filter((r) => r.exercise === e)]), ...["low", "high"].map((g) => [`stopped early, ${g} speed loss`, live.filter((r) => r.group === g)]), ["stopped early, women", live.filter((r) => r.female === "1")]]) {
+  for (const [name, rows] of [["stopped early", live], ...["bench press", "squat"].map((e) => [`stopped early ${e}`, live.filter((r) => r.exercise === e)]), ...["low", "high"].map((g) => [`stopped early ${g} speed loss`, live.filter((r) => r.group === g)]), ["stopped early women", live.filter((r) => r.female === "1")], ["stopped early after six visits", live.filter((r) => r.visits >= 6)]]) {
     const f = files(rows, keys);
     scored.push(...tidy(name, f, keys));
-    if (name === "stopped early") for (const b of ["repeat", "share"]) contrasts.push({ test: "2. people stopping early, reps", contrast: `usual drop minus ${b === "repeat" ? "repeat last set" : "average share"}`, ...gap(f, "usual", b) });
+    if (name === "stopped early") for (const b of ["repeat", "share"]) contrasts.push({ test: "2. people stopping early (reps)", contrast: `usual drop minus ${b === "repeat" ? "repeat last set" : "average share"}`, ...gap(f, "usual", b) });
   }
 
   const each = people(load(`${local}/sets.csv`), { p: pooled, kept }).map((r) => ({ ...r, both: (r.share + r.relearn) / 2, study: r.study === "calling" ? `calling ${r.exercise}` : r.study }));
   const start = ["repeat", "share", "model", "relearn", "both"], later = [...start.slice(0, 4), "usual", "blend"];
   const fileOf = (rows) => rows.map((r) => ({ ...r, study: r.study.split(" ")[0] }));
   const begin = each.filter((r) => r.visit === 1), after = each.filter((r) => r.visit > 1);
-  scored.push(...tidy("to failure, first session", files(begin, start), start), ...tidy("to failure, later sessions", files(after, later), later));
+  scored.push(...tidy("to failure first session", files(begin, start), start), ...tidy("to failure later sessions", files(after, later), later));
   save("people", scored);
   const two = files(fileOf(begin), start), three = files(after, later);
   for (const [a, b] of [["relearn", "share"], ["both", "share"], ["model", "share"], ["repeat", "share"]])
-    contrasts.push({ test: "3. people to failure, first session, reps", contrast: `${a} minus ${b}`, ...gap(two, a, b) });
+    contrasts.push({ test: "3. people to failure first session (reps)", contrast: `${a} minus ${b}`, ...gap(two, a, b) });
   for (const [a, b] of [["blend", "usual"], ["blend", "share"], ["usual", "share"]])
-    contrasts.push({ test: "3. people to failure, later sessions, reps", contrast: `${a} minus ${b}`, ...gap(three, a, b) });
+    contrasts.push({ test: "3. people to failure later sessions (reps)", contrast: `${a} minus ${b}`, ...gap(three, a, b) });
   const inside = (rows, rule, size) => mean([...group(rows, (r) => r.person).values()].map((g) => mean(g.map((r) => {
     const [low, high] = around(r[rule], size);
     return +(r.actual >= low && r.actual <= high);
@@ -156,6 +164,12 @@ if (process.argv[1] === import.meta.filename) {
     return { exercise: g[0].exercise, set: g[0].set, called: k, lifters: seen.length, miss: mean(seen.map(Math.abs)), direction: mean(seen), within_one: mean(seen.map((y) => +(Math.abs(y) <= 1))) };
   })));
 
-  save("recovery", recovery(load(`${docs}/days.csv`), load(`${first}/days.csv`)));
+  const days = recovery(load(`${docs}/days.csv`), load(`${first}/days.csv`));
+  save("recovery", days);
+  // Hours count equally within a group, and groups within a study.
+  for (const [study, rows] of group(days, (r) => r.study))
+    total(`5. recovery after ${rows[0].kind} training (${study}) points`, rows, ["none", "average"], (rule) =>
+      mean([...group(rows, (r) => r.people).values()].map((g) => mean(g.map((r) => Math.abs(r.change - (rule === "none" ? 0 : r.average)))))));
+  save("totals", totals);
   save("contrasts", contrasts);
 }

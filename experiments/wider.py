@@ -23,7 +23,9 @@ def squat(rows):
                     (r[day], name, r[load], r[first : first + 3])
                 )
     for person, mine in enumerate(visits.values(), 1):
-        for session, (_, _, load, reps) in enumerate(sorted(mine, key=lambda v: v[0]), 1):
+        for session, (_, _, load, reps) in enumerate(
+            sorted(mine, key=lambda v: v[0]), 1
+        ):
             for k, y in enumerate(reps, 1):
                 yield ["squat90", person, "squat", "lower", session, k, load, 90, y]
 
@@ -33,16 +35,27 @@ def calling(rows, exercise, region):
     for r in rows:
         if isinstance(r[0], number) and all(isinstance(y, number) for y in r[1:4]):
             for k in range(3):
-                yield ["calling", r[0], exercise, region, 1, k + 1, 1, 300, r[1 + k]], [
-                    r[0], exercise, k + 1, r[10 + k], r[13 + k]
-                ]
+                yield (
+                    ["calling", r[0], exercise, region, 1, k + 1, 1, 300, r[1 + k]],
+                    [r[0], exercise, k + 1, r[10 + k], r[13 + k]],
+                )
 
 
 def velocity(rows):
     """Sets stopped at a speed loss. Load and rest are not in the file."""
     for r in rows[1:]:
         group, week, day, k, left, _, _, reps, exercise = r[:9]
-        yield [r[14], r[12], group.split()[0].lower(), exercise.lower(), week, day.split(": ")[1][:4], k, left, reps]
+        yield [
+            r[14],
+            r[12],
+            group.split()[0].lower(),
+            exercise.lower(),
+            week,
+            day.split(": ")[1][:4],
+            k,
+            left,
+            reps,
+        ]
 
 
 def main(folder):
@@ -53,13 +66,29 @@ def main(folder):
         for name, region in (("BENCH PRESS", "upper"), ("BACK SQUAT", "lower"))
         for row in calling(sheet(raw / "calling.xlsx", name), name.lower(), region)
     ]
-    sessions = {n: sheet(raw / "squat.xlsx", n) for n in ("CONTROL", "LOW-LOAD", "HIGH-LOAD")}
+    sessions = {
+        n: sheet(raw / "squat.xlsx", n) for n in ("CONTROL", "LOW-LOAD", "HIGH-LOAD")
+    }
     write(
         folder / "sets.csv",
-        ["study", "person", "exercise", "region", "session", "set", "load", "rest", "reps"],
+        [
+            "study",
+            "person",
+            "exercise",
+            "region",
+            "session",
+            "set",
+            "load",
+            "rest",
+            "reps",
+        ],
         [*squat(sessions), *(a for a, _ in both)],
     )
-    write(folder / "calls.csv", ["person", "exercise", "set", "three", "one"], [b for _, b in both])
+    write(
+        folder / "calls.csv",
+        ["person", "exercise", "set", "three", "one"],
+        [b for _, b in both],
+    )
     write(
         folder / "early.csv",
         ["person", "female", "group", "exercise", "week", "day", "set", "left", "reps"],

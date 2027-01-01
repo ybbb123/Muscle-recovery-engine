@@ -1,0 +1,13 @@
+exercise,set,called,lifters,miss,direction,within_one
+bench press,1,three,15,0.8000,-0.1333,0.8000
+bench press,1,one,11,0.4545,-0.2727,1
+bench press,2,three,15,1.2667,-0.8667,0.5333
+bench press,2,one,11,0.8182,-0.6364,1
+bench press,3,three,14,1.1429,-0.5714,0.5714
+bench press,3,one,12,0.7500,-0.4167,1
+back squat,1,three,14,2.2143,1.7857,0.3571
+back squat,1,one,13,1,0.6923,0.8462
+back squat,2,three,15,1,0.4667,0.8000
+back squat,2,one,13,0.4615,0,0.9231
+back squat,3,three,15,1.1333,0.6000,0.6000
+back squat,3,one,15,0.6667,0.1333,0.8000
