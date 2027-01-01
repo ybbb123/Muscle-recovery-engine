@@ -59,7 +59,7 @@ export function short(s) {
 }
 
 /** Move everything one step. Heat runs from 1 down to 0. */
-export function step({ nodes, lines }, heat) {
+export function step({ nodes, lines, tall }, heat) {
   for (let i = 0; i < nodes.length; i++) {
     const a = nodes[i];
     for (let j = i + 1; j < nodes.length; j++) {
@@ -79,9 +79,9 @@ export function step({ nodes, lines }, heat) {
       b.vx += dx * push;
       b.vy += dy * push;
     }
-    // A weaker pull sideways gives the wide shape of the picture.
-    a.vx -= a.x * 0.006 * heat;
-    a.vy -= a.y * 0.019 * heat;
+    // A weaker pull one way gives the picture the shape of the screen.
+    a.vx -= a.x * (tall ? 0.015 : 0.006) * heat;
+    a.vy -= a.y * (tall ? 0.009 : 0.019) * heat;
   }
   for (const { a, b, hub } of lines) {
     const dx = b.x - a.x,
@@ -178,6 +178,7 @@ export function graph({ box, canvas, net, onpick }) {
     }
   }
   // Settle most of the way before the first picture, but never hold up the page.
+  net.tall = canvas.clientWidth > 0 && canvas.clientWidth < 500;
   const until = performance.now() + (calm ? 900 : 120);
   while (heat > (calm ? 0.01 : 0.08) && performance.now() < until) cool(10);
 
@@ -192,7 +193,7 @@ export function graph({ box, canvas, net, onpick }) {
     const small = width < 500;
     const k = Math.min(
       (width - (small ? 50 : 150)) / (right - left + 1),
-      (height - 120) / (low - top + 1),
+      (height - (small ? 150 : 120)) / (low - top + 1),
       2.2,
     );
     return {
@@ -389,6 +390,7 @@ export function graph({ box, canvas, net, onpick }) {
   function label(lit, centre, size) {
     const taken = [];
     const few = shown && shown.ids.size < 25;
+    const rings = order.filter((n) => n.hub).length;
     const dots = order
       .filter((n) => n.hub || lit(n))
       .map((n) => {
@@ -398,10 +400,7 @@ export function graph({ box, canvas, net, onpick }) {
     const clear = (area, others) =>
       !others.some(
         (t) =>
-          t[0] < area[2] &&
-          t[2] > area[0] &&
-          t[1] < area[3] &&
-          t[3] > area[1],
+          t[0] < area[2] && t[2] > area[0] && t[1] < area[3] && t[3] > area[1],
       );
     pen.textAlign = "center";
     pen.textBaseline = "top";
@@ -424,7 +423,7 @@ export function graph({ box, canvas, net, onpick }) {
       const half = n.wide;
       const reach = n.r * size + 6;
       // Below the point, else above, right or left of it. Best is a place that
-      // covers no point, then one that covers no other name.
+      // covers no point, then no ring, then at least no other name.
       const spots = [
         [x, y + reach],
         [x, y - reach - 13],
@@ -434,10 +433,17 @@ export function graph({ box, canvas, net, onpick }) {
         .map(([cx, top]) => {
           // Keep a name near the edge inside the picture.
           const mid = Math.max(half + 6, Math.min(width - half - 6, cx));
-          return [mid, top, [mid - half - 3, top - 1, mid + half + 3, top + 14]];
+          return [
+            mid,
+            top,
+            [mid - half - 3, top - 1, mid + half + 3, top + 14],
+          ];
         })
         .filter(([, , area]) => clear(area, taken));
-      const spot = spots.find(([, , area]) => clear(area, dots)) || spots[0];
+      const spot =
+        spots.find(([, , area]) => clear(area, dots)) ||
+        spots.find(([, , area]) => clear(area, dots.slice(0, rings))) ||
+        spots[0];
       if (!spot) continue;
       const [left, top, area] = spot;
       taken.push(area);

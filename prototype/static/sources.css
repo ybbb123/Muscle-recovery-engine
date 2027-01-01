@@ -146,34 +146,34 @@ button.sourceThumb:hover {
    --graph-halo sets how much the points glow, from 0 to 1, and
    --graph-strength how firm the lines are. */
 #sourceGraph {
-  --graph-back: #f6f7fb;
-  --graph-text: #1b1e2b;
-  --graph-quiet: #596077;
-  --graph-ring: #2a2f45;
-  --graph-line: #7c86a8;
-  --graph-lit: #4c5ce0;
+  --graph-back: #fff8f6;
+  --graph-text: #2b1740;
+  --graph-quiet: #665673;
+  --graph-ring: #2b1740;
+  --graph-line: #b19db8;
+  --graph-lit: #e8345f;
   --graph-halo: 0.55;
-  --graph-strength: 1.35;
-  --dot-fit: #f0603c;
-  --dot-test: #12a594;
-  --dot-read: #6a7bf0;
-  --dot-out: #a9b0c4;
-  --dot-own: #e5a100;
+  --graph-strength: 1.85;
+  --dot-fit: #e8345f;
+  --dot-test: #ff8a3c;
+  --dot-read: #7d4fd0;
+  --dot-out: #d2c4d4;
+  --dot-own: #3d1f63;
 }
 :root[data-theme="dark"] #sourceGraph {
-  --graph-back: #10121c;
-  --graph-text: #f3f5ff;
-  --graph-quiet: #a7afc9;
-  --graph-ring: #e6eaff;
-  --graph-line: #a3b0e0;
-  --graph-lit: #b9c4ff;
+  --graph-back: #1b1128;
+  --graph-text: #fbf1ff;
+  --graph-quiet: #bcb2c3;
+  --graph-ring: #fbf1ff;
+  --graph-line: #a890c0;
+  --graph-lit: #ff4f78;
   --graph-halo: 1;
-  --graph-strength: 1;
-  --dot-fit: #ff8562;
-  --dot-test: #4fe0c6;
-  --dot-read: #8c9dff;
-  --dot-out: #59617f;
-  --dot-own: #ffcf66;
+  --graph-strength: 1.2;
+  --dot-fit: #ff4f78;
+  --dot-test: #ff9a4a;
+  --dot-read: #8f63ea;
+  --dot-out: #574a6c;
+  --dot-own: #ffe07a;
 }
 #sourceGraph {
   --graph-panel: color-mix(in srgb, var(--graph-back), var(--graph-text) 3%);
@@ -308,7 +308,7 @@ button.sourceThumb:hover {
 }
 .graphInfo .sourceLink,
 .graphInfo .sourceLink:hover {
-  color: var(--graph-lit);
+  color: color-mix(in srgb, var(--graph-lit), var(--graph-text) 25%);
 }
 .graphInfo .sourceLink:active {
   color: var(--graph-text);
@@ -331,7 +331,7 @@ button.sourceThumb:hover {
 @media (max-width: 1000px) {
   #sourceGraph {
     grid-template-columns: minmax(0, 1fr);
-    grid-template-rows: 420px auto;
+    grid-template-rows: 460px auto;
     height: auto;
   }
   #sourceGraph.full {

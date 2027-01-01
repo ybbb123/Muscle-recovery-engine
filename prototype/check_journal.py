@@ -1,10 +1,12 @@
 """Headless checks against a running localhost study. Uses isolated storage."""
 
+import json
 from pathlib import Path
 
 from playwright.sync_api import expect, sync_playwright
 
 OUT = Path("artifacts/local/studio")
+LISTED = len(json.loads(Path("prototype/sources.json").read_text()))
 OUT.mkdir(exist_ok=True, parents=True)
 with sync_playwright() as pw:
     browser = pw.chromium.launch(headless=True)

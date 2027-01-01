@@ -1,0 +1,34 @@
+test,detail,people,value,low,high
+no training,share ready at 24 h,31,0.9677,,
+no training,middle and 80% of people at 24 h,31,98.7467,92.8317,102.8224
+no training,share ready at 48 h,31,0.9355,,
+no training,middle and 80% of people at 48 h,31,98.1389,91.2891,105.4055
+women minus men,all three files at 24 h,62 and 42,-1.4761,-4.9890,1.6909
+women minus men,velocity at 24 h,16 and 21,-1.3570,-4.9538,1.9577
+women minus men,cooling at 24 h,39 and 9,-2.0744,-11.3637,5.8657
+women minus men,cooling at 48 h,39 and 9,5.9059,-1.8289,14.1776
+women minus men,cooling at 72 h,39 and 9,3.0976,-7.2077,13.5771
+women minus men,overload at 24 h,7 and 12,-0.9968,-4.3506,2.0239
+women minus men,overload at 96 h,7 and 12,0.3876,-3.6858,4.2249
+40% minus 20% loss of speed,both sessions,17 and 20,-3.5895,-6.6908,-0.5785
+40% minus 20% loss of speed,first session,17 and 20,-2.8989,-6.6239,1.0025
+40% minus 20% loss of speed,second session,16 and 20,-4.4841,-8.6590,-0.7090
+soreness and strength,correlation at 24 h,48,-0.0441,-0.2999,0.2489
+soreness and strength,correlation at 48 h,48,-0.2118,-0.4506,0.0565
+soreness and strength,correlation at 72 h,48,-0.1829,-0.4243,0.1835
+hard week,1RM squat at 24 h: average,19,95.8871,,
+hard week,1RM squat at 24 h: share ready,19,0.7368,,
+hard week,1RM squat at 96 h: average,19,100.5968,,
+hard week,1RM squat at 96 h: share ready,19,0.8421,,
+hard week,1RM bench at 24 h: average,19,98.5342,,
+hard week,1RM bench at 24 h: share ready,19,1,,
+hard week,1RM bench at 96 h: average,19,102.0000,,
+hard week,1RM bench at 96 h: share ready,19,1,,
+hard week,MVIC squat at 24 h: average,19,101.4922,,
+hard week,MVIC squat at 24 h: share ready,19,1,,
+hard week,MVIC squat at 96 h: average,19,103.0236,,
+hard week,MVIC squat at 96 h: share ready,19,0.8947,,
+hard week,MVIC bench at 24 h: average,19,95.9368,,
+hard week,MVIC bench at 24 h: share ready,19,0.9474,,
+hard week,MVIC bench at 96 h: average,19,98.4078,,
+hard week,MVIC bench at 96 h: share ready,19,1,,
