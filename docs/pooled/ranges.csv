@@ -1,0 +1,9 @@
+rule,radius,study,inside,held_out
+share,2.5617,nitrate,0.9889,0.9944
+share,2.5617,ischemia,0.9773,1
+share,2.5617,cuffs,0.9583,0.9583
+share,2.5617,reserve,0.7069,0.5948
+usual,2.6750,nitrate,0.9472,0.9722
+usual,2.6750,reserve,0.8533,0.7901
+blend,2.3936,nitrate,0.9556,0.9667
+blend,2.3936,reserve,0.8829,0.8216
