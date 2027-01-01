@@ -1,0 +1,27 @@
+study,source,kind,people,muscle,exercise,measure,before,h24,h48,h72
+bartolomei2025,PMC12948916,usual,12 men,chest,maximal holds with the chest stretched,isometric MVC stretched,194.3,184.1,190.1,
+bartolomei2025,PMC12948916,usual,12 men,chest,maximal holds with the chest stretched,isometric MVC shortened,207.3,201.6,213.0,
+bartolomei2025,PMC12948916,usual,12 men,chest,maximal holds with the chest shortened,isometric MVC stretched,190.0,184.1,196.1,
+bartolomei2025,PMC12948916,usual,12 men,chest,maximal holds with the chest shortened,isometric MVC shortened,205.4,202.7,206.2,
+bartolomei2025,PMC12948916,usual,12 men,chest,elastic band press,isometric MVC stretched,189.5,186.4,191.1,
+bartolomei2025,PMC12948916,usual,12 men,chest,elastic band press,isometric MVC shortened,195.0,200.6,204.8,
+rosaci2026,PMC13592834,usual,10 women,chest,maximal holds with the chest stretched,isometric MVC stretched,91.1,87.4,86.4,
+rosaci2026,PMC13592834,usual,10 women,chest,maximal holds with the chest stretched,isometric MVC shortened,99.7,96.3,97.9,
+bench2019,PMC6724593,usual,11 men,chest,bench press 80% up and down,isometric MVC,2166.9,2129.5,2149.6,
+pill2024,PMC11812662,usual,20 women,quads,three leg sessions; no oral contraceptive,isometric MVC,178,168,171,
+pill2024 (users),PMC11812662,usual,20 women,quads,three leg sessions; oral contraceptive,isometric MVC,193,181,185,
+paralympic2025,PMC11765490,usual,11 men,chest,bench press 5x5 at 80 to 90%,isometric MVC,877.06,655.78,792.33,
+cuffs2022,PMC9739770,usual,12 men,biceps,light curls with cuffs at high pressure,isometric MVC,569.0,558.0,,
+cuffs2022,PMC9739770,usual,12 men,biceps,light curls with cuffs at low pressure,isometric MVC,569.0,527.2,,
+cacao2018,PMC6315902,usual,10 men,quads,knee extension 10x10 at 80%,isometric MVC,286,245,243,
+timing2008,PMC2288590,unfamiliar,9 men,quads,50 lowering reps,isometric MVC,221,137,150,149
+hmb2009,PMC2642830,unfamiliar,16 men,quads,55 lowering reps,isometric MVC,216,193,191,180
+hmb2009,PMC2642830,unfamiliar,16 men,hamstrings,55 lowering reps,isometric MVC,118,82,80,76
+garment2017,PMC5667600,unfamiliar,8 men,biceps,50 lowering reps,isometric MVC,100,33.0,42.5,42.7
+whey2017,PMC5667622,unfamiliar,8 men,biceps,50 lowering reps,isometric MVC,100,37.8,39.0,43.5
+gene2020,PMC7369921,unfamiliar,34 men,biceps,50 lowering reps; AA type,isometric MVC,100,55.4,59.0,62.8
+gene2020,PMC7369921,unfamiliar,13 men,biceps,50 lowering reps; AT type,isometric MVC,100,69.1,76.1,86.2
+oil2020,PMC7468920,unfamiliar,8 mixed,quads,slow squats 10x8 and 100 jumps,isometric MVC,230.95,175.64,191.59,211.43
+water2025,PMC12112253,unfamiliar,9 men,quads,lowering reps,isometric MVC,323.56,,283.00,316.89
+hardness2022,PMC8775922,unfamiliar,56 men,quads,60 lowering reps,isometric MVC,159.4,,104.5,
+hardness2022,PMC8775922,unfamiliar,56 men,quads,60 lowering reps,concentric MVC,166.4,,107.9,

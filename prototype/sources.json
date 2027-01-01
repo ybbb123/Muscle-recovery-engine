@@ -1353,5 +1353,247 @@
     "by": "This project",
     "url": "https://github.com/ybbb123/Muscle-recovery-engine/blob/main/docs/engine-plan.md",
     "licence": "CC BY"
+  },
+  {
+    "id": "pmid:34578906",
+    "topic": "days",
+    "use": "test",
+    "note": "Squat strength at 24, 48 and 72 hours after squats and jumps. 16 trained people.",
+    "data": [
+      "Study data",
+      "https://pmc-oa-opendata.s3.amazonaws.com/PMC8469280.1/nutrients-13-03028-s001.zip"
+    ]
+  },
+  {
+    "id": "pmid:42644110",
+    "topic": "days",
+    "use": "test",
+    "note": "Strength at 24 and 48 hours after squats and jumps. 8 trained men had no added treatment.",
+    "data": [
+      "Study data",
+      "https://pmc-oa-opendata.s3.amazonaws.com/PMC13505524.1/peerj-14-21649-s001.xlsx"
+    ]
+  },
+  {
+    "id": "pmid:31178746",
+    "topic": "days",
+    "use": "test",
+    "note": "Strength one and four days after 11 sessions in 6 days. 19 trained people.",
+    "data": [
+      "Study data",
+      "https://pmc-oa-opendata.s3.amazonaws.com/PMC6538885.1/Data_Sheet_2.zip"
+    ]
+  },
+  {
+    "id": "pmid:30817785",
+    "topic": "days",
+    "use": "test",
+    "note": "Strength tests on days without training. Shows how much a test moves by itself. 31 people.",
+    "data": [
+      "Study data",
+      "https://pmc-oa-opendata.s3.amazonaws.com/PMC6394954.1/pone.0212870.s001.xlsx"
+    ]
+  },
+  {
+    "id": "pmid:42512191",
+    "topic": "damage",
+    "use": "test",
+    "note": "Strength and soreness for 72 hours after six hard sets of knee extension. 48 students.",
+    "data": [
+      "Study data",
+      "https://pmc-oa-opendata.s3.amazonaws.com/PMC13410065.1/ijerph-23-00887-s001.zip"
+    ]
+  },
+  {
+    "id": "pmid:35897260",
+    "topic": "damage",
+    "use": "test",
+    "note": "Strength a day after 60 maximal knee extensions, in young and older men. 17 people.",
+    "data": [
+      "Study data",
+      "https://ndownloader.figshare.com/files/31366654"
+    ]
+  },
+  {
+    "id": "pmid:40944751",
+    "topic": "days",
+    "use": "test",
+    "note": "Chest strength was back within a day after three kinds of pressing. 12 trained men."
+  },
+  {
+    "id": "pmid:42112996",
+    "topic": "days",
+    "use": "test",
+    "note": "Chest strength recovered alike in trained men and women. 22 people."
+  },
+  {
+    "id": "pmid:31531133",
+    "topic": "days",
+    "use": "test",
+    "note": "Bench press recovered sooner than a version with heavier lowering. 11 trained men."
+  },
+  {
+    "id": "pmid:38356164",
+    "topic": "days",
+    "use": "test",
+    "note": "Thigh strength was about 6% down a day after three leg sessions. 40 trained women."
+  },
+  {
+    "id": "pmid:39857575",
+    "topic": "days",
+    "use": "test",
+    "note": "Elite Paralympic lifters were still 10% down two days after heavy bench press. 11 men."
+  },
+  {
+    "id": "pmid:36501840",
+    "topic": "days",
+    "use": "test",
+    "note": "Biceps strength a day after light curls with cuffs. 12 trained men."
+  },
+  {
+    "id": "pmid:30487411",
+    "topic": "days",
+    "use": "test",
+    "note": "Strength was still 15% down two days after ten sets of ten knee extensions. 10 men."
+  },
+  {
+    "id": "pmid:18284676",
+    "topic": "damage",
+    "use": "test",
+    "note": "Thigh strength for four days after 50 lowering reps. 27 untrained men."
+  },
+  {
+    "id": "pmid:19193206",
+    "topic": "damage",
+    "use": "test",
+    "note": "Thigh and hamstring strength for three days after 55 lowering reps. 16 men."
+  },
+  {
+    "id": "pmid:29114528",
+    "topic": "damage",
+    "use": "test",
+    "note": "Biceps strength for four days after 50 lowering reps. 16 untrained men."
+  },
+  {
+    "id": "pmid:29114510",
+    "topic": "damage",
+    "use": "test",
+    "note": "Biceps strength was under half of normal three days after 50 lowering reps. 32 men."
+  },
+  {
+    "id": "pmid:32645967",
+    "topic": "damage",
+    "use": "test",
+    "note": "Biceps strength after 50 lowering reps differed between two gene types. 47 men."
+  },
+  {
+    "id": "pmid:32727162",
+    "topic": "damage",
+    "use": "test",
+    "note": "Thigh strength for three days after slow squats and jumps. 32 men and women."
+  },
+  {
+    "id": "pmid:40429283",
+    "topic": "damage",
+    "use": "test",
+    "note": "Thigh strength at 48 and 72 hours after lowering reps, with and without cold water. 27 men."
+  },
+  {
+    "id": "pmid:35052259",
+    "topic": "damage",
+    "use": "test",
+    "note": "Soreness only loosely follows strength loss two days after 60 lowering reps. 56 men."
+  },
+  {
+    "id": "pmid:40323412",
+    "topic": "days",
+    "use": "read",
+    "note": "Leg strength was back within a day after squats or leg press. 12 men."
+  },
+  {
+    "id": "pmid:34822356",
+    "topic": "days",
+    "use": "read",
+    "note": "Women kept more lifting speed than men after squats short of failure. 31 people."
+  },
+  {
+    "id": "pmid:34566669",
+    "topic": "days",
+    "use": "read",
+    "note": "Older trained lifters recovered as fast as younger ones after heavy squats. 16 men."
+  },
+  {
+    "id": "pmid:40566477",
+    "topic": "days",
+    "use": "read",
+    "note": "Strength rose in the two weeks after five hard squat days in a row. 8 trained men."
+  },
+  {
+    "id": "pmid:31703468",
+    "topic": "days",
+    "use": "read",
+    "note": "Heart rate variability did not track strength recovery after leg press. 10 men."
+  },
+  {
+    "id": "pmid:31469710",
+    "topic": "food",
+    "use": "read",
+    "note": "Two nights without sleep did not slow the return of strength. 10 men."
+  },
+  {
+    "id": "pmid:36136596",
+    "topic": "food",
+    "use": "read",
+    "note": "Nine short nights made lifting slower and feel harder. 10 trained women."
+  },
+  {
+    "id": "pmid:29422383",
+    "topic": "food",
+    "use": "read",
+    "note": "Review of short sleep and strength."
+  },
+  {
+    "id": "doi:10.17632/2pgh64rjk3.2",
+    "topic": "food",
+    "use": "read",
+    "note": "Two nights of half sleep did not slow recovery from lowering curls. 16 untrained men.",
+    "title": "Effect of sleep-restricted nights on muscle damage induced by eccentric exercise: a randomized crossover clinical trial",
+    "by": "Ribeiro",
+    "year": 2025,
+    "where": "Mendeley Data",
+    "url": "https://data.mendeley.com/datasets/2pgh64rjk3",
+    "licence": "CC BY"
+  },
+  {
+    "id": "pmid:38035363",
+    "topic": "damage",
+    "use": "read",
+    "note": "After 12 weeks of training, the same jumps cost less strength. 55 men."
+  },
+  {
+    "id": "pmid:42451454",
+    "topic": "damage",
+    "use": "out",
+    "note": "Left out of the recovery test: the spread between people looked too small to be real."
+  },
+  {
+    "id": "own:recovery",
+    "topic": "ours",
+    "use": "own",
+    "note": "How the app says how recovered each muscle is now.",
+    "title": "How recovered is this muscle now?",
+    "by": "This project",
+    "url": "https://github.com/ybbb123/Muscle-recovery-engine/blob/main/docs/recovery/README.md",
+    "licence": "CC BY"
+  },
+  {
+    "id": "own:recovery-check",
+    "topic": "ours",
+    "use": "own",
+    "note": "Tests the recovery estimate on people it had not seen.",
+    "title": "Does \"Recovery now\" hold on new people?",
+    "by": "This project",
+    "url": "https://github.com/ybbb123/Muscle-recovery-engine/blob/main/docs/recovery-check/README.md",
+    "licence": "CC BY"
   }
 ]

@@ -2,6 +2,8 @@
 
 For each muscle worked in the last week, the app gives the likely strength now as a share of normal, a range, and a chance of being ready. All three come from published studies of maximal strength. Rules were [fixed before scoring](protocol.md), with [two changes afterwards](#what-changed-after-the-plan).
 
+**Update.** [A later check on new people](../recovery-check/README.md) found the chance too cautious after usual training and unreliable after unfamiliar work. The app is unchanged.
+
 | Hours after | Used to the work: recovered (range) | Chance ready | Not used to it: recovered (range) | Chance ready |
 |---:|---|---:|---|---:|
 | 0 | 92% (79 to 101) | 58% | 73% (54 to 90) | 10% |

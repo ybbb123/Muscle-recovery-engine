@@ -1,0 +1,22 @@
+kind,measure,value,low,high
+usual,range holds,0.9115,,
+usual,stated chance,0.8118,,
+usual,share ready,0.9792,,
+usual,squared error,0.0509,,
+usual,squared error minus one fixed chance,0.0252,0.0210,0.0285
+usual,squared error minus everybody is ready,0.0301,0.0210,0.0373
+usual,squared error minus studies counted equally,-0.0357,-0.0396,-0.0311
+unfamiliar,range holds,0.7502,,
+unfamiliar,stated chance,0.2793,,
+unfamiliar,share ready,0.5496,,
+unfamiliar,squared error,0.3123,,
+unfamiliar,squared error minus one fixed chance,-0.0137,-0.0235,-0.0032
+unfamiliar,squared error minus everybody is ready,-0.1380,-0.3221,0.0513
+unfamiliar,squared error minus studies counted equally,0.0201,0.0065,0.0339
+overload,range holds,0.8158,,
+overload,stated chance,0.7650,,
+overload,share ready,0.9211,,
+overload,squared error,0.0971,,
+overload,squared error minus one fixed chance,0.0241,0.0093,0.0390
+overload,squared error minus everybody is ready,0.0181,-0.0066,0.0429
+overload,squared error minus studies counted equally,-0.0249,-0.0319,-0.0180
