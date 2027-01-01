@@ -8,10 +8,14 @@ from playwright.sync_api import expect, sync_playwright
 
 URL = "http://127.0.0.1:8765/"
 # Appearance of a control, its icon and its marker.
-LOOK = """n=>{
+LOOK = """async n=>{
+  // Let the new state start, then let every transition it began finish.
+  for(let i=0;i<2;i++)await new Promise(requestAnimationFrame);
+  const running=[n,...n.querySelectorAll('.icon')].flatMap(x=>x.getAnimations());
+  await Promise.all(running.map(a=>a.finished.catch(()=>{})));
   const s=getComputedStyle(n), i=n.querySelector('.icon');
   return [s.backgroundColor,s.color,s.borderColor,s.boxShadow,s.transform,
-    s.fill,s.fillOpacity,s.stroke,s.outlineStyle,
+    s.fill,s.fillOpacity,s.stroke,s.outlineStyle,s.textDecorationLine,
     i?getComputedStyle(i).transform:''].join('|')
 }"""
 CONTROLS = ",".join(
@@ -21,7 +25,7 @@ pressed, silent = {}, []
 
 
 def press_all(page, screen, scope):
-    # Transitions run 20 times faster, so each state settles almost at once.
+    # Transitions run 20 times faster, so the check stays quick.
     speed = page.context.new_cdp_session(page)
     speed.send("Animation.enable")
     speed.send("Animation.setPlaybackRate", {"playbackRate": 20})
@@ -31,16 +35,13 @@ def press_all(page, screen, scope):
         control = controls.nth(i)
         control.scroll_into_view_if_needed()
         page.mouse.move(0, 0)
-        page.wait_for_timeout(25)
         rest = control.evaluate(LOOK)
         control.hover()
-        page.wait_for_timeout(25)
         hover = control.evaluate(LOOK)
         # Pressing a field opens its own picker or keyboard.
         field = control.evaluate("n=>n.matches('select,input')")
         if not field:
             page.mouse.down()
-            page.wait_for_timeout(25)
         down = control.evaluate(LOOK)
         page.mouse.move(0, 0)
         if not field:
@@ -128,7 +129,27 @@ with sync_playwright() as pw:
     expect(page.locator("#error")).to_have_text("Enter the workout start time.")
     page.get_by_label("Workout start").fill("2026-01-02T10:00")
     expect(page.locator("#error")).to_be_empty()
+    # Closing with unsaved work asks first, every time. Keeping it loses nothing.
+    for _ in range(3):
+        page.keyboard.press("Escape")
+        expect(page.locator("#ask")).to_contain_text("Discard your changes?")
+        page.keyboard.press("Escape")
+        expect(page.locator("#ask")).to_be_hidden()
     close.click()
+    click("Keep editing")
+    expect(page.locator(".set")).to_have_count(4)
+    click("＋ Exercise")
+    close.click()
+    click("Discard changes")
+    expect(sheet).to_be_hidden()
+    click("Log workout")
+    expect(page.locator(".set")).to_have_count(0)
+    close.click()
+    expect(sheet).to_be_hidden()
+    for name in ("Edit", "Repeat"):
+        click(name)
+        close.click()
+        expect(sheet).to_be_hidden()
 
     go("Exercises")
     press_all(page, "Exercises", "#exercises")

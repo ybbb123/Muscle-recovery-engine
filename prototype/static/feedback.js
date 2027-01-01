@@ -80,16 +80,16 @@ const heading = document.createElement("h2"),
 heading.id = "askTitle";
 text.id = "askText";
 actions.className = "row";
-cancel.textContent = "Cancel";
 cancel.autofocus = true;
 go.className = "strong";
 actions.append(cancel, go);
 sheet.append(heading, text, actions);
 document.body.append(sheet);
-export function ask(title, detail, action) {
+export function ask(title, detail, action, stay = "Cancel") {
   heading.textContent = title;
   text.textContent = detail;
   go.textContent = action;
+  cancel.textContent = stay;
   sheet.returnValue = "";
   sheet.showModal();
   return new Promise((resolve) => {

@@ -104,7 +104,43 @@ function modal(title) {
   sheet.scrollTop = 0;
   $("close").focus();
 }
-$("close").onclick = () => sheet.close();
+// The open workout form, and how it looked before anything was entered.
+let form = null;
+function unsaved() {
+  if (!form) return false;
+  try {
+    form.read();
+  } catch {
+    return true; // A half-typed entry is still an entry.
+  }
+  return JSON.stringify(form.draft) !== form.start;
+}
+async function leave() {
+  if (
+    unsaved() &&
+    !(await ask(
+      "Discard your changes?",
+      "This workout has not been saved.",
+      "Discard changes",
+      "Keep editing",
+    ))
+  )
+    return;
+  form = null;
+  sheet.close();
+}
+$("close").onclick = leave;
+sheet.addEventListener("keydown", (e) => {
+  if (e.key !== "Escape" || e.defaultPrevented) return;
+  e.preventDefault();
+  leave();
+});
+// Other ways to dismiss a dialog, such as the Android back gesture.
+sheet.addEventListener("cancel", (e) => {
+  if (e.target !== sheet) return;
+  e.preventDefault();
+  leave();
+});
 sheet.addEventListener("input", () => ($("error").textContent = ""));
 sheet.onclose = () =>
   content.querySelectorAll("video").forEach((v) => v.pause());
@@ -134,6 +170,7 @@ function change(fn, message) {
   localStorage.setItem(key(), raw);
   stored = raw;
   state = next;
+  form = null;
   sheet.close();
   render();
   if (message) toast(message);
@@ -734,21 +771,28 @@ function keyed(node, entry) {
 }
 // Redraw the editor in place. Focus moves to the entry that changed.
 function edit(draft, changed) {
-  if (content.dataset.draft !== draft.id) drawEditor(draft);
+  let read;
+  if (content.dataset.draft !== draft.id) read = drawEditor(draft);
   else {
     const top = sheet.scrollTop;
     reflow(content, () => {
-      drawEditor(draft, true);
+      read = drawEditor(draft);
       sheet.scrollTop = top;
     });
   }
   content.dataset.draft = draft.id;
+  if (form?.draft !== draft) {
+    // Read once so that fields left alone do not count as changes.
+    form = { draft, read };
+    read();
+    form.start = JSON.stringify(draft);
+  } else form.read = read;
   const target =
     changed && content.querySelector(`[data-key="${keys.get(changed)}"]`);
   target?.focus({ preventScroll: true });
   target?.scrollIntoView({ block: "nearest" });
 }
-function drawEditor(draft, again) {
+function drawEditor(draft) {
   modal(draft.rev ? "Edit workout" : "Log workout");
   if (mode === "sample")
     note(
@@ -1029,6 +1073,7 @@ function drawEditor(draft, again) {
     },
     "strong",
   );
+  return read;
 }
 
 function plan(item) {

@@ -208,6 +208,7 @@ with sync_playwright() as pw:
     fits()
     page.screenshot(path=OUT / "next-set.png")
     click("Close")
+    click("Discard changes")
     # Sets to failure: the average drop first, then the lifter's own sets and rest.
     def set_up(load, reps, n):
         for name, value in (("Weight", load), ("Reps", reps), ("Target RIR", 0)):
@@ -240,6 +241,7 @@ with sync_playwright() as pw:
     hint.scroll_into_view_if_needed()
     page.screenshot(path=OUT / "next-failure.png")
     click("Close")
+    click("Discard changes")
     assert not errors, errors
     print("journal passed")
     browser.close()
