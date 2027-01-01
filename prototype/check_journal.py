@@ -148,7 +148,7 @@ with sync_playwright() as pw:
         expect(page.locator(".stage.live")).to_be_visible(timeout=20000)
         start = place.input_value()
         click("Play")
-        expect(place).not_to_have_value(start)
+        expect(place).not_to_have_value(start, timeout=20000)
         click("Primary")
         expect(page.locator(".movement [data-role=secondary].logged")).to_have_count(0)
         click("Pause")

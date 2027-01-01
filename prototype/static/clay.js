@@ -247,7 +247,7 @@ class Studio {
     gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, ib); gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, index, gl.STATIC_DRAW);
     let dark = vao;
     if (shade) { // fewer triangles for casting shadows
-      dark = gl.createVertexArray(); gl.bindVertexArray(dark); gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 3, gl.FLOAT, false, 32, 0);
+      dark = gl.createVertexArray(); gl.bindVertexArray(dark); [[0, 3, 0], [1, 3, 12], [2, 2, 24]].forEach(([i, s, o]) => { gl.enableVertexAttribArray(i); gl.vertexAttribPointer(i, s, gl.FLOAT, false, 32, o); });
       gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, shade, gl.STATIC_DRAW);
     }
     gl.bindVertexArray(null); gl.bindBuffer(gl.ARRAY_BUFFER, null);
@@ -299,7 +299,7 @@ class Studio {
     return (this.targets[key] = o);
   }
   // Draws `passes` more passes of the picture and shows it. Keep `from` at 0 for a new picture.
-  draw(mv, { u, az, elev, zoom = 1, shift = [0, 0], size, role, colours, from = 0, passes = 1, lights = LAYERS }) {
+  draw(mv, { u, az, elev, zoom = 1, shift = [0, 0], size, role, colours, from = 0, passes = 1, lights = LAYERS, rough = false }) {
     const gl = this.gl, m = this.m, P = this.prepare(mv); let p;
     if (!from || this.now !== mv) {
       this.now = mv; pose(m, mv, u, this.data);
@@ -329,7 +329,7 @@ class Studio {
       gl.uniform4fv(p.u.ld, L.flatMap((l) => [...l.d, l.key])); gl.uniform3fv(p.u.le, L.flatMap((l, i) => (sel.includes(i) ? l.e.map((v) => v * jump) : [0, 0, 0]))); gl.uniform2fv(p.u.lp, lv.flatMap((v) => v.px));
       gl.uniform1f(p.u.blur, k || passes > 3 ? 0.006 : 0.016); gl.uniform3fv(p.u.eye, eye); gl.uniform2f(p.u.size, size, size); gl.uniform1f(p.u.fade, 1);
       gl.uniform3fv(p.u.kit, Object.values(KIT).flatMap(hex)); gl.uniform3fv(p.u.clay, CLAY); gl.uniform3fv(p.u.primary, hex(colours[0])); gl.uniform3fv(p.u.second, hex(colours[1])); gl.uniform1f(p.u.floorPass, 0);
-      for (const g of meshes) { gl.bindVertexArray(g.vao); gl.drawElements(gl.TRIANGLES, g.n, gl.UNSIGNED_INT, 0); }
+      for (const g of meshes) { gl.bindVertexArray(rough ? g.dark : g.vao); gl.drawElements(gl.TRIANGLES, rough ? g.darkN : g.n, gl.UNSIGNED_INT, 0); }
       gl.uniform1f(p.u.floorPass, 1); gl.bindVertexArray(this.floor); gl.drawArrays(gl.TRIANGLES, 0, 6);
       gl.bindFramebuffer(gl.READ_FRAMEBUFFER, t.ms); gl.bindFramebuffer(gl.DRAW_FRAMEBUFFER, t.one); gl.blitFramebuffer(0, 0, size, size, 0, 0, size, size, gl.COLOR_BUFFER_BIT, gl.NEAREST);
       gl.bindFramebuffer(gl.FRAMEBUFFER, t.sum); gl.bindVertexArray(this.bare); gl.disable(gl.DEPTH_TEST);

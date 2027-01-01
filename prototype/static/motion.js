@@ -41,7 +41,7 @@ class Show {
   play() {
     if (watching && watching !== this) watching.pause();
     watching = this;
-    this.last = 0;
+    this.last = performance.now();
     this.onstate?.();
     this.run();
   }
@@ -83,7 +83,7 @@ class Show {
     const moving = this.playing || this.held;
     if (this.playing && !this.held) {
       const dt = this.last ? now - this.last : 0;
-      this.at = (this.at + (Math.min(dt, 250) / 1000 / this.move.duration) * this.rate) % 1;
+      this.at = (this.at + (Math.min(dt, this.studio.soft ? 1000 : 250) / 1000 / this.move.duration) * this.rate) % 1;
       // A slower computer gets a smaller picture and fewer lamps.
       if (dt) this.slow += dt > 30 ? 1 : -0.5;
       this.slow = Math.max(this.slow, 0);
@@ -98,7 +98,7 @@ class Show {
       wide = this.canvas.clientWidth * Math.min(devicePixelRatio, 2) || 300;
     const rest = !moving && !soft;
     const size = Math.round(
-      Math.min(wide, rest ? 1200 : soft && !moving ? 360 : sizes[this.level]),
+      Math.min(wide, rest ? 1200 : soft && !moving ? 320 : sizes[this.level]),
     );
     const from = rest ? this.pass : 0;
     if (from && (this.studio.owner !== this || this.size !== size)) {
@@ -117,6 +117,7 @@ class Show {
       colours: PALETTE,
       from,
       passes: 1,
+      rough: soft,
       lights: rest ? 24 : soft && !moving ? 12 : lamps[this.level],
     });
     const { canvas, ctx } = this;
