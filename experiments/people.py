@@ -17,9 +17,9 @@ ROOT = Path(__file__).parents[1]
 number = (int, float)
 
 
-def fetch(folder):
+def fetch(folder, docs="docs/pooled"):
     folder.mkdir(parents=True, exist_ok=True)
-    with (ROOT / "docs/pooled/files.tsv").open() as f:
+    with (ROOT / docs / "files.tsv").open() as f:
         for row in csv.DictReader(f, delimiter="\t"):
             path = folder / row["file"]
             if not path.exists():

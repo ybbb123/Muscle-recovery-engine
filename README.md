@@ -20,7 +20,7 @@ The [personal load baseline](docs/personal/README.md) repeats the last result at
 
 After the first set, Forma expects the last set's reps less your usual drop. On later sets in [five public logs](docs/session/README.md) this missed by 1.22 reps on average, against 2.29 for the first-set rule. The finding is exploratory and needs new lifters to confirm. Models with recovery inputs did not help.
 
-For **presses, squats and knee extensions taken to failure**, Forma uses the [engine fitted to 18 published studies](docs/pooled/README.md#in-the-app). In a first session it applies the average drop seen in studies. After that it blends a rest-aware fatigue model with your usual drop, and shows a range. In tests on real people the blend missed by 1.44 reps, against 1.62 for the usual drop.
+For **presses, squats and knee extensions taken to failure**, Forma uses the [engine fitted to 18 published studies](docs/pooled/README.md#in-the-app). In a first session it applies the average drop seen in studies. After that it blends a rest-aware fatigue model with your usual drop, and shows a range. In tests on real people the blend missed by 1.44 reps, against 1.62 for the usual drop. A [second sweep](docs/wider/README.md) confirmed this on new people doing squats, 1.07 against 1.38.
 
 The [engine plan](docs/engine-plan.md) sets out what comes next.
 

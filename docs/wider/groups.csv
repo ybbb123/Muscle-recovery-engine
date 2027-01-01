@@ -1,0 +1,20 @@
+lab,study,exercise,people,load,rest,repeat,share,engine,share_reps,engine_reps,engine_bias
+kim,kim2022,bench press,16 men,65,60,68.4250,19.6927,2.3716,3.9760,0.4788,1.2756
+kim,kim2022,biceps curl,16 men,65,60,74.5395,25.8072,7.3901,5.3240,1.5246,7.3901
+kim,kim2022,bench press,16 men,65,180,45.2080,3.5243,8.1057,0.7115,1.6365,-8.1057
+kim,kim2022,biceps curl,16 men,65,180,57.4416,8.7093,4.1279,1.7906,0.8487,4.1279
+franz,franz2025,biceps curl,10 men,75,60,65.2174,21.4348,3.5102,2.4650,0.4037,2.1461
+franz,franz2024,knee extension,10 men,75,60,37.2024,6.5802,9.9701,0.7370,1.1167,-9.9701
+franz,franz2024,knee extension,10 men,30,60,46.1092,5.1149,2.4086,1.4680,0.6913,-1.0633
+oxygen,oxygen2024,bench press,44 men,75,120,59.1418,10.4095,2.2623,1.3949,0.3031,0.0090
+oxygen,oxygen2024,bench press,17 women,75,120,50,1.3420,9.1328,0.1798,1.2238,-9.1328
+loadvelocity,loadvelocity2026,squat,28 men,70,120,56.2044,7.4721,16.1542,1.0237,2.2131,16.1542
+backgrounds,backgrounds2014,half squat,8 runners,80,120,2.7778,41.0048,33.3209,4.9206,3.9985,-33.3209
+backgrounds,backgrounds2014,half squat,11 mixed athletes,80,120,16.6667,27.1159,19.4320,2.7116,1.9432,-19.4320
+backgrounds,backgrounds2014,half squat,7 strength athletes,80,120,26.6667,17.1159,9.4320,1.7116,0.9432,-9.4320
+tempo,tempocurl2021,biceps curl,group of 20 mixed,60,120,15.1408,23.1804,34.0804,3.2916,4.8394,-34.0804
+tempo,temposquat2025,squat,group of 18 mixed,60,120,16.5517,21.7696,14.5001,3.1566,2.1025,-14.5001
+calf,calf2020,calf raise,9 men,30,30,42.8942,3.2336,19.0718,0.8320,4.9072,-19.0718
+katowice,grip2019,bench press (close grip),20 women,70,180,32.3661,16.3662,20.9477,1.8330,2.3461,-20.9477
+katowice,grip2019,bench press (wide grip),20 women,70,180,33.4646,15.2677,19.8492,1.9390,2.5208,-19.8492
+katowice,cadence2018,bench press,42 men,70,180,32.1429,16.5894,21.1709,1.1613,1.4820,-21.1709

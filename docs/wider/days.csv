@@ -1,0 +1,12 @@
+study,source,kind,people,exercise,measure,before,after,after_hours,h24,h48,h72
+limerick2018,PMC6206044,usual,11 men,squat 5x5 at 80%,concentric MVC,167,145,4,153,163,168
+limerick2018,PMC6206044,usual,11 men,squat 5x5 at 80%,isometric MVC,276,246,4,256,268,276
+limerick2018,PMC6206044,usual,8 women,squat 5x5 at 80%,concentric MVC,104,87,4,75,74,86
+limerick2018,PMC6206044,usual,8 women,squat 5x5 at 80%,isometric MVC,177,147,4,139,142,151
+capsaicin2023,PMC10433207,usual,25 men,squat 3x8 at 70%,speed at 60% load,0.91,0.77,0,0.89,,
+refalo2023,PMC9908800,usual,12 men and 12 women,bench 6 sets to failure,speed at fixed load,100,75,0.07,97,,
+lincoln2019,PMC6724581,usual,10 men,whole body 4x8 at 75%,extension torque,193,,,173,173,
+cherry2021,PMC8204440,usual,13 men,squat 6x10 at 80%,jump power,3841,,,3897,3856,
+damage2019,PMC6628445,damaging,9 young trained men,squat 10x10 at 60%,power at 80% load,1295.3,,,1207.5,,1275.9
+damage2019,PMC6628445,damaging,9 middle-aged trained men,squat 10x10 at 60%,power at 80% load,977.1,,,869.8,,964.9
+damage2019,PMC6628445,damaging,9 middle-aged untrained men,squat 10x10 at 60%,power at 80% load,886.0,,,746.7,,735.1
