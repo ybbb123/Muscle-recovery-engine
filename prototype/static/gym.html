@@ -14,6 +14,7 @@
     />
     <link rel="stylesheet" href="/gym.css" />
     <link rel="stylesheet" href="/studio.css" />
+    <link rel="stylesheet" href="/sources.css" />
     <link rel="stylesheet" href="/feedback.css" />
   </head>
   <body>
@@ -27,6 +28,7 @@
           <a href="#journal" data-icon="log">Training log</a>
           <a href="#exercises" data-icon="bar">Exercises</a>
           <a href="#model" data-icon="pulse">Model</a>
+          <a href="#sources" data-icon="paper">Sources</a>
         </nav>
         <div class="account">
           <button
@@ -261,6 +263,28 @@
             The demo uses scripted outcomes. Real workout data stays in this
             browser. The model has no clinical validation.
           </p>
+        </section>
+      </div>
+      <div id="sources" class="page" hidden>
+        <section>
+          <p class="sourceIntro">
+            Every study, dataset and project behind Forma. “In the engine” means
+            the fatigue model is built on it or fitted to it. “Used in tests”
+            means we checked forecasts against it.
+          </p>
+          <div class="filters">
+            <input
+              id="sourceSearch"
+              type="search"
+              placeholder="Search titles, authors or notes"
+              aria-label="Search sources"
+            /><select id="sourceTopic" aria-label="Filter by topic">
+              <option value="">All topics</option></select
+            ><select id="sourceUse" aria-label="Filter by use">
+              <option value="">Any use</option></select
+            ><span id="sourceCount" role="status"></span>
+          </div>
+          <div id="sourceList"></div>
         </section>
       </div>
       <footer class="line">

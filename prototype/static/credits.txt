@@ -45,3 +45,6 @@ Macgregor & Hunter 2018 https://doi.org/10.1371/journal.pone.0195051.s001
 Wellauer et al. 2025 https://doi.org/10.1371/journal.pone.0322416.s007
 Original sources CC BY 4.0 https://creativecommons.org/licenses/by/4.0/
 Selected times, normalised to baseline, modelled, resampled and summarised.
+
+paper-*.webp · First pages of open papers, resized and otherwise unchanged
+Authors, links and licences (CC BY or CC BY-SA) are beside each paper on the Sources page. No endorsement implied.

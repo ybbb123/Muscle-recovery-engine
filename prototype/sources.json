@@ -1,0 +1,1197 @@
+[
+  {
+    "id": "pmid:16686570",
+    "topic": "sets",
+    "use": "fit",
+    "note": "Bench press at 50% and 80% of max with 1, 2 or 3 minutes of rest. 16 men."
+  },
+  {
+    "id": "pmid:16686571",
+    "topic": "sets",
+    "use": "fit",
+    "note": "Squat and bench press with 30 seconds, 1 or 2 minutes of rest. 15 people."
+  },
+  {
+    "id": "pmid:24501549",
+    "topic": "sets",
+    "use": "fit",
+    "note": "Squat with 1, 2 or 5 minutes of rest. 20 people."
+  },
+  {
+    "id": "pmid:24149526",
+    "topic": "sets",
+    "use": "fit",
+    "note": "Leg press and bench press with 2 or 5 minutes of rest. 14 people."
+  },
+  {
+    "id": "pmid:24150002",
+    "topic": "sets",
+    "use": "fit",
+    "note": "Bench press with 1 or 3 minutes of rest. 12 people."
+  },
+  {
+    "id": "pmid:24149737",
+    "topic": "sets",
+    "use": "fit",
+    "note": "Leg press with 1 or 3 minutes of rest. 17 people."
+  },
+  {
+    "id": "pmid:25031684",
+    "topic": "sets",
+    "use": "fit",
+    "note": "Bench press with 3 minutes of rest. 12 people."
+  },
+  {
+    "id": "pmid:28959158",
+    "topic": "sets",
+    "use": "fit",
+    "note": "Leg extension with 3 minutes of rest."
+  },
+  {
+    "id": "pmid:32276452",
+    "topic": "sets",
+    "use": "fit",
+    "note": "Bench press with 4 minutes of rest. 12 people."
+  },
+  {
+    "id": "pmid:34290302",
+    "topic": "sets",
+    "use": "fit",
+    "note": "Bench press with 5 minutes of rest. 18 people."
+  },
+  {
+    "id": "pmid:34937975",
+    "topic": "sets",
+    "use": "fit",
+    "note": "Bench press with 3 minutes of rest. 14 people."
+  },
+  {
+    "id": "pmid:39000562",
+    "topic": "sets",
+    "use": "fit",
+    "note": "Bench press and leg press with 3 minutes of rest. 11 people."
+  },
+  {
+    "id": "pmid:35741372",
+    "topic": "sets",
+    "use": "fit",
+    "note": "Bench press with 2 minutes of rest. 30 people."
+  },
+  {
+    "id": "pmid:36834246",
+    "topic": "sets",
+    "use": "fit",
+    "note": "Squat with 3 minutes of rest. 13 people."
+  },
+  {
+    "id": "PMC11235847",
+    "topic": "sets",
+    "use": "fit",
+    "note": "Squat with 2 minutes of rest. 29 wrestlers."
+  },
+  {
+    "id": "pmid:39420894",
+    "topic": "sets",
+    "use": "fit",
+    "note": "Bench press and leg press with 2 minutes of rest. 10 people."
+  },
+  {
+    "id": "pmid:38689577",
+    "topic": "sets",
+    "use": "fit",
+    "note": "Bench press with 2 minutes of rest. 10 people."
+  },
+  {
+    "id": "pmid:41441411",
+    "topic": "sets",
+    "use": "fit",
+    "note": "Knee extension and chest press with 1 minute of rest. 12 people."
+  },
+  {
+    "id": "pmid:41893585",
+    "topic": "sets",
+    "use": "test",
+    "note": "Set-by-set reps for 18 real people over three sessions. Tests next-set forecasts."
+  },
+  {
+    "id": "pmid:37023019",
+    "topic": "sets",
+    "use": "test",
+    "note": "Bench press reps for each person, 5 minutes of rest. Tests next-set forecasts.",
+    "data": [
+      "Study data",
+      "https://pmc-oa-opendata.s3.amazonaws.com/PMC10079082.1/pone.0280231.s001.xlsx"
+    ]
+  },
+  {
+    "id": "pmid:32587525",
+    "topic": "sets",
+    "use": "test",
+    "note": "Bench press reps for 12 people without cuffs, 5 minutes of rest. Tests next-set forecasts.",
+    "data": [
+      "Study data",
+      "https://ndownloader.figshare.com/files/23044196"
+    ]
+  },
+  {
+    "id": "pmid:35511896",
+    "topic": "sets",
+    "use": "test",
+    "note": "The same sets repeated on different days. Shows how close any forecast can get.",
+    "data": [
+      "Study data",
+      "https://pmc-oa-opendata.s3.amazonaws.com/PMC9070879.1/pone.0268074.s002.xlsx"
+    ]
+  },
+  {
+    "id": "pmid:15574093",
+    "topic": "sets",
+    "use": "out",
+    "note": "Bench press rest study. Left out because its reps appear only in a figure."
+  },
+  {
+    "id": "pmid:35096249",
+    "topic": "sets",
+    "use": "out",
+    "note": "Rest study on upper and lower body lifts. Left out because its reps appear only in a figure."
+  },
+  {
+    "id": "pmid:29541107",
+    "topic": "sets",
+    "use": "out",
+    "note": "Left out because each set was paired with another exercise."
+  },
+  {
+    "id": "pmid:41527566",
+    "topic": "days",
+    "use": "test",
+    "note": "Strength at 24 and 48 hours after usual training. 42 people.",
+    "data": [
+      "Study data",
+      "https://pmc-oa-opendata.s3.amazonaws.com/PMC12790778.1/peerj-14-20542-s001.xlsx"
+    ]
+  },
+  {
+    "id": "pmid:33062443",
+    "topic": "days",
+    "use": "test",
+    "note": "Performance at 24 and 48 hours after usual training. 16 people.",
+    "data": [
+      "Study data",
+      "https://pmc-oa-opendata.s3.amazonaws.com/PMC7532781.1/peerj-08-10044-s001.xlsx"
+    ]
+  },
+  {
+    "id": "pmid:35930559",
+    "topic": "days",
+    "use": "test",
+    "note": "Strength at 24 hours after usual training. 37 people.",
+    "data": [
+      "Study data",
+      "https://zenodo.org/api/records/6801211/files/Acute_VBRT__results_Walker_et_al_05072022.xlsx/content"
+    ]
+  },
+  {
+    "id": "pmid:32514278",
+    "topic": "days",
+    "use": "test",
+    "note": "Strength at 24, 48 and 72 hours after damaging exercise. 24 people.",
+    "data": [
+      "Study data",
+      "https://pmc-oa-opendata.s3.amazonaws.com/PMC7265069.1/mmc1.xlsx"
+    ]
+  },
+  {
+    "id": "pmid:27069791",
+    "topic": "days",
+    "use": "test",
+    "note": "Strength at 24, 48 and 72 hours after damaging exercise. 10 people.",
+    "data": [
+      "Study data",
+      "https://pmc-oa-opendata.s3.amazonaws.com/PMC4824899.1/peerj-04-1841-s001.xlsx"
+    ]
+  },
+  {
+    "id": "pmid:29216288",
+    "topic": "days",
+    "use": "test",
+    "note": "Elbow strength for 9 people up to a week after damaging exercise, done twice.",
+    "data": [
+      "Study data",
+      "https://doi.org/10.1371/journal.pone.0189323.s002"
+    ]
+  },
+  {
+    "id": "pmid:29630622",
+    "topic": "days",
+    "use": "test",
+    "note": "Knee strength for 14 men after damaging exercise. Also used for the study check on the Model page.",
+    "data": [
+      "Study data",
+      "https://doi.org/10.1371/journal.pone.0195051.s001"
+    ]
+  },
+  {
+    "id": "pmid:40333546",
+    "topic": "days",
+    "use": "test",
+    "note": "Knee strength for 30 women after drop jumps. Also used for the study check on the Model page.",
+    "data": [
+      "Study data",
+      "https://doi.org/10.1371/journal.pone.0322416.s007"
+    ]
+  },
+  {
+    "id": "pmid:41818607",
+    "topic": "days",
+    "use": "read",
+    "note": "44 trained men did four sets to failure every 48 hours. First-set reps were down 7% on bench and 15% on squat by the second session."
+  },
+  {
+    "id": "pmid:30836680",
+    "topic": "days",
+    "use": "read",
+    "note": "Squat speed at 6, 24 and 48 hours after stopping sets at different points. 17 men."
+  },
+  {
+    "id": "pmid:31635206",
+    "topic": "days",
+    "use": "read",
+    "note": "Squat and bench speed at 24 and 48 hours after training to failure. 10 trained men."
+  },
+  {
+    "id": "pmid:37398959",
+    "topic": "days",
+    "use": "read",
+    "note": "Leg strength for four days after unfamiliar exercise. 14 people."
+  },
+  {
+    "id": "pmid:28965198",
+    "topic": "days",
+    "use": "read",
+    "note": "Recovery up to 72 hours after training to failure or stopping short. 10 trained men."
+  },
+  {
+    "id": "pmid:30036284",
+    "topic": "days",
+    "use": "read",
+    "note": "How the set and rep scheme changes recovery time."
+  },
+  {
+    "id": "pmid:28595855",
+    "topic": "days",
+    "use": "read",
+    "note": "Peak strength and total work recover at different speeds after bench press. 26 trained men."
+  },
+  {
+    "id": "pmid:37864292",
+    "topic": "days",
+    "use": "read",
+    "note": "75, 150 or 300 lowering reps. Strength loss was similar for the two higher amounts. 10 men."
+  },
+  {
+    "id": "pmid:38450425",
+    "topic": "days",
+    "use": "read",
+    "note": "Recovery after knee holds at two joint angles."
+  },
+  {
+    "id": "pmid:37217609",
+    "topic": "days",
+    "use": "read",
+    "note": "13 older adults did the same lowering exercise twice, 14 days apart."
+  },
+  {
+    "id": "pmid:37395837",
+    "topic": "days",
+    "use": "read",
+    "note": "Review of 27 articles on recovery in adults aged 65 and over."
+  },
+  {
+    "id": "pmid:38689583",
+    "topic": "days",
+    "use": "read",
+    "note": "Review of 24 articles on recovery when planning weekly training."
+  },
+  {
+    "id": "pmid:17194226",
+    "topic": "days",
+    "use": "read",
+    "note": "Ten trained men repeated rep tests after 48 to 120 hours. Recovery of single muscle groups was hard to repeat."
+  },
+  {
+    "id": "pmid:43016582",
+    "topic": "days",
+    "use": "read",
+    "note": "Review of 35 studies on how a first hard session protects against the next one."
+  },
+  {
+    "id": "pmid:42632893",
+    "topic": "effort",
+    "use": "test",
+    "note": "Reps in reserve and sets to failure for 29 younger and older adults over six sessions.",
+    "data": [
+      "Study data",
+      "https://zenodo.org/api/records/18506148/files/data_RIR-older-adults.xlsx/content"
+    ]
+  },
+  {
+    "id": "pmid:36752989",
+    "topic": "effort",
+    "use": "read",
+    "note": "24 trained adults. Lifting speed fell 25% after training to failure and 8% when stopping three reps short, four minutes later."
+  },
+  {
+    "id": "pmid:34542869",
+    "topic": "effort",
+    "use": "read",
+    "note": "Review of 12 groups of studies. People had about one more rep left than they thought."
+  },
+  {
+    "id": "pmid:35247203",
+    "topic": "effort",
+    "use": "read",
+    "note": "How studies should measure and report closeness to failure."
+  },
+  {
+    "id": "pmid:38563729",
+    "topic": "effort",
+    "use": "read",
+    "note": "Review of how well reps-in-reserve scales work."
+  },
+  {
+    "id": "pmid:37792272",
+    "topic": "effort",
+    "use": "read",
+    "note": "How many reps people can do at each percentage of their max, by lift."
+  },
+  {
+    "id": "pmid:35703009",
+    "topic": "effort",
+    "use": "read",
+    "note": "Ways to model load against reps to failure for one person."
+  },
+  {
+    "id": "pmid:38393985",
+    "topic": "effort",
+    "use": "read",
+    "note": "Eight weeks of leg training to failure or with reps in reserve gave similar muscle growth."
+  },
+  {
+    "id": "pmid:39960821",
+    "topic": "effort",
+    "use": "read",
+    "note": "How hard training feels at different distances from failure."
+  },
+  {
+    "id": "pmid:40644670",
+    "topic": "effort",
+    "use": "read",
+    "note": "Review of 51 articles on failure, load and volume in speed-based training."
+  },
+  {
+    "id": "pmid:38838220",
+    "topic": "effort",
+    "use": "read",
+    "note": "Links loss of lifting speed to the share of possible reps completed."
+  },
+  {
+    "id": "pmid:37436724",
+    "topic": "effort",
+    "use": "read",
+    "note": "Nine trained men predicted their remaining reps over six weeks of bench press."
+  },
+  {
+    "id": "pmid:38418370",
+    "topic": "effort",
+    "use": "out",
+    "note": "Reps in reserve against lifting speed. Its data covers two days per person, too few for our tests."
+  },
+  {
+    "id": "pmid:33337690",
+    "topic": "effort",
+    "use": "out",
+    "note": "The journal retracted this study of reps in reserve on four lifts. Do not rely on it."
+  },
+  {
+    "id": "pmid:35834532",
+    "topic": "damage",
+    "use": "read",
+    "note": "Compares indirect signs of muscle damage after leg exercise."
+  },
+  {
+    "id": "pmid:32672048",
+    "topic": "damage",
+    "use": "read",
+    "note": "Review of what happens inside a muscle after damaging exercise."
+  },
+  {
+    "id": "pmid:31130877",
+    "topic": "damage",
+    "use": "read",
+    "note": "Review of the risks and benefits of lowering (eccentric) exercise."
+  },
+  {
+    "id": "pmid:27601784",
+    "topic": "damage",
+    "use": "read",
+    "note": "Large against small ranges of motion in elbow lowering exercise."
+  },
+  {
+    "id": "pmid:29282529",
+    "topic": "damage",
+    "use": "read",
+    "note": "Review questioning whether muscle damage is needed for growth."
+  },
+  {
+    "id": "pmid:38294822",
+    "topic": "damage",
+    "use": "read",
+    "note": "Common damage markers go with different gene activity."
+  },
+  {
+    "id": "pmid:37204619",
+    "topic": "damage",
+    "use": "read",
+    "note": "Review of blood tests for managing athletes’ workload."
+  },
+  {
+    "id": "pmid:40520657",
+    "topic": "damage",
+    "use": "read",
+    "note": "Review of why creatine kinase readings vary so much after exercise."
+  },
+  {
+    "id": "pmid:38671049",
+    "topic": "damage",
+    "use": "read",
+    "note": "Lowering exercise once or twice a week in older adults."
+  },
+  {
+    "id": "pmid:39172298",
+    "topic": "damage",
+    "use": "read",
+    "note": "What older adults lose after they stop training."
+  },
+  {
+    "id": "pmid:32017951",
+    "topic": "damage",
+    "use": "read",
+    "note": "Training, stopping and retraining in older men. Read it with its correction, listed next."
+  },
+  {
+    "id": "pmid:32147251",
+    "topic": "damage",
+    "use": "read",
+    "note": "Correction to the study above."
+  },
+  {
+    "id": "doi:10.1186/s13102-026-02218-2",
+    "topic": "food",
+    "use": "read",
+    "note": "Review of 15 sleep experiments on performance and recovery.",
+    "title": "Effects of sleep manipulation on athletic performance, cognitive function, and recovery: a systematic review of experimental studies",
+    "by": "Choudhary et al.",
+    "year": 2026,
+    "where": "BMC Sports Science, Medicine and Rehabilitation",
+    "url": "https://doi.org/10.1186/s13102-026-02218-2",
+    "licence": "CC BY"
+  },
+  {
+    "id": "pmid:36513777",
+    "topic": "food",
+    "use": "read",
+    "note": "Review of 29 studies on protein and recovery from lifting."
+  },
+  {
+    "id": "pmid:33507402",
+    "topic": "food",
+    "use": "read",
+    "note": "Review of 29 trials on carbohydrate, protein and refilling muscle glycogen."
+  },
+  {
+    "id": "pmid:29960732",
+    "topic": "models",
+    "use": "fit",
+    "note": "The fatigue and rest model the engine is based on, known as 3CC-r."
+  },
+  {
+    "id": "arxiv:2603.17495",
+    "topic": "models",
+    "use": "read",
+    "note": "Predicts one-rep max from 303,494 near-failure sets. Preprint, not peer reviewed.",
+    "title": "A Weight-Dependent 1RM Prediction Equation Optimized on 303,494 Near-Failure Sets Across 388 Exercises",
+    "by": "Marzagao",
+    "year": 2026,
+    "where": "arXiv",
+    "url": "https://arxiv.org/abs/2603.17495"
+  },
+  {
+    "id": "arxiv:2108.04510",
+    "topic": "models",
+    "use": "read",
+    "note": "Models how work capacity refills during rest. Evidence is from cycling.",
+    "title": "A hydraulic model outperforms work-balance models for predicting recovery kinetics from intermittent exercise",
+    "by": "Weigend, Clarke, Obst & Siegler",
+    "year": 2021,
+    "where": "arXiv",
+    "url": "https://arxiv.org/abs/2108.04510"
+  },
+  {
+    "id": "pmid:23728131",
+    "topic": "models",
+    "use": "read",
+    "note": "Tutorial on fitness and fatigue models. A correction was published later."
+  },
+  {
+    "id": "doi:10.1080/24748668.2023.2268480",
+    "topic": "models",
+    "use": "read",
+    "note": "A version of the fitness and fatigue model that carries uncertainty.",
+    "title": "Bayesian inference of the impulse-response model of athlete training and performance",
+    "by": "Peng, Brodie, Swartz & Clarke",
+    "year": 2023,
+    "where": "International Journal of Performance Analysis in Sport",
+    "url": "https://doi.org/10.1080/24748668.2023.2268480"
+  },
+  {
+    "id": "pmid:33691278",
+    "topic": "models",
+    "use": "read",
+    "note": "Shows that model results depend on how training load is counted. Cycling."
+  },
+  {
+    "id": "pmid:30182186",
+    "topic": "models",
+    "use": "read",
+    "note": "Models strength over time during holds."
+  },
+  {
+    "id": "doi:10.1007/s12283-020-00337-8",
+    "topic": "models",
+    "use": "read",
+    "note": "Uses a fatigue model to plan training with holds.",
+    "title": "A mathematical model-based approach to optimize loading schemes of isometric resistance training sessions",
+    "by": "Herold & Sommer",
+    "year": 2020,
+    "where": "Sports Engineering",
+    "url": "https://doi.org/10.1007/s12283-020-00337-8",
+    "licence": "CC BY"
+  },
+  {
+    "id": "arxiv:1804.06788",
+    "topic": "models",
+    "use": "read",
+    "note": "A method for checking that a statistical model is fitted correctly.",
+    "title": "Validating Bayesian Inference Algorithms with Simulation-Based Calibration",
+    "by": "Talts et al.",
+    "year": 2018,
+    "where": "arXiv",
+    "url": "https://arxiv.org/abs/1804.06788"
+  },
+  {
+    "id": "pmid:25474098",
+    "topic": "models",
+    "use": "read",
+    "note": "Good practice for checking movement simulations."
+  },
+  {
+    "id": "pmid:32990635",
+    "topic": "models",
+    "use": "read",
+    "note": "Review of 17 health app studies. Used to plan for people dropping out of a future study."
+  },
+  {
+    "id": "pmid:33049982",
+    "topic": "moves",
+    "use": "read",
+    "note": "Muscle activity at five bench angles. 30 trained adults."
+  },
+  {
+    "id": "pmid:28170449",
+    "topic": "moves",
+    "use": "read",
+    "note": "Review of muscle activity in the bench press."
+  },
+  {
+    "id": "pmid:21225489",
+    "topic": "moves",
+    "use": "read",
+    "note": "Compares three chest presses. 12 trained men."
+  },
+  {
+    "id": "pmid:38974522",
+    "topic": "moves",
+    "use": "read",
+    "note": "How bench press technique changes the load on the shoulder."
+  },
+  {
+    "id": "pmid:18691376",
+    "topic": "moves",
+    "use": "read",
+    "note": "Leverage of the muscles that cross the shoulder."
+  },
+  {
+    "id": "pmid:7775488",
+    "topic": "moves",
+    "use": "read",
+    "note": "Leverage of the elbow muscles as the arm moves."
+  },
+  {
+    "id": "pmid:22797000",
+    "topic": "moves",
+    "use": "read",
+    "note": "How squat depth and load change muscular effort."
+  },
+  {
+    "id": "pmid:10912892",
+    "topic": "moves",
+    "use": "read",
+    "note": "Mechanics of sumo and conventional deadlifts."
+  },
+  {
+    "id": "pmid:21068680",
+    "topic": "moves",
+    "use": "read",
+    "note": "Muscle activity in pull-ups and chin-ups."
+  },
+  {
+    "id": "pmid:29354060",
+    "topic": "moves",
+    "use": "read",
+    "note": "Why muscle activity readings are easy to misread."
+  },
+  {
+    "id": "pmid:36564140",
+    "topic": "moves",
+    "use": "read",
+    "note": "How skin movement distorts motion capture."
+  },
+  {
+    "id": "pmid:37856442",
+    "topic": "moves",
+    "use": "read",
+    "note": "Measures movement from phone videos."
+  },
+  {
+    "id": "pmid:42457734",
+    "topic": "moves",
+    "use": "read",
+    "note": "Motion capture of walking and basic exercises.",
+    "data": [
+      "Dataset",
+      "https://zenodo.org/records/18399031"
+    ]
+  },
+  {
+    "id": "osf:g3vbe",
+    "topic": "data",
+    "use": "test",
+    "note": "Leg press twice a week, with reps in reserve. Tests first-set forecasts.",
+    "title": "The Effect of Resistance Training Volume on Individual-Level Skeletal Muscle Adaptations",
+    "by": "Robinson et al.",
+    "url": "https://doi.org/10.1101/2025.07.24.666533",
+    "year": 2025,
+    "licence": "CC BY",
+    "where": "bioRxiv preprint",
+    "data": [
+      "Data project",
+      "https://osf.io/g3vbe/"
+    ]
+  },
+  {
+    "id": "osf:jn6ay",
+    "topic": "data",
+    "use": "test",
+    "note": "Supervised machine training in the Netherlands. 298,355 forecasts tested on set duration.",
+    "title": "fit20 long-term training records",
+    "by": "Steele et al.",
+    "url": "https://osf.io/jn6ay/",
+    "licence": "CC BY",
+    "where": "Open Science Framework",
+    "data": [
+      "Published paper",
+      "https://pubmed.ncbi.nlm.nih.gov/35591809/"
+    ]
+  },
+  {
+    "id": "osf:5wprn",
+    "topic": "data",
+    "use": "test",
+    "note": "Arm curls for 34 trained people over ten weeks. Tests first-set forecasts.",
+    "title": "The Effect Of Set Volume Autoregulation On Hypertrophy And Exploratory Relationships With Subjective Feedback Metrics",
+    "by": "Remmert et al.",
+    "url": "https://doi.org/10.51224/SportRxiv.1108",
+    "year": 2026,
+    "licence": "CC BY",
+    "where": "SportRxiv preprint",
+    "data": [
+      "Data project",
+      "https://osf.io/5wprn/"
+    ]
+  },
+  {
+    "id": "osf:7bkcp",
+    "topic": "data",
+    "use": "test",
+    "note": "Nine trained men. Tests first-set forecasts.",
+    "title": "Six weeks of bench press data",
+    "by": "Remmert et al.",
+    "url": "https://osf.io/7bkcp/",
+    "where": "Open Science Framework"
+  },
+  {
+    "id": "osf:ac37g",
+    "topic": "data",
+    "use": "test",
+    "note": "Trained men at 80% of max for eight weeks. We could not find a matching paper.",
+    "title": "Training three or six days a week at a fixed load",
+    "by": "Open Science Framework project",
+    "url": "https://osf.io/ac37g/"
+  },
+  {
+    "id": "osf:3c7bz",
+    "topic": "data",
+    "use": "test",
+    "note": "29 people over 25 visits. Tests forecasts when the load changes.",
+    "title": "Investigating the Effect of the Tonal Drop Set Mode On Elbow Flexor Hypertrophy",
+    "by": "Hinson et al.",
+    "url": "https://doi.org/10.51224/SRXIV.659",
+    "year": 2025,
+    "licence": "CC BY",
+    "where": "SportRxiv preprint",
+    "data": [
+      "Data project",
+      "https://osf.io/3c7bz/"
+    ]
+  },
+  {
+    "id": "doi:10.51224/SRXIV.485",
+    "topic": "data",
+    "use": "test",
+    "note": "Supervised training at several gyms. 275 people tested the day-gap rule.",
+    "title": "The effects of lengthened-partial range of motion resistance training of the limbs on arm and thigh muscle cross-sectional area",
+    "by": "Gschneidner, Carlson, Steele & Fisher",
+    "url": "https://doi.org/10.51224/SRXIV.485",
+    "year": 2024,
+    "where": "SportRxiv preprint",
+    "data": [
+      "Data and code",
+      "https://github.com/jamessteeleii/lenthened_partial_trial"
+    ]
+  },
+  {
+    "id": "zenodo:24657882",
+    "topic": "data",
+    "use": "read",
+    "note": "193 study averages for strength, jumps and soreness up to 72 hours. Not used to fit the engine.",
+    "title": "Time Course of Fatigue and Recovery Following High-Intensity Intermittent Exercise: data and code",
+    "by": "Liu",
+    "url": "https://zenodo.org/records/24657882",
+    "year": 2026,
+    "licence": "CC BY",
+    "where": "Zenodo"
+  },
+  {
+    "id": "zenodo:15556672",
+    "topic": "data",
+    "use": "out",
+    "note": "Postmenopausal women. Checked and not used.",
+    "title": "Velocity loss and completed reps in leg press and bench press",
+    "by": "Iglesias-Soler & Rial-Vázquez",
+    "url": "https://zenodo.org/records/15556672",
+    "year": 2024,
+    "licence": "CC BY",
+    "where": "Zenodo"
+  },
+  {
+    "id": "zenodo:7437230",
+    "topic": "data",
+    "use": "out",
+    "note": "12 men doing flywheel squats. The files need approval, so we have not used them.",
+    "title": "PERSIST: perceived exertion during resistance training",
+    "by": "Albert et al.",
+    "url": "https://zenodo.org/records/7437230",
+    "year": 2022,
+    "where": "Zenodo"
+  },
+  {
+    "id": "osf:34d92",
+    "topic": "data",
+    "use": "out",
+    "note": "No stated licence for the files, so we have not used them.",
+    "title": "Eight-week reps-in-reserve trial data",
+    "by": "Refalo et al.",
+    "url": "https://osf.io/34d92/",
+    "where": "Open Science Framework"
+  },
+  {
+    "id": "mendeley:tcxsp69jbd",
+    "topic": "data",
+    "use": "out",
+    "note": "Long-term changes only, with no recovery times.",
+    "title": "Training, stopping and retraining in older men",
+    "by": "Thomis",
+    "url": "https://data.mendeley.com/datasets/tcxsp69jbd/1",
+    "year": 2020
+  },
+  {
+    "id": "mendeley:s677jds6t2",
+    "topic": "data",
+    "use": "out",
+    "note": "Long-term changes only, with no recovery times.",
+    "title": "Human muscle training, stopping and retraining",
+    "by": "Psilander et al.",
+    "url": "https://data.mendeley.com/datasets/s677jds6t2/1",
+    "year": 2019,
+    "licence": "CC BY"
+  },
+  {
+    "id": "pmid:41917002",
+    "topic": "data",
+    "use": "out",
+    "note": "Fitness tests for 128 adults, each measured once. Not about recovery."
+  },
+  {
+    "id": "northampton:training",
+    "topic": "data",
+    "use": "out",
+    "note": "12 weeks of training in older adults. Long-term changes only.",
+    "title": "Once against twice weekly eccentric training",
+    "by": "University of Northampton",
+    "url": "https://pure.northampton.ac.uk/en/datasets/dataset-for-a-comparison-of-once-vs-twice-weekly-eccentric-resist/"
+  },
+  {
+    "id": "northampton:detraining",
+    "topic": "data",
+    "use": "out",
+    "note": "Follow-up of 21 older adults. Long-term changes only.",
+    "title": "Effects of stopping training",
+    "by": "University of Northampton",
+    "url": "https://pure.northampton.ac.uk/en/datasets/effects-of-detraining-on-neuromuscular-function-and-structural-ad/"
+  },
+  {
+    "id": "openpowerlifting",
+    "topic": "data",
+    "use": "out",
+    "note": "Competition results with no training history in between.",
+    "title": "OpenPowerlifting",
+    "by": "OpenPowerlifting",
+    "url": "https://openpowerlifting.gitlab.io/opl-csv/bulk-csv.html"
+  },
+  {
+    "id": "hardy",
+    "topic": "data",
+    "use": "out",
+    "note": "Summary numbers only, so single lifters cannot be tested.",
+    "title": "Strength progression, 5.8 million sets",
+    "by": "Hardy",
+    "url": "https://www.kaggle.com/datasets/endrikend/strength-progression-5-8m-sets-10407-lifters",
+    "where": "Kaggle"
+  },
+  {
+    "id": "kaggle:aridoge13",
+    "topic": "logs",
+    "use": "test",
+    "note": "Single sets to failure. Tests first-set forecasts.",
+    "title": "High Intensity Strength Training Dataset",
+    "by": "Aritra Mukherjee",
+    "url": "https://www.kaggle.com/datasets/aridoge13/high-intensity-strength-training-data",
+    "licence": "CC BY",
+    "where": "Kaggle"
+  },
+  {
+    "id": "kaggle:jg7f",
+    "topic": "logs",
+    "use": "test",
+    "note": "The publisher shifted its dates.",
+    "title": "Fitness App Dataset",
+    "by": "Anirban Sikdar",
+    "url": "https://www.kaggle.com/datasets/jg7fujhfydhgc/fitness-app-dataset",
+    "licence": "CC0",
+    "where": "Kaggle"
+  },
+  {
+    "id": "kaggle:tejaswini",
+    "topic": "logs",
+    "use": "test",
+    "note": "100 weeks of workouts.",
+    "title": "Hevy App Workout Dataset",
+    "by": "TejaswiniMukesh",
+    "url": "https://www.kaggle.com/datasets/tejaswinimukesh/hevy-app-workout-dataset-from-dumbbells-to-data",
+    "licence": "CC0",
+    "where": "Kaggle"
+  },
+  {
+    "id": "kaggle:varlopecar",
+    "topic": "logs",
+    "use": "test",
+    "note": "4,512 logged rows with no effort ratings.",
+    "title": "All Time Hevy Workouts",
+    "by": "varlopecar",
+    "url": "https://www.kaggle.com/datasets/varlopecar/all-time-hevy-workouts-23052025",
+    "where": "Kaggle"
+  },
+  {
+    "id": "kaggle:joep89",
+    "topic": "logs",
+    "use": "test",
+    "note": "9,932 logged rows with no effort ratings.",
+    "title": "Weightlifting, 721 workouts",
+    "by": "joep89",
+    "url": "https://www.kaggle.com/datasets/joep89/weightlifting",
+    "where": "Kaggle"
+  },
+  {
+    "id": "kaggle:jollychappies",
+    "topic": "logs",
+    "use": "test",
+    "note": "3,767 rated sets, mostly near failure.",
+    "title": "Weight training",
+    "by": "jollychappies",
+    "url": "https://www.kaggle.com/datasets/jollychappies/weight-training",
+    "licence": "Apache 2.0",
+    "where": "Kaggle"
+  },
+  {
+    "id": "github:sheehanr",
+    "topic": "logs",
+    "use": "test",
+    "note": "2,004 rated sets.",
+    "title": "Fitness Data Visualizer",
+    "by": "sheehanr",
+    "url": "https://github.com/sheehanr/fitness-data-visualizer",
+    "licence": "MIT",
+    "where": "GitHub"
+  },
+  {
+    "id": "github:winston",
+    "topic": "logs",
+    "use": "test",
+    "note": "A large log with only 145 rated sets.",
+    "title": "Health and Weight Training Metrics",
+    "by": "Winston52Gao",
+    "url": "https://github.com/Winston52Gao/health-and-weight-training-metrics",
+    "where": "GitHub"
+  },
+  {
+    "id": "github:sdiggens",
+    "topic": "logs",
+    "use": "test",
+    "note": "888 sets across 49 dates.",
+    "title": "Strength Analysis Dashboard",
+    "by": "sdiggens",
+    "url": "https://github.com/sdiggens/strength-analysis-dashboard",
+    "where": "GitHub"
+  },
+  {
+    "id": "github:ironman",
+    "topic": "logs",
+    "use": "test",
+    "note": "A Hevy export with 94 ratings.",
+    "title": "Project Ironman",
+    "by": "saumyamishra654",
+    "url": "https://github.com/saumyamishra654/project-ironman",
+    "where": "GitHub"
+  },
+  {
+    "id": "github:hevyflow",
+    "topic": "logs",
+    "use": "test",
+    "note": "2,177 rated sets.",
+    "title": "Hevy Flow",
+    "by": "ahmed-abdelwahed1",
+    "url": "https://github.com/ahmed-abdelwahed1/hevy-flow",
+    "where": "GitHub"
+  },
+  {
+    "id": "github:sosarivero",
+    "topic": "logs",
+    "use": "test",
+    "note": "A Strong app example with 672 rated sets.",
+    "title": "Training Log Visualizer",
+    "by": "sosarivero",
+    "url": "https://github.com/sosarivero/traininglog_visualizer",
+    "where": "GitHub"
+  },
+  {
+    "id": "github:smis",
+    "topic": "logs",
+    "use": "test",
+    "note": "3,228 rows across 165 workouts.",
+    "title": "Hevy data visualisation",
+    "by": "s-mis",
+    "url": "https://github.com/s-mis/hevy-data-visualisation",
+    "where": "GitHub"
+  },
+  {
+    "id": "github:kurban",
+    "topic": "logs",
+    "use": "test",
+    "note": "Strong app logs with workout times.",
+    "title": "gym_tracking",
+    "by": "KeremKurban",
+    "url": "https://github.com/KeremKurban/gym_tracking",
+    "licence": "Apache 2.0",
+    "where": "GitHub"
+  },
+  {
+    "id": "pypi:myo-sim",
+    "topic": "code",
+    "use": "test",
+    "note": "Working code for the 3CC-r fatigue model, with published rates by muscle group.",
+    "title": "MyoSuite myo-sim",
+    "by": "MyoHub",
+    "url": "https://pypi.org/project/myo-sim/",
+    "licence": "Apache 2.0"
+  },
+  {
+    "id": "npm:banister",
+    "topic": "code",
+    "use": "read",
+    "note": "Fitness and fatigue model. A reference for recovery between days.",
+    "title": "banister",
+    "by": "npm package",
+    "url": "https://www.npmjs.com/package/banister",
+    "licence": "MIT"
+  },
+  {
+    "id": "pypi:dynamax",
+    "topic": "code",
+    "use": "read",
+    "note": "Tracks hidden states with uncertainty. May help with recovery between days.",
+    "title": "Dynamax",
+    "by": "Python package",
+    "url": "https://pypi.org/project/dynamax/",
+    "licence": "MIT"
+  },
+  {
+    "id": "pypi:numpyro",
+    "topic": "code",
+    "use": "read",
+    "note": "Fits shared and personal rates together. May help with recovery between days.",
+    "title": "NumPyro",
+    "by": "Python package",
+    "url": "https://pypi.org/project/numpyro/",
+    "licence": "Apache 2.0"
+  },
+  {
+    "id": "github:rtsd",
+    "topic": "code",
+    "use": "read",
+    "note": "A training simulation in R that we reviewed.",
+    "title": "rtSD",
+    "by": "Jacob Bowie",
+    "url": "https://github.com/JacobBowie/rtsd",
+    "licence": "MIT"
+  },
+  {
+    "id": "pypi:opensim",
+    "topic": "code",
+    "use": "out",
+    "note": "Simulates joints and muscles. Not needed for forecasting reps.",
+    "title": "OpenSim",
+    "by": "OpenSim",
+    "url": "https://pypi.org/project/opensim/",
+    "licence": "Apache 2.0"
+  },
+  {
+    "id": "github:opencap",
+    "topic": "code",
+    "use": "out",
+    "note": "Code for measuring movement from phone videos.",
+    "title": "OpenCap Core",
+    "by": "OpenCap",
+    "url": "https://github.com/opencap-org/opencap-core",
+    "licence": "Apache 2.0"
+  },
+  {
+    "id": "github:opengym",
+    "topic": "code",
+    "use": "read",
+    "note": "Workout tracker. Ideas for importing Hevy and Strong logs later.",
+    "title": "openGym",
+    "by": "DuarteSantos8",
+    "url": "https://github.com/DuarteSantos8/openGym"
+  },
+  {
+    "id": "own:pooled",
+    "topic": "ours",
+    "use": "own",
+    "note": "Forecasts for lab groups it had never seen were off by 1.1 reps on average.",
+    "title": "How accurate can the engine get from published studies?",
+    "by": "This project",
+    "url": "https://github.com/ybbb123/Muscle-recovery-engine/blob/main/docs/pooled/README.md",
+    "licence": "CC BY"
+  },
+  {
+    "id": "own:rest",
+    "topic": "ours",
+    "use": "own",
+    "note": "First test of the fatigue model, fitted to one study.",
+    "title": "Does rest time improve set forecasts?",
+    "by": "This project",
+    "url": "https://github.com/ybbb123/Muscle-recovery-engine/blob/main/docs/rest/README.md",
+    "licence": "CC BY"
+  },
+  {
+    "id": "own:session",
+    "topic": "ours",
+    "use": "own",
+    "note": "Forecasting the next set from the last one missed by 1.22 reps on five public logs.",
+    "title": "Where fatigue shows up, and what predicts it",
+    "by": "This project",
+    "url": "https://github.com/ybbb123/Muscle-recovery-engine/blob/main/docs/session/README.md",
+    "licence": "CC BY"
+  },
+  {
+    "id": "own:median",
+    "topic": "ours",
+    "use": "own",
+    "note": "Compares simple personal rules on logs with effort ratings.",
+    "title": "First-set forecasts on rated training logs",
+    "by": "This project",
+    "url": "https://github.com/ybbb123/Muscle-recovery-engine/blob/main/docs/median/README.md",
+    "licence": "CC BY"
+  },
+  {
+    "id": "own:replication",
+    "topic": "ours",
+    "use": "own",
+    "note": "Found no reliable gain from adding recovery.",
+    "title": "Independent first-set tests",
+    "by": "This project",
+    "url": "https://github.com/ybbb123/Muscle-recovery-engine/blob/main/docs/replication/README.md",
+    "licence": "CC BY"
+  },
+  {
+    "id": "own:longitudinal",
+    "topic": "ours",
+    "use": "own",
+    "note": "The model beat simple rules by about 4%.",
+    "title": "Set duration forecasts on fit20 records",
+    "by": "This project",
+    "url": "https://github.com/ybbb123/Muscle-recovery-engine/blob/main/docs/longitudinal/README.md",
+    "licence": "CC BY"
+  },
+  {
+    "id": "own:audit",
+    "topic": "ours",
+    "use": "own",
+    "note": "Checks our claims and numbers against the original papers.",
+    "title": "Research audit",
+    "by": "This project",
+    "url": "https://github.com/ybbb123/Muscle-recovery-engine/blob/main/docs/research/audit/README.md",
+    "licence": "CC BY"
+  },
+  {
+    "id": "own:plan",
+    "topic": "ours",
+    "use": "own",
+    "note": "What the evidence says and what comes next.",
+    "title": "Engine plan",
+    "by": "This project",
+    "url": "https://github.com/ybbb123/Muscle-recovery-engine/blob/main/docs/engine-plan.md",
+    "licence": "CC BY"
+  }
+]

@@ -195,6 +195,7 @@ export function studio({
     journal: "Training log",
     exercises: "Exercise library",
     model: "Model & evidence",
+    sources: "Research sources",
   };
   const name = (t) => db.get(t.move).name;
   const desc = (t) =>
