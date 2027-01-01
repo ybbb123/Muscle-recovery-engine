@@ -109,8 +109,7 @@ button[aria-pressed="true"] {
   background: #e9ebed;
 }
 @media (hover: hover) {
-  button:hover,
-  select:hover {
+  button:hover {
     background: #e9ebed;
   }
 }

@@ -803,23 +803,6 @@ aside {
 .benchmarkLine b {
   text-align: right;
 }
-meter {
-  appearance: none;
-  width: 100%;
-  height: 16px;
-  background: var(--faint);
-  border: 0;
-}
-meter::-webkit-meter-bar {
-  border: none;
-  background: var(--faint);
-}
-meter::-webkit-meter-optimum-value {
-  background: #858a90;
-}
-.benchmarkLine:first-of-type meter::-webkit-meter-optimum-value {
-  background: var(--accent);
-}
 @media (max-width: 480px) {
   .benchmarkLine {
     grid-template-columns: 126px 1fr 38px;

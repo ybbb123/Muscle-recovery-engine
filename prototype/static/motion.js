@@ -39,12 +39,20 @@ export function player(parent, move) {
     speed.value = 1;
     controls.append(toggle, seek, speed);
     frame.append(controls);
+    const fill = () =>
+      seek.style.setProperty("--at", (seek.value / seek.max) * 100 + "%");
     speed.onchange = () => (video.playbackRate = +speed.value);
     video.onloadedmetadata = () => (seek.max = video.duration);
-    video.ontimeupdate = () => (seek.value = video.currentTime);
+    video.ontimeupdate = () => {
+      seek.value = video.currentTime;
+      fill();
+    };
     video.onpause = () => say("play", "Play");
     video.onplaying = () => say("pause", "Pause");
-    seek.oninput = () => (video.currentTime = +seek.value);
+    seek.oninput = () => {
+      video.currentTime = +seek.value;
+      fill();
+    };
     toggle.onclick = video.onclick = () =>
       video.paused
         ? video.play().catch(() => say("play", "Retry"))

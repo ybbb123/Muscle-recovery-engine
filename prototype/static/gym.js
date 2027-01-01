@@ -9,7 +9,15 @@ import { learn } from "./twin.js";
 import { atlas, anatomy } from "./atlas.js";
 import { recency } from "./coverage.js";
 import { recovery } from "./recovery.js";
-import { ask, enter, reflow, segmented, shake, toast } from "./feedback.js";
+import {
+  ask,
+  clearToast,
+  enter,
+  reflow,
+  segmented,
+  shake,
+  toast,
+} from "./feedback.js";
 import {
   empty,
   first,
@@ -79,11 +87,26 @@ function button(p, t, fn, cls) {
   };
   return b;
 }
+// Put an icon before a button's text, or show the icon alone.
+function glyph(b, name, only) {
+  if (only) {
+    b.setAttribute("aria-label", b.textContent);
+    b.title = b.textContent;
+    b.textContent = "";
+    b.classList.add("iconOnly");
+  }
+  b.prepend(icon(name));
+  return b;
+}
 function input(p, t, v = "", type = "text") {
   const i = el(el(p, "label", t), "input");
   i.type = type;
   i.value = v ?? "";
-  if (type === "number") i.min = 0;
+  if (type === "number") {
+    i.min = 0;
+    i.step = "any";
+    i.inputMode = "decimal";
+  }
   return i;
 }
 function select(p, t, options, v) {
@@ -101,11 +124,15 @@ function modal(title) {
   content.replaceChildren();
   $("error").textContent = "";
   delete content.dataset.draft;
+  clearToast();
   if (!sheet.open) sheet.showModal();
   else enter(content);
   sheet.scrollTop = 0;
   $("close").focus();
 }
+sheet.addEventListener("scroll", () =>
+  sheet.classList.toggle("scrolled", sheet.scrollTop > 4),
+);
 // The open workout form, and how it looked before anything was entered.
 let form = null;
 function unsaved() {
@@ -133,7 +160,9 @@ async function leave() {
 }
 $("close").onclick = leave;
 sheet.addEventListener("keydown", (e) => {
-  if (e.key !== "Escape" || e.defaultPrevented) return;
+  // Escape in an open dropdown closes only the dropdown.
+  if (e.key !== "Escape" || e.defaultPrevented || e.target.closest("option"))
+    return;
   e.preventDefault();
   leave();
 });
@@ -159,7 +188,7 @@ function load() {
   stored = localStorage.getItem(key());
   state = stored ? JSON.parse(stored) : mode === "sample" ? sample() : empty();
 }
-function change(fn, message) {
+function change(fn, message, stay) {
   if (localStorage.getItem(key()) !== stored)
     throw Error("This journal changed in another tab. Reload before editing.");
   const next = structuredClone(state);
@@ -173,7 +202,7 @@ function change(fn, message) {
   stored = raw;
   state = next;
   form = null;
-  sheet.close();
+  if (!stay) sheet.close();
   render();
   if (message) toast(message);
 }
@@ -593,8 +622,14 @@ function drawHistory() {
 }
 function library(pick, cancel) {
   modal(pick ? "Choose an exercise" : "Exercise library");
-  if (cancel) button(content, "Back to workout", cancel);
-  const q = input(content, "Search " + list.length + " exercises or aliases");
+  if (cancel)
+    glyph(button(content, "Back to workout", cancel, "weak back"), "back");
+  const q = input(
+    content,
+    "Search " + list.length + " exercises or aliases",
+    "",
+    "search",
+  );
   const choices = el(content, "div", null);
   choices.id = "choices";
   q.oninput = () => {
@@ -835,7 +870,35 @@ function drawEditor(draft) {
   for (const [idx, i] of draft.items.entries()) {
     const box = el(content, "div", null, "record");
     keyed(box, i);
-    el(box, "b", idx + 1 + ". " + label(i));
+    const head = el(box, "div", null, "entry");
+    el(head, "b", idx + 1 + ". " + label(i));
+    if (idx)
+      glyph(
+        button(
+          head,
+          "Move up",
+          update(() => {
+            draft.items.splice(idx, 1);
+            draft.items.splice(idx - 1, 0, i);
+            return i;
+          }),
+        ),
+        "up",
+        true,
+      );
+    glyph(
+      button(
+        head,
+        "Remove",
+        update(() => {
+          draft.items.splice(idx, 1);
+          return draft.items[Math.min(idx, draft.items.length - 1)];
+        }),
+        "risk",
+      ),
+      "trash",
+      true,
+    );
     if (i.sets) {
       const hints = [];
       reads.push(fields(box, i));
@@ -905,9 +968,10 @@ function drawEditor(draft) {
             hint.hidden = !text;
           });
         }
-        if (i.sets.length > 1)
-          button(
-            b,
+        reason.parentElement.className = j ? "stop" : "wide";
+        if (i.sets.length > 1) {
+          const drop = button(
+            a,
             "Remove set",
             update(() => {
               i.sets.splice(j, 1);
@@ -915,6 +979,8 @@ function drawEditor(draft) {
             }),
             "risk",
           );
+          glyph(drop, "trash", true);
+        }
       }
       const refresh = () => hints.forEach((fn) => fn());
       refresh();
@@ -927,9 +993,9 @@ function drawEditor(draft) {
         }
         refresh();
       };
-      button(
+      const more = button(
         box,
-        "＋ Set",
+        "Add set",
         update(() => {
           i.sets.push({
             ...i.sets.at(-1),
@@ -942,6 +1008,7 @@ function drawEditor(draft) {
           return i.sets.at(-1);
         }),
       );
+      glyph(more, "plus");
     } else {
       const a = row(box),
         count = input(a, "Working sets", i.count, "number");
@@ -982,29 +1049,9 @@ function drawEditor(draft) {
           }),
         );
     }
-    if (idx)
-      button(
-        box,
-        "Move up",
-        update(() => {
-          draft.items.splice(idx, 1);
-          draft.items.splice(idx - 1, 0, i);
-          return i;
-        }),
-        "weak",
-      );
-    button(
-      box,
-      "Remove",
-      update(() => {
-        draft.items.splice(idx, 1);
-        return draft.items[Math.min(idx, draft.items.length - 1)];
-      }),
-      "weak risk",
-    );
   }
   const actions = row(content);
-  button(actions, "＋ Exercise", () => {
+  const addMove = button(actions, "Add exercise", () => {
     read();
     library(
       (i) => {
@@ -1014,7 +1061,8 @@ function drawEditor(draft) {
       () => edit(draft),
     );
   });
-  button(actions, "＋ Muscle", () => {
+  glyph(addMove, "plus");
+  const addRegion = button(actions, "Add muscle", () => {
     read();
     modal("Quick entry");
     const selectRegion = select(
@@ -1023,11 +1071,17 @@ function drawEditor(draft) {
       Object.fromEntries(regions.map((x) => [x.id, x.name])),
       anatomy[active].id,
     );
-    button(content, "Add muscle", () => {
-      draft.items.push({ region: selectRegion.value, count: 1 });
-      edit(draft, draft.items.at(-1));
-    });
+    button(
+      content,
+      "Add muscle",
+      () => {
+        draft.items.push({ region: selectRegion.value, count: 1 });
+        edit(draft, draft.items.at(-1));
+      },
+      "strong",
+    );
   });
+  glyph(addRegion, "plus");
   note(
     content,
     "RIR means reps in reserve. Forecasts use your first working set with a known setup, side, weight basis, load and target effort. Leave uncertain details blank.",
@@ -1054,7 +1108,7 @@ function drawEditor(draft) {
   }
   const freshCopy = (s) => s.sessions.at(-1).at(-1);
   button(
-    content,
+    el(content, "div", null, "foot"),
     "Save workout",
     () => {
       read();
@@ -1263,17 +1317,30 @@ $("settings").onclick = () => {
     content,
     "Local to this browser. Demo and personal entries are kept separate. Clearing browser data deletes them.",
   );
-  button(
-    content,
-    state.prompts ? "Disable check-ins" : "Enable check-ins",
-    () =>
-      change(
-        (s) => (s.prompts = !s.prompts),
-        state.prompts ? "Check-ins are off." : "Check-ins are on.",
-      ),
+  function setting(name, about) {
+    const line = el(content, "div", null, "setting"),
+      words = el(line, "div");
+    el(words, "b", name);
+    note(words, about);
+    return line;
+  }
+  const checks = button(
+    setting(
+      "Check-ins",
+      "After saving, ask what ended your first set if you left it out.",
+    ),
+    "",
+    () => {
+      change((s) => (s.prompts = !s.prompts), "", true);
+      checks.setAttribute("aria-checked", !!state.prompts);
+    },
+    "switch",
   );
+  checks.setAttribute("role", "switch");
+  checks.setAttribute("aria-label", "Check-ins");
+  checks.setAttribute("aria-checked", !!state.prompts);
   button(
-    row(content),
+    setting("Comparisons", "Clear locked forecasts. Your workouts stay."),
     "Reset comparisons",
     async () => {
       if (
@@ -1287,12 +1354,11 @@ $("settings").onclick = () => {
     },
     "risk",
   );
-  el(content, "h3", "Manual backup");
-  note(
-    content,
+  const backup = setting(
+    "Back up",
     "Contains private workout data. Keep it on a trusted device. Excludes the simulated feed.",
   );
-  button(content, "Export journal", () => {
+  button(backup, "Export journal", () => {
     const copy = structuredClone(state);
     disconnect(copy);
     const a = document.createElement("a");
@@ -1307,9 +1373,14 @@ $("settings").onclick = () => {
     exported.replaceChildren(icon("check"), "Download started · " + a.download);
     enter(exported);
   });
-  const exported = el(content, "p", null, "outcome");
+  const exported = el(backup.firstChild, "p", null, "outcome");
   exported.setAttribute("role", "status");
-  const file = input(content, "Restore a backup from this journal", "", "file");
+  const file = input(
+    setting("Restore", "Replaces everything in this journal."),
+    "Backup file",
+    "",
+    "file",
+  );
   file.accept = "application/json";
   file.onchange = async () => {
     try {
@@ -1394,13 +1465,13 @@ $("settings").onclick = () => {
       file.value = "";
     }
   };
-  el(content, "h3", "Hevy · simulation only");
-  note(
-    content,
+  const hevy = setting(
+    "Hevy · simulation only",
     "Live account access is unavailable. Use the sample journal to test an overlapping import.",
   );
   if (mode === "sample") {
-    button(content, "Simulate delayed import", () =>
+    const tools = el(hevy, "div", null, "stack");
+    button(tools, "Simulate delayed import", () =>
       change((s) => {
         const r = s.sessions.find((x) => x[0].id === "legs")?.at(-1);
         if (!r) throw Error("Reset the sample to try this example.");
@@ -1424,12 +1495,14 @@ $("settings").onclick = () => {
         );
       }, "Simulated import added."),
     );
-    button(row(content), "Disconnect simulation", () =>
+    button(tools, "Disconnect simulation", () =>
       change(disconnect, "Simulation disconnected."),
     );
   }
   button(
-    row(content),
+    mode === "sample"
+      ? setting("Start over", "Undo your changes to the demo.")
+      : setting("Erase", "Delete every workout and comparison."),
     mode === "sample" ? "Reset sample" : "Erase my journal",
     async () => {
       const demo = mode === "sample";
@@ -1447,7 +1520,7 @@ $("settings").onclick = () => {
           demo ? "Demo journal reset." : "Journal erased.",
         );
     },
-    "weak risk",
+    "risk",
   );
 };
 const app = studio({
