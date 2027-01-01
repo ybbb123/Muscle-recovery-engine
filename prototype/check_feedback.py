@@ -190,7 +190,10 @@ with sync_playwright() as pw:
     go("Model")
     press_all(page, "Model", "#model")
     go("Sources")
-    press_all(page, "Sources", "#sourceList .sourceGrid:nth-of-type(1)")
+    # One short topic holds every kind of control a source card can have.
+    page.locator("#sourceTopic").select_option("food")
+    press_all(page, "Sources", "#sourceList .sourceGrid")
+    page.locator("#sourceTopic").select_option("")
     press_all(page, "Source graph", ".graphTools")
 
     # The map glides to its new view, then rests exactly on it.
