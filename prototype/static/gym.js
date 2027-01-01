@@ -37,9 +37,15 @@ import {
 const $ = (id) => document.getElementById(id),
   content = $("content"),
   sheet = $("sheet");
-const clips = new Set(await (await fetch("/loops.json")).json());
 const list = await (await fetch("/catalogue.json")).json(),
   db = new Map(list.map((m) => [m.id, m]));
+// Exercises the clay figure can perform, with the muscles to colour.
+const clips = new Map(
+  Object.entries(await (await fetch("/moves.json")).json()).map(([id, r]) => [
+    +id,
+    r ?? db.get(+id),
+  ]),
+);
 const regions = anatomy.slice(1),
   area = (id) => regions.find((x) => x.id === id)?.name;
 const label = (i) => area(i.region) || db.get(i.move)?.name || i.custom;
@@ -665,7 +671,7 @@ function info(m) {
   const media = el(content, "div", null, "media");
   let filter = () => {};
   if (clips.has(m.id)) {
-    filter = player(media, m);
+    filter = player(media, m, clips.get(m.id));
   }
   const side = el(media, "div", null, "roleMap");
   if (m.primary) {
@@ -717,14 +723,21 @@ function info(m) {
     highlight("");
     note(
       content,
-      "The map uses provisional roles. The clip uses the artist’s own colours, which can differ.",
+      "Both figures use provisional muscle roles.",
     );
-  } else note(side, "Log only. Muscle mapping pending.");
+  } else
+    note(
+      side,
+      "Log only. Muscle mapping pending." +
+        (clips.has(m.id)
+          ? " The colours on the figure follow Tenset’s exercise record."
+          : ""),
+    );
   if (clips.has(m.id)) {
     const credits = el(
       content,
       "p",
-      "Motion · Tenset / Vladyslav Okuskov · CC BY 4.0 · ",
+      "Movement: Tenset / Vladyslav Okuskov. Figure: human-muscle-rig / Robin Neubauer, from BodyParts3D. CC BY 4.0. ",
     );
     el(credits, "a", "Credits").href = "/credits.txt";
   }

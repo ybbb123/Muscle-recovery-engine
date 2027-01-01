@@ -506,12 +506,12 @@ dialog > .line:first-child {
     border-color: var(--accent);
   }
 }
-.tile video,
+.tile .clay,
 .noClip {
   height: 190px;
   width: 100%;
   display: block;
-  object-fit: contain;
+  position: relative;
 }
 .tile span,
 .tile b {
@@ -653,7 +653,7 @@ dialog > .line:first-child {
   .tile {
     padding: 5px;
   }
-  .tile video,
+  .tile .clay,
   .noClip {
     height: 125px;
   }

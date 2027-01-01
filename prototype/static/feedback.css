@@ -130,9 +130,6 @@ select:focus {
   #views button[aria-pressed="true"]:hover {
     color: var(--hot);
   }
-  .demoSheet .row button[aria-pressed="true"]:hover {
-    background: #414347;
-  }
 }
 summary:active {
   color: var(--accent);

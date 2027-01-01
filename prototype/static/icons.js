@@ -25,6 +25,8 @@ const paths = {
   trash: "M4 7h16M9 7V4h6v3M6.5 7l1 13h9l1-13M10 11v5m4-5v5",
   up: "M12 20V5m-6 6 6-6 6 6",
   back: "M20 12H5m6-6-6 6 6 6",
+  turn: "M4 12c0-2 3.6-3.5 8-3.5s8 1.5 8 3.5-3 3.3-7 3.5m2.5-3L13 15.5l2.5 3M4 12c0 1.5 1.6 2.6 4.5 3.2",
+  turnBack: "M4 5v5h5M4.5 10a8 8 0 1 1-.5 4",
   check: "m5 12.5 4.5 4.5L19 7",
 };
 export function icon(key) {

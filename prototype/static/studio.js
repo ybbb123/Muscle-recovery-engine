@@ -3,6 +3,7 @@ import { anatomy } from "./atlas.js";
 import { learn, targets, hour, signal } from "./twin.js";
 import { project } from "./journal.js";
 import { enter, still } from "./feedback.js";
+import { tile } from "./motion.js";
 import { ready, recovery, wait } from "./recovery.js";
 
 const $ = (id) => document.getElementById(id);
@@ -186,20 +187,6 @@ export function studio({
   plan,
 }) {
   const list = [...db.values()];
-  const previews = new IntersectionObserver(
-    (entries) => {
-      for (const { target: v, isIntersecting } of entries) {
-        if (isIntersecting) {
-          if (!v.hasAttribute("src")) v.src = v.dataset.clip;
-        } else if (v.hasAttribute("src")) {
-          v.pause();
-          v.removeAttribute("src");
-          v.load();
-        }
-      }
-    },
-    { rootMargin: "400px" },
-  );
   let selected = 0,
     limit = 12,
     page = "",
@@ -218,7 +205,6 @@ export function studio({
   const title = (t) =>
     name(t) + " · " + desc(t) + " · " + t.setup + " · " + t.side;
 
-  const gif = (id) => "/demo-" + id + ".mp4";
   function route() {
     const dest = location.hash.slice(1);
     page = Object.hasOwn(pages, dest) ? dest : "overview";
@@ -232,10 +218,7 @@ export function studio({
     $("heading").textContent = pages[page];
     document.title = pages[page] + " · Forma";
     if (page === "exercises") library();
-    else {
-      previews.disconnect();
-      $("shelf").replaceChildren();
-    }
+    else $("shelf").replaceChildren();
     if (page === "overview" && current) {
       ranking($("ranking"));
       recoveries($("recovery"));
@@ -261,24 +244,11 @@ export function studio({
     );
     $("results").textContent = found.length + " exercises";
     const shelf = $("shelf");
-    if (!more) {
-      previews.disconnect();
-      shelf.replaceChildren();
-    }
+    if (!more) shelf.replaceChildren();
     for (const m of found.slice(shelf.children.length, limit)) {
       const b = button(shelf, null, () => info(m), "tile");
       if (clips.has(m.id)) {
-        const v = el(b, "video");
-        v.muted = true;
-        v.playsInline = true;
-        v.preload = "metadata";
-        v.loop = true;
-        v.dataset.clip = gif(m.id) + "#t=0.1";
-        previews.observe(v);
-        if (!still()) {
-          b.onmouseenter = b.onfocus = () => v.play().catch(() => {});
-          b.onmouseleave = b.onblur = () => v.pause();
-        }
+        tile(b, m, clips.get(m.id));
         b.append(icon("play"));
       } else el(b, "span", "Log only", "noClip");
       el(b, "b", m.name);

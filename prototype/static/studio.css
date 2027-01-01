@@ -610,7 +610,7 @@ aside {
   margin-bottom: 0;
 }
 #sheet.demoSheet {
-  width: 800px;
+  width: 920px;
 }
 .media,
 .split {
@@ -626,18 +626,92 @@ aside {
 .player {
   position: relative;
 }
-#content .player video,
-.player canvas {
-  width: 100%;
-  height: auto;
-  max-height: none;
-  aspect-ratio: 1;
+.demoSheet .media {
+  grid-template-columns: 1.45fr 1fr;
 }
-.player canvas {
+/* The clay figure. A still picture waits under the live one. */
+.stage {
+  position: relative;
+  width: min(100%, max(290px, 100vh - 340px));
+  margin: auto;
+  aspect-ratio: 1;
+  border-radius: 12px;
+  cursor: grab;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.stage.turning {
+  cursor: grabbing;
+}
+.stage:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.stage img,
+.stage canvas,
+.clay img,
+.clay canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
   pointer-events: none;
+}
+.stage canvas,
+.clay canvas {
+  opacity: 0;
+}
+.live canvas {
+  opacity: 1;
+}
+.live img {
+  visibility: hidden;
+}
+.hint {
+  position: absolute;
+  left: 50%;
+  bottom: 6px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 11px 5px 9px;
+  border-radius: 99px;
+  font-size: 12px;
+  line-height: 18px;
+  color: var(--muted, #666a71);
+  background: var(--card, white);
+  border: 1px solid var(--edge);
+  transform: translateX(-50%);
+  white-space: nowrap;
+  pointer-events: none;
+  transition: opacity 0.3s;
+}
+.hint .icon {
+  width: 16px;
+  height: 16px;
+}
+.hint.done {
+  opacity: 0;
+}
+.player .turnBack {
   position: absolute;
   top: 0;
-  left: 0;
+  right: 0;
+  display: grid;
+  place-items: center;
+  width: var(--field);
+  height: var(--field);
+  padding: 0;
+}
+.player .turnBack[hidden] {
+  display: none;
+}
+.stillNote {
+  margin: 8px 0 0;
+  font-size: 13px;
+  color: var(--muted);
 }
 .roleKey {
   margin: 5px auto;
@@ -651,10 +725,6 @@ aside {
   border-radius: 50%;
   margin-right: 7px;
   display: inline-block;
-}
-.demoSheet .row button[aria-pressed="true"] {
-  background: #292a2d;
-  color: white;
 }
 #sheet.simulation {
   width: 960px;
@@ -691,7 +761,8 @@ aside {
   #log .record {
     display: block;
   }
-  .media {
+  .media,
+  .demoSheet .media {
     grid-template-columns: 1fr;
     gap: 10px;
   }
@@ -699,7 +770,7 @@ aside {
     display: block;
   }
   .player {
-    max-width: 290px;
+    max-width: 380px;
     margin: auto;
     width: 100%;
   }
@@ -738,9 +809,6 @@ aside {
 }
 .transport select {
   font-size: 12px;
-}
-.player video {
-  cursor: pointer;
 }
 .roleMap .row {
   gap: 5px;
