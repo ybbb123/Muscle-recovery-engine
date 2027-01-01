@@ -1,0 +1,21 @@
+study,source,exercise,region,load,people,rest,stop,rir,at,reps
+refalo2023,PMC9908800,bench press,upper,75,12 men,240,failure,0,1 6,12 5
+refalo2023,PMC9908800,bench press,upper,75,12 women,240,failure,0,1 6,16 8
+refalo2023,PMC9908800,bench press,upper,75,12 men,240,1 rep left,1,1 6,11 6
+refalo2023,PMC9908800,bench press,upper,75,12 women,240,1 rep left,1,1 6,14 9
+refalo2023,PMC9908800,bench press,upper,75,12 men,240,3 reps left,3,1 6,9 6
+refalo2023,PMC9908800,bench press,upper,75,12 women,240,3 reps left,3,1 6,12 9
+granada2024,PMC10799610,bench press,upper,75,23 mixed,60,0.45 m/s,,1 2 3 4,4.0 3.0 2.8 2.9
+granada2024,PMC10799610,bench press,upper,75,23 mixed,180,0.45 m/s,,1 2 3 4,3.4 3.3 3.0 3.4
+granada2024,PMC10799610,bench press,upper,75,23 mixed,300,0.45 m/s,,1 2 3 4,3.8 3.8 4.0 3.7
+granada2024,PMC10799610,bench press,upper,75,23 mixed,60,0.35 m/s,,1 2 3 4,6.1 4.0 3.2 3.4
+granada2024,PMC10799610,bench press,upper,75,23 mixed,180,0.35 m/s,,1 2 3 4,6.1 5.2 4.7 4.6
+granada2024,PMC10799610,bench press,upper,75,23 mixed,300,0.35 m/s,,1 2 3 4,5.9 5.7 5.3 5.1
+granada2024,PMC10799610,bench row,upper,75,23 mixed,60,0.65 m/s,,1 2 3 4,7.6 5.9 5.6 5.1
+granada2024,PMC10799610,bench row,upper,75,23 mixed,180,0.65 m/s,,1 2 3 4,6.7 6.3 6.2 6.2
+granada2024,PMC10799610,bench row,upper,75,23 mixed,300,0.65 m/s,,1 2 3 4,7.2 7.3 7.0 6.8
+granada2024,PMC10799610,bench row,upper,75,23 mixed,60,0.55 m/s,,1 2 3 4,10.2 6.7 6.0 5.7
+granada2024,PMC10799610,bench row,upper,75,23 mixed,180,0.55 m/s,,1 2 3 4,10.0 9.6 8.6 8.2
+granada2024,PMC10799610,bench row,upper,75,23 mixed,300,0.55 m/s,,1 2 3 4,10.9 10.7 9.9 9.7
+percussion2021,PMC8345385,bench press,upper,70,12 controls,180,30% velocity loss,,1 2 3 4,11.3 10.7 9.1 8.3
+myotonometry2026,PMC13871495,bench press,upper,70,20 men,180,30% velocity loss,,1 2 3 4,6.95 6.20 6.00 5.00
