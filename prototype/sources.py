@@ -1,6 +1,6 @@
 """Build the Sources page data from prototype/sources.json.
 
-python prototype/sources.py          fill in paper details and page previews
+python prototype/sources.py          fill in paper details, previews and links
 python prototype/sources.py --check  also open every link
 
 To add a paper, add its PubMed id (pmid:123) or PubMed Central id (PMC123), a
@@ -24,6 +24,8 @@ from urllib.request import Request, urlopen
 ROOT = Path(__file__).resolve().parent
 STATIC = ROOT / "static"
 NCBI = "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi?retmode=json&db="
+CITES = "https://icite.od.nih.gov/api/pubs?fl=pmid,references,cited_by&pmids="
+DOCS = "https://github.com/ybbb123/Muscle-recovery-engine/blob/main/"
 OPEN = "https://pmc-oa-opendata.s3.amazonaws.com/"
 # Only these licences let us store a picture of the page in a public repository.
 SHARED = {"CC BY", "CC BY-SA", "CC0"}
@@ -99,6 +101,37 @@ def files(item):
     return source
 
 
+def citations(ids):
+    """Pairs of listed papers where the first cites the second."""
+    pairs = set()
+    for i in range(0, len(ids), 100):
+        for row in json.loads(get(CITES + ",".join(ids[i : i + 100])))["data"]:
+            this = str(row["pmid"])
+            pairs |= {(this, str(x)) for x in row["references"] or []}
+            pairs |= {(str(x), this) for x in row["cited_by"] or []}
+    return sorted(
+        [f"pmid:{a}", f"pmid:{b}"] for a, b in pairs if a != b and {a, b} <= set(ids)
+    )
+
+
+def mentions(sources):
+    """Pairs of one of our results and a source its documents link to."""
+    pairs = []
+    for own in (s for s in sources if s["topic"] == "ours"):
+        path = ROOT.parent / own["url"].removeprefix(DOCS)
+        found = path.parent.glob("**/*.md") if path.name == "README.md" else [path]
+        text = "\n".join(p.read_text() for p in found).lower()
+        for s in sources:
+            names = [s.get("doi"), s["url"], s.get("data", ["", None])[1]]
+            names += re.findall(r"PMC\d+", s["url"])
+            if s["id"].startswith("pmid:"):
+                names.append(f"pubmed.ncbi.nlm.nih.gov/{s['id'][5:]}")
+            keys = [re.escape(n.lower().rstrip("/")) for n in names if n]
+            if s is not own and re.search(rf"(?:{'|'.join(keys)})(?![\w-])", text):
+                pairs.append([own["id"], s["id"]])
+    return pairs
+
+
 def preview(url, path):
     from PIL import Image
 
@@ -137,6 +170,13 @@ def main():
         out = list(pool.map(files, filled))
         text = json.dumps(out, indent=1, ensure_ascii=False) + "\n"
         (STATIC / "sources.json").write_text(text)
+        links = {"cites": citations(pubmed), "uses": mentions(out)}
+        rows = [
+            f' "{kind}": [\n  ' + ",\n  ".join(map(json.dumps, pairs)) + "\n ]"
+            for kind, pairs in links.items()
+        ]
+        (STATIC / "links.json").write_text("{\n" + ",\n".join(rows) + "\n}\n")
+        print(*(f"{len(pairs)} {kind}" for kind, pairs in links.items()))
         previews = sum("preview" in s for s in out)
         print(f"{len(out)} sources, {previews} previews")
         for s in out:

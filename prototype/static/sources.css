@@ -137,3 +137,167 @@ button.sourceThumb:hover {
     height: 82px;
   }
 }
+.sourceLinks .plain {
+  padding: 0;
+  background: none;
+}
+
+/* The graph */
+#sourceGraph {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 310px;
+  height: 600px;
+  overflow: hidden;
+  color: #e9ecf1;
+  background: #17191e;
+  border-radius: 14px;
+}
+#sourceGraph.full {
+  position: fixed;
+  inset: 0;
+  z-index: 5;
+  height: 100dvh;
+  border-radius: 0;
+}
+.graphStage {
+  position: relative;
+  min-width: 0;
+  min-height: 0;
+}
+.graphStage canvas {
+  display: block;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  cursor: grab;
+  /* One finger still scrolls the page past the graph. Two fingers zoom. */
+  touch-action: pan-y;
+}
+.full canvas {
+  touch-action: none;
+}
+.graphTools {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  display: grid;
+  gap: 6px;
+}
+#sourceGraph button:not(.sourceLink) {
+  color: #e9ecf1;
+  background: #262a32;
+  border-color: #363b45;
+}
+.graphTools button {
+  width: 38px;
+  min-height: 38px;
+  padding: 0;
+}
+#sourceGraph button:not(.sourceLink):hover {
+  background: #343a45;
+  border-color: #59606d;
+}
+#sourceGraph button:not(.sourceLink):active {
+  background: #454c59;
+}
+.graphKey {
+  position: absolute;
+  left: 18px;
+  bottom: 14px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+  color: #b4bac5;
+  font-size: 12px;
+  pointer-events: none;
+}
+#sourceGraph [data-use]::before {
+  content: "";
+  display: inline-block;
+  flex-shrink: 0;
+  width: 9px;
+  height: 9px;
+  margin-right: 6px;
+  border-radius: 50%;
+  background: var(--dot);
+}
+#sourceGraph [data-use="fit"] {
+  --dot: #ff6a3d;
+}
+#sourceGraph [data-use="test"] {
+  --dot: #3fc1b0;
+}
+#sourceGraph [data-use="read"] {
+  --dot: #a9afba;
+}
+#sourceGraph [data-use="out"] {
+  --dot: #626873;
+}
+#sourceGraph [data-use="own"] {
+  --dot: #f5c451;
+}
+.graphInfo {
+  padding: 20px;
+  overflow: auto;
+  overflow-wrap: anywhere;
+  background: #1e2127;
+  border-left: 1px solid #2c3039;
+  scrollbar-width: thin;
+  scrollbar-color: #4a505c transparent;
+}
+.graphInfo h3 {
+  margin: 0 0 4px;
+  font-size: 16px;
+  line-height: 1.35;
+}
+.graphInfo h4 {
+  margin: 16px 0 7px;
+  color: #b4bac5;
+  font-size: 12px;
+}
+.graphInfo p,
+.graphInfo .sourceBy {
+  color: #b4bac5;
+}
+.graphInfo .sourceLink,
+.graphInfo .sourceLink:hover {
+  color: #ff9a78;
+}
+.graphInfo .sourceLink:active {
+  color: #ffc4b0;
+}
+.graphNear {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.graphNear button {
+  gap: 0;
+  min-height: 30px;
+  padding: 4px 10px;
+  font-size: 12px;
+  text-align: left;
+}
+.graphInfo > button {
+  margin-top: 8px;
+}
+@media (max-width: 1000px) {
+  #sourceGraph {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: 420px auto;
+    height: auto;
+  }
+  #sourceGraph.full {
+    grid-template-rows: minmax(0, 1fr) auto;
+  }
+  .graphInfo {
+    max-height: 300px;
+    padding: 16px;
+    border-left: 0;
+    border-top: 1px solid #2c3039;
+  }
+  .full .graphInfo {
+    max-height: 38dvh;
+  }
+}

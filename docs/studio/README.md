@@ -15,7 +15,7 @@
 
 7. While logging, choose **＋ Set** to see the expected reps for the next set. It appears after six comparable workouts and uses your [usual drop](../session/README.md) from the last set. For presses, squats and knee extensions with **Target RIR** 0, it appears from the first session, gives a range, and uses **Rest (min)**. Until you type a rest, it assumes the last one you logged. [How that works](../pooled/README.md#in-the-app).
 
-8. **Sources** lists every study, dataset and project behind the engine, with links, downloads and first-page previews where the licence allows. To add one, edit [sources.json](../../prototype/sources.json) and run [sources.py](../../prototype/sources.py).
+8. **Sources** lists every study, dataset and project behind the engine, with links, downloads and first-page previews where the licence allows. A graph shows which papers cite each other ([NIH iCite](https://icite.od.nih.gov/) data, PubMed papers only) and which of our results link to each source. To add one, edit [sources.json](../../prototype/sources.json) and run [sources.py](../../prototype/sources.py).
 
 ## What changed and why
 

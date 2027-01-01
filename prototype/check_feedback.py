@@ -185,6 +185,7 @@ with sync_playwright() as pw:
     press_all(page, "Model", "#model")
     go("Sources")
     press_all(page, "Sources", "#sourceList .sourceGrid:nth-of-type(1)")
+    press_all(page, "Source graph", ".graphTools")
 
     # The map glides to its new view, then rests exactly on it.
     go("Overview")

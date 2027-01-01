@@ -285,6 +285,39 @@
               <option value="">Any use</option></select
             ><span id="sourceCount" role="status"></span>
           </div>
+          <div id="sourceGraph" aria-label="Graph of all sources" role="group">
+            <div class="graphStage">
+              <canvas
+                aria-label="Each dot is a source. Lines show which papers cite each other and which sources our results link to. Use the links button on a source in the list below to read its connections."
+                role="img"
+              ></canvas>
+              <div class="graphTools">
+                <button
+                  data-icon="plus"
+                  data-graph="in"
+                  aria-label="Zoom in"
+                ></button>
+                <button
+                  data-icon="minus"
+                  data-graph="out"
+                  aria-label="Zoom out"
+                ></button>
+                <button
+                  data-icon="reset"
+                  data-graph="reset"
+                  aria-label="Reset the graph"
+                ></button>
+                <button
+                  data-icon="expand"
+                  data-graph="full"
+                  aria-label="Full screen"
+                  aria-pressed="false"
+                ></button>
+              </div>
+              <div class="graphKey"></div>
+            </div>
+            <div class="graphInfo"></div>
+          </div>
           <div id="sourceList"></div>
         </section>
       </div>
