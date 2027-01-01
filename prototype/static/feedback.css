@@ -247,7 +247,7 @@ details[open] > :not(summary) {
 
 /* Figures that show a new answer */
 .fresh .plot,
-.benchmarkLine meter {
+.benchmarkLine .meter {
   animation: sweep 0.5s var(--out);
 }
 .fresh .prediction strong,

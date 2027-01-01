@@ -26,10 +26,14 @@ function chart(parent, p, next, show) {
     max = Math.max(...points, ...(next.band || []));
   const lo = Math.max(0, Math.floor(min) - 1),
     step = Math.max(1, Math.ceil((max - lo + 1) / 3));
-  const x = (i) => 32 + (i * 382) / n,
+  // Drawn at its real width, so it lines up with the card and text stays even.
+  const wide = parent.clientWidth || 456,
+    left = 24,
+    span = wide - left - 22;
+  const x = (i) => left + (i * span) / n,
     y = (v) => 115 - (100 * (v - lo)) / (step * 3);
   const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
-  svg.setAttribute("viewBox", "0 0 456 150");
+  svg.setAttribute("viewBox", `0 0 ${wide} 150`);
   svg.setAttribute("class", "plot");
   function draw(tag, props, label) {
     const el = document.createElementNS(svg.namespaceURI, tag);
@@ -41,8 +45,8 @@ function chart(parent, p, next, show) {
   for (let j = 0; j < 4; j++) {
     const value = lo + j * step;
     draw("line", {
-      x1: 30,
-      x2: 445,
+      x1: left,
+      x2: wide,
       y1: y(value),
       y2: y(value),
       class: "guide",
@@ -94,10 +98,10 @@ function chart(parent, p, next, show) {
       month: "short",
       day: "numeric",
     });
-  draw("text", { x: 30, y: 140 }, date(0));
+  draw("text", { x: left - 4, y: 140 }, date(0));
   draw(
     "text",
-    { x: 218, y: 140, "text-anchor": "middle" },
+    { x: left + span / 2, y: 140, "text-anchor": "middle" },
     "Last " + n + " sets",
   );
   draw("text", { x: x(n), y: 140, "text-anchor": "middle" }, "Next");
@@ -132,7 +136,7 @@ function chart(parent, p, next, show) {
     const pos = new DOMPoint(e.clientX, e.clientY).matrixTransform(
       svg.getScreenCTM().inverse(),
     );
-    move(Math.round(((pos.x - 32) * n) / 382));
+    move(Math.round(((pos.x - left) * n) / span));
   };
   svg.onpointerleave = svg.onblur = () => move(n);
   svg.onkeydown = (e) => {
@@ -221,7 +225,10 @@ export function studio({
       previews.disconnect();
       $("shelf").replaceChildren();
     }
-    if (page === "overview" && current) ranking($("ranking"));
+    if (page === "overview" && current) {
+      ranking($("ranking"));
+      forecast();
+    }
     window.scrollTo(0, 0);
   }
   for (const g of moves) $("filter").add(new Option(g.name, g.id));
@@ -285,6 +292,16 @@ export function studio({
       window.scrollTo({ top: 0, behavior: still() ? "auto" : "smooth" });
     });
   window.addEventListener("hashchange", route);
+  let width = 0;
+  new ResizeObserver(() => {
+    const now = $("forecast").clientWidth;
+    if (!now || now === width) return;
+    const first = !width;
+    width = now;
+    // Leave an open dropdown alone.
+    if (!first && current && !$("forecast").matches(":focus-within"))
+      forecast();
+  }).observe($("forecast"));
   route();
 
   function addTarget(t) {
@@ -436,17 +453,18 @@ export function studio({
       content,
       "With six comparable sets, the estimator repeats your last result at the same weight. For a new weight within your range, it takes median reps from the three closest loads in your last six sets. With fewer sets, it uses the median at this weight. Rep ranges use past errors, including estimates at weights outside your previous range.",
     );
+    const foot = el(content, "div", null, "foot");
     if (t) {
-      button(content, "Log this setup", () => addTarget(t));
       if (p)
         button(
-          content,
+          foot,
           p.exact >= 3 ? "Lock a forecast" : "Preview a weight",
           () => plan({ ...t }),
           "strong",
         );
+      button(foot, "Log this setup", () => addTarget(t));
     }
-    button(row(content), "How it works", () => {
+    button(foot, "How it works", () => {
       $("sheet").close();
       location.hash = "model";
     });
