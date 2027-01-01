@@ -13,6 +13,8 @@ from .reps import verify, write
 
 PINS = {
     "rir.xlsx": "ad993aba885b86aea671746b748a43d0e4586de8f03c53d3494b6e39868391d9",
+    "sm.csv": "5c3480b8578cc56429ece8c0c4650354fc80036f80907dd95fe2ca798d4be1d8",
+    "kk.csv": "01c3fc8ce3e8d2aaca4d3ce60582d3a365aa6e54f1cad49ca418c20265cfadc5",
 }
 TRUSTS = (0, 0.25, 0.5, 0.75, 1)
 LIMIT = 2  # reps
@@ -65,7 +67,7 @@ def read(text, key):
     groups = defaultdict(list)
     for i, r in enumerate(csv.DictReader(io.StringIO(text))):
         if key == "KK":
-            at = datetime.fromisoformat(r["Day"] + "T" + r["Hour"])
+            at = datetime.strptime(r["Day"] + r["Hour"], "%Y-%m-%d%H:%M:%S")
             name, order = r["Exercise_Name"], float(r["Set_Order"])
             load, reps, rpe = r["Weight"], r["Reps"], r["RPE"]
         else:
@@ -129,7 +131,9 @@ def main(folder, out):
     write(out / "worth.csv", worth(rows))
     scores = []
     for key, name in (("KK", "kk.csv"), ("SM", "sm.csv")):
-        series = read((folder / name).read_text("utf-8-sig"), key)
+        data = (folder / name).read_bytes()
+        verify(data, PINS[name])
+        series = read(data.decode("utf-8-sig"), key)
         rng = np.random.default_rng(20270101)
         for trust in TRUSTS:
             errors = first_sets(series, trust)

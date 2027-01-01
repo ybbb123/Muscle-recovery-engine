@@ -27,3 +27,16 @@ Trust 0 ignores RPE. Trust 1 believes it fully.
 ## 3. Decision
 
 RPE enters the forecast only if trust 0.5 beats trust 0 on **both** logs for first sets. If it does not, RPE is shown but not used. The trust in the app is the smaller of 0.5 and the worth found in part 1, whatever value scores best in part 2. An RPE never makes a set unusable, and never moves a result by more than two reps.
+
+## Added after seeing parts 1 and 2
+
+Part 2 failed: any trust above 0 made both logs worse. In a log the rating is an outcome. Lifters repeat their reps and the effort varies, so the rating says little about the reps they will write down next.
+
+That leaves a different question, where a rating should matter: **the lifter plans a different effort from last time**. Logs never record a plan, but the study in part 1 does. Written before computing part 3:
+
+## 3b. Planning a different effort
+
+- **Data.** The study in part 1. First set of each exercise, sessions 2 to 6, forecast from the session before.
+- **Forecast.** Reps at one stopping point (four left, two left, failure) from reps at another, in the earlier session. Move the reps by `trust × (left then − left planned)`, then convert between loads with the app's Epley rule.
+- **Six directions**, each person's errors averaged, people weighted equally. Trusts 0, 0.5, 0.75, 1, 1.25. 95% intervals from resampling people 10,000 times.
+- **Decision.** RPE is used only when the planned effort differs from the logged one, and only if trust 1 beats trust 0 with an interval excluding zero in both exercises. The app then uses whichever of 0.5, 0.75 and 1 has the lowest error averaged over the two exercises. It never goes above 1. With no plan given, the forecast assumes the usual effort and RPE changes nothing.
