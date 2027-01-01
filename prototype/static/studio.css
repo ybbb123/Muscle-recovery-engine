@@ -27,8 +27,10 @@
   border-radius: 7px;
   font-size: 12px;
 }
-#views button:hover {
-  color: var(--ink);
+@media (hover: hover) {
+  #views button:hover {
+    color: var(--ink);
+  }
 }
 #views button[aria-pressed="true"] {
   background: white;
@@ -57,19 +59,25 @@
   cursor: pointer;
   mix-blend-mode: multiply;
   vector-effect: non-scaling-stroke;
-  transition: fill 0.2s ease;
 }
 #atlas .logged,
 #content .movement path.logged {
   fill: var(--tone);
   fill-opacity: 0.87;
 }
-#atlas path:hover,
 #atlas.focused .selected {
   stroke: #46211a;
   stroke-width: 1.35;
   stroke-linejoin: round;
   fill-opacity: 1;
+}
+@media (hover: hover) {
+  #atlas path:hover {
+    stroke: #46211a;
+    stroke-width: 1.35;
+    stroke-linejoin: round;
+    fill-opacity: 1;
+  }
 }
 #zoom {
   position: absolute;
@@ -254,9 +262,11 @@ aside {
 .arrow .icon {
   width: 15px;
 }
-.arrow:hover {
-  color: #842708;
-  background: white;
+@media (hover: hover) {
+  .arrow:hover {
+    color: #842708;
+    background: white;
+  }
 }
 #ranking {
   margin: 10px 0 5px;
@@ -275,11 +285,13 @@ aside {
   border-radius: 0;
   border-bottom: 1px solid #eff0f1;
 }
-.regionLine:hover {
-  background: #fafafa;
+@media (hover: hover) {
+  .regionLine:hover {
+    background: #fafafa;
+  }
 }
 .regionLine:last-child {
-  border: 0;
+  border-color: transparent;
 }
 .regionLine .icon {
   color: #83878e;
@@ -626,7 +638,8 @@ aside {
   gap: 8px;
 }
 .transport button {
-  width: 70px;
+  width: 88px;
+  flex-shrink: 0;
 }
 .transport input {
   flex: 1;

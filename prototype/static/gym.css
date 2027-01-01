@@ -99,34 +99,29 @@ select,
 summary {
   cursor: pointer;
 }
-button,
-a,
-select {
-  transition:
-    background 0.16s ease,
-    color 0.16s ease,
-    border-color 0.16s ease;
-}
 button {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 8px;
 }
-button:hover,
-button[aria-pressed="true"],
-select:hover {
+button[aria-pressed="true"] {
   background: #e9ebed;
 }
-button:active {
-  transform: translateY(1px);
+@media (hover: hover) {
+  button:hover,
+  select:hover {
+    background: #e9ebed;
+  }
 }
 button.strong {
   background: #d43c14;
   color: white;
 }
-button.strong:hover {
-  background: #c73914;
+@media (hover: hover) {
+  button.strong:hover {
+    background: #c73914;
+  }
 }
 button.border,
 input,
@@ -134,9 +129,11 @@ select {
   background: white;
   border-color: #dfe1e4;
 }
-button.border:hover {
-  background: #fafafa;
-  border-color: #c2c4c7;
+@media (hover: hover) {
+  button.border:hover {
+    background: #fafafa;
+    border-color: #c2c4c7;
+  }
 }
 .plain,
 .weak {
@@ -144,9 +141,11 @@ button.border:hover {
   padding: 5px;
   min-height: 32px;
 }
-.plain:hover,
-.weak:hover {
-  background: var(--faint);
+@media (hover: hover) {
+  .plain:hover,
+  .weak:hover {
+    background: var(--faint);
+  }
 }
 input,
 select {
@@ -230,18 +229,13 @@ nav a {
   height: 100%;
   letter-spacing: -0.015em;
 }
-nav a[aria-current],
-nav a:hover {
+nav a[aria-current] {
   color: var(--ink);
 }
-nav a[aria-current]::after {
-  content: "";
-  position: absolute;
-  height: 3px;
-  bottom: 0;
-  width: 100%;
-  background: var(--accent);
-  border-radius: 2px;
+@media (hover: hover) {
+  nav a:hover {
+    color: var(--ink);
+  }
 }
 nav a[aria-current] .icon {
   color: var(--accent);
@@ -262,9 +256,11 @@ nav a[aria-current] .icon {
   border-left: 1px solid var(--edge);
   border-radius: 0;
 }
-#profile:hover {
-  color: var(--hot);
-  background: white;
+@media (hover: hover) {
+  #profile:hover {
+    color: var(--hot);
+    background: white;
+  }
 }
 #profile i .icon {
   width: 15px;
@@ -505,9 +501,11 @@ dialog > .line:first-child {
   overflow: hidden;
   border-radius: 12px;
 }
-.tile:hover {
-  background: white;
-  border-color: var(--accent);
+@media (hover: hover) {
+  .tile:hover {
+    background: white;
+    border-color: var(--accent);
+  }
 }
 .tile video,
 .noClip {
@@ -595,12 +593,6 @@ dialog > .line:first-child {
     font-size: 11px;
     letter-spacing: 0;
   }
-  nav a[aria-current]::after {
-    bottom: auto;
-    top: 0;
-    width: 32px;
-    height: 2px;
-  }
   nav .icon {
     width: 21px;
     height: 21px;
@@ -684,12 +676,6 @@ dialog > .line:first-child {
   }
   .actions button {
     font-size: 12px;
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  * {
-    transition: none !important;
-    animation: none !important;
   }
 }
 #saved:not(:empty) {
