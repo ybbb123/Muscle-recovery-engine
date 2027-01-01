@@ -3,8 +3,19 @@ import { anatomy } from "./atlas.js";
 import { learn, targets, hour, signal } from "./twin.js";
 import { project } from "./journal.js";
 import { enter, still } from "./feedback.js";
+import { ready, recovery, wait } from "./recovery.js";
 
 const $ = (id) => document.getElementById(id);
+export const levels = {
+  wait: "Recovering",
+  partial: "Partly ready",
+  ready: "Likely ready",
+  none: "No work in 7 days",
+};
+// Nobody needs to read more than 100% of normal, or a chance to the percent.
+const percent = (n) => Math.min(100, Math.round(n));
+const odds = (f) => Math.round(f.chance * 20) * 5 + "%";
+const between = (f) => percent(f.range[0]) + "–" + percent(f.range[1]) + "%";
 const dec = (n) => n.toFixed(1);
 const setText = (n) => n + (n === 1 ? " set" : " sets");
 const area = (id) => anatomy.find((g) => g.id === id)?.name;
@@ -221,7 +232,10 @@ export function studio({
       previews.disconnect();
       $("shelf").replaceChildren();
     }
-    if (page === "overview" && current) ranking($("ranking"));
+    if (page === "overview" && current) {
+      ranking($("ranking"));
+      recoveries($("recovery"));
+    }
     window.scrollTo(0, 0);
   }
   for (const g of moves) $("filter").add(new Option(g.name, g.id));
@@ -452,7 +466,82 @@ export function studio({
     });
   };
 
+  // The likely range on a scale from half of normal strength to normal.
+  function track(parent, f) {
+    const at = (n) => Math.max(0, (percent(n) - 50) * 2);
+    const bar = el(parent, "span", null, "track");
+    bar.dataset.role = f.level;
+    bar.setAttribute("aria-hidden", "true");
+    const fill = el(bar, "i");
+    fill.style.left = at(f.range[0]) + "%";
+    fill.style.right = 100 - at(f.range[1]) + "%";
+    el(bar, "b").style.left = at(f.estimate) + "%";
+  }
+  function recovered(id, box) {
+    const f = current.recovery[id];
+    const card = el(box, "div", null, "recovered");
+    if (current.paused)
+      return note(
+        card,
+        "Recovery is paused until you review the possible overlap above.",
+      );
+    if (!f)
+      return note(
+        card,
+        "No logged work in the last 7 days. Studies of recovery stop there, so there is no estimate.",
+      );
+    const top = el(card, "div", null, "line");
+    el(top, "strong", percent(f.estimate) + "%");
+    el(top, "span", "recovered");
+    el(top, "span", levels[f.level], "level").dataset.role = f.level;
+    track(card, f);
+    const ends = el(card, "div", null, "line scale");
+    el(ends, "span", "50% of normal strength");
+    el(ends, "span", "100%");
+    for (const [label, value] of [
+      ["Likely range", between(f)],
+      ["Chance ready", odds(f)],
+    ]) {
+      const r = el(card, "div", null, "line score");
+      el(r, "span", label);
+      el(r, "b", value);
+    }
+    const left = f.level === "ready" ? 0 : wait(f);
+    if (left)
+      note(
+        card,
+        "Likely ready in about " +
+          (left < 48
+            ? Math.ceil(left) + (left <= 1 ? " hour." : " hours.")
+            : Math.round(left / 24) + " days."),
+      );
+    const { item, row, role } = f.entry;
+    note(
+      card,
+      "Ready means strength back to at least " +
+        ready +
+        "% of normal. Based on " +
+        (item.move ? name(item) : "logged work") +
+        ", " +
+        age(row.at, current.now).toLowerCase() +
+        (role === "secondary"
+          ? ", where this muscle helps. It is treated as fully trained."
+          : "."),
+    );
+    note(
+      card,
+      {
+        usual: "You trained this muscle in the four weeks before.",
+        unfamiliar:
+          "You had not trained this muscle in the four weeks before. Studies of unfamiliar work used very hard sessions, so this may be too cautious.",
+        unknown:
+          "Your journal does not show whether you were used to this work, so the range is wide.",
+      }[f.kind] +
+        " These are odds from studies. Soreness, pain and how you feel come first.",
+    );
+  }
   function regional(id, box) {
+    recovered(id, box);
     const probes = current.probes.get(id) || [];
     el(box, "b", "Lift history · " + signal(probes));
     for (const p of probes)
@@ -471,7 +560,7 @@ export function studio({
     note(
       box,
       probes.length
-        ? "These lifts involve this region. Muscle recovery remains unknown."
+        ? "These lifts involve this region. They forecast reps, not recovery."
         : "No matching primary lift with enough history.",
     );
   }
@@ -496,6 +585,73 @@ export function studio({
       location.hash = "exercises";
     });
   }
+  function thumbnail(parent, g) {
+    const thumb = el(parent, "span", null, "thumb");
+    const art = $(g.front ? "frontArt" : "backArt");
+    const path = art.querySelector('[data-region="' + g.id + '"]');
+    const { x, y, width, height } = path.getBBox();
+    const size = Math.max(width, height) * 1.76;
+    const svg = document.createElementNS(art.namespaceURI, "svg");
+    svg.setAttribute(
+      "viewBox",
+      [x + width / 2 - size / 2, y + height / 2 - size / 2, size, size].join(
+        " ",
+      ),
+    );
+    svg.setAttribute("aria-hidden", "true");
+    svg.append(art.querySelector("image").cloneNode(), path.cloneNode());
+    thumb.append(svg);
+    return thumb;
+  }
+  // Least ready first. Muscles with no recent work have no estimate.
+  function recoveries(parent, all = false) {
+    const entries = moves
+      .map((g, j) => ({ g, i: j + 1, f: current.recovery[g.id] }))
+      .filter((r) => r.f)
+      .sort((a, b) => a.f.chance - b.f.chance || a.f.hours - b.f.hours);
+    const list = all ? entries : entries.slice(0, 4);
+    renew(parent, list.map((r) => r.g.id + r.f.level).join());
+    parent.replaceChildren();
+    if (!list.length)
+      return note(
+        parent,
+        current.paused
+          ? "Paused until you review the possible overlap above."
+          : "Log a workout to see how recovered each muscle is likely to be.",
+      );
+    const head = el(parent, "div", null, "recoveryHead");
+    el(head, "span", "Recovered");
+    el(head, "span", "Chance ready");
+    for (const { g, i, f } of list) {
+      const b = button(
+        parent,
+        null,
+        () => inspect(i),
+        "regionLine recoveryLine",
+      );
+      thumbnail(b, g).dataset.role = f.level;
+      const title = el(b, "span", null, "who");
+      el(title, "b", g.name);
+      el(title, "small", levels[f.level]);
+      track(b, f);
+      el(b, "span", percent(f.estimate) + "%", "sets");
+      el(b, "span", odds(f), "when");
+      b.append(icon("next"));
+    }
+  }
+  $("allRecovery").onclick = () => {
+    modal("Recovery now");
+    note(
+      content,
+      "The bar is the likely range of strength, from half of normal to normal. Chance ready is the chance of at least " +
+        ready +
+        "% of normal strength. Muscles without work in the last 7 days are not listed.",
+    );
+    recoveries(el(content, "div"), true);
+  };
+  $("recoveryInfo").onclick = () => {
+    location.hash = "model";
+  };
   function ranking(parent, all = false) {
     const { range, now } = current;
     const entries = moves
@@ -513,22 +669,7 @@ export function studio({
       ? entries
       : entries.filter((r) => r.n).slice(0, 4)) {
       const b = button(parent, null, () => inspect(i), "regionLine");
-      const thumb = el(b, "span", null, "thumb");
-      const front = !!g.front;
-      const art = $(front ? "frontArt" : "backArt");
-      const path = art.querySelector('[data-region="' + g.id + '"]');
-      const { x, y, width, height } = path.getBBox();
-      const size = Math.max(width, height) * 1.76;
-      const svg = document.createElementNS(art.namespaceURI, "svg");
-      svg.setAttribute(
-        "viewBox",
-        [x + width / 2 - size / 2, y + height / 2 - size / 2, size, size].join(
-          " ",
-        ),
-      );
-      svg.setAttribute("aria-hidden", "true");
-      svg.append(art.querySelector("image").cloneNode(), path.cloneNode());
-      thumb.append(svg);
+      thumbnail(b, g);
       el(b, "b", g.name);
       const bars = el(b, "span", null, "bars");
       bars.dataset.role = rows[0]
@@ -754,7 +895,7 @@ export function studio({
     add();
     update();
   };
-  function render({ state, range, now, mode, active }) {
+  function render({ state, range, now, mode, active, visible, pending }) {
     const previous = current?.mode === mode ? current.ts[selected] : null;
     const ts = targets(state, now).filter((t) => db.has(t.move));
     selected = Math.max(
@@ -771,7 +912,19 @@ export function studio({
         probes.get(id).push({ ...p.forecast(now), n: p.n, t });
       }
     });
-    current = { ts, models, now, range, probes, state, mode };
+    const paused = pending.length > 0;
+    current = {
+      ts,
+      models,
+      now,
+      range,
+      probes,
+      state,
+      mode,
+      paused,
+      visible,
+      recovery: paused ? {} : recovery(visible, db, now),
+    };
     $("status").textContent = mode === "sample" ? "Demo journal" : "My journal";
     const today = $("today");
     today.replaceChildren(
@@ -787,6 +940,7 @@ export function studio({
     $("probe").replaceChildren();
     regional(anatomy[active].id, $("probe"));
     ranking($("ranking"));
+    recoveries($("recovery"));
     forecast();
     const accuracy = $("accuracy");
     accuracy.replaceChildren();
@@ -810,6 +964,11 @@ export function studio({
       );
   }
   const tip = $("tip");
+  function onMap(id, side) {
+    const f = recovery(current.visible, db, current.now, side)[id];
+    if (current.paused || !f) return levels.none;
+    return percent(f.estimate) + "% recovered · " + odds(f) + " chance ready";
+  }
   for (const path of $("atlas").querySelectorAll("path")) {
     path.onpointermove = (e) => {
       if (e.pointerType === "touch" || $("sheet").open) return;
@@ -825,13 +984,15 @@ export function studio({
         " · " +
         side +
         " · " +
-        ($("metric").selectedIndex === 2
-          ? signal(
-              (current.probes.get(id) || []).filter(
-                (p) => p.t.side === "both" || p.t.side === side,
-              ),
-            )
-          : setText(total(entries)));
+        ($("metric").value === "Recovery now"
+          ? onMap(id, side)
+          : $("metric").value === "Lift history"
+            ? signal(
+                (current.probes.get(id) || []).filter(
+                  (p) => p.t.side === "both" || p.t.side === side,
+                ),
+              )
+            : setText(total(entries)));
       tip.style.left =
         Math.min(rect.width - tip.offsetWidth - 5, e.clientX - rect.left + 12) +
         "px";

@@ -2,10 +2,11 @@
 
 [Launch and setup](../../README.md) · [Desktop](desktop.png) · [Phone](phone.png) · [Simulation](simulation.png) · [Movement player](movement.png) · [Reproducible synthetic example](../../examples/forecast.mjs)
 
-**What is measured?** Recorded repetitions on the first working set. The [new estimator](../personal/README.md) uses the history of the same exercise, equipment basis, setup, side and target effort. The map shows the history available for linked lifts. Tissue readiness remains unknown.
+**What is measured?** Recorded repetitions on the first working set. The [new estimator](../personal/README.md) uses the history of the same exercise, equipment basis, setup, side and target effort. The map shows [how recovered each muscle is likely to be](../recovery/README.md), from studies of strength after training. Nothing here measures your tissue.
 
 ## Try the workflow
 
+1. **Recovery now** lists the least ready muscles first. Each row shows the likely strength as a share of normal, its range and the chance of being ready. Choose a muscle on the list or the map for the reasons behind it.
 1. The demo has 72 scripted workouts across three targets. In **Performance forecast**, choose a lift and inspect recent results with the pointer or arrow keys. The final point is the next estimate. The horizontal axis counts visits.
 2. Use **Simulate workout** to preview the proposed volume and muscle involvement. You can set the interval before a later test. No rep difference is attributed to the plan. Nothing is saved.
 3. Open **Exercises** and search for a movement. Use play, pause, speed and scrubbing. In supported entries switch between roles. The animated figure uses colours already present in the source video. The adjacent atlas uses the project's provisional links. The two can disagree.

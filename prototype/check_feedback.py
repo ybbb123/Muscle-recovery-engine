@@ -80,7 +80,13 @@ with sync_playwright() as pw:
         press_all(page, screen, "#sheet")
 
     press_all(page, "Overview", "body")
-    for name in ("Simulate workout", "View all muscles", "Details", "Demo journal"):
+    for name in (
+        "Simulate workout",
+        "View all recovery",
+        "View all muscles",
+        "Details",
+        "Demo journal",
+    ):
         click(name)
         dialog(name)
         close.click()

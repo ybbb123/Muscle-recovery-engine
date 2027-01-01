@@ -100,14 +100,30 @@
             </div>
             <div class="mapBase line">
               <select id="metric" aria-label="Map mode">
+                <option selected>Recovery now</option>
                 <option>Involvement</option>
-                <option selected>Last trained</option>
+                <option>Last trained</option>
                 <option>Lift history</option>
               </select>
               <div id="legend"></div>
             </div>
           </section>
           <aside>
+            <section class="recovery">
+              <div class="line">
+                <h2>Recovery now</h2>
+                <button
+                  id="recoveryInfo"
+                  class="plain"
+                  data-icon="info"
+                  aria-label="How recovery is estimated"
+                ></button>
+              </div>
+              <div id="recovery"></div>
+              <button class="plain arrow" id="allRecovery">
+                View all recovery<i data-icon="right"></i>
+              </button>
+            </section>
             <section class="forecast">
               <div class="line">
                 <h2>Performance forecast</h2>
@@ -237,6 +253,29 @@
           </p>
         </section>
         <section class="reading">
+          <h2>How recovery is estimated</h2>
+          <p>
+            Forma looks at when you last worked a muscle and at how strong
+            people were at that point in published studies. Recovered is the
+            middle forecast of strength as a share of normal. The likely range
+            held 82% of results in tests on studies it had not seen. Chance ready
+            is the chance that strength is back to at least 90% of normal.
+          </p>
+          <p>
+            Muscles you trained in the four weeks before use studies of usual
+            training. Others use studies of unfamiliar or damaging exercise,
+            where strength takes days to return. If your journal is too short to
+            tell, the two are mixed.
+          </p>
+          <p>
+            These are odds for people in studies, not a measurement of your
+            muscle. After usual training most people are close to normal within
+            a day, so the exact hour adds little and the chance errs low. One
+            small study found women recovered much more slowly. Forma cannot see
+            soreness, sleep, illness or injury.
+          </p>
+        </section>
+        <section class="reading">
           <h2>Reading the model</h2>
           <p>
             Log the first working set of a workout with a consistent setup,
@@ -269,7 +308,7 @@
         <section>
           <p class="sourceIntro">
             Every study, dataset and project behind Forma. “In the engine” means
-            the fatigue model is built on it or fitted to it. “Used in tests”
+            the forecasts are built on it or fitted to it. “Used in tests”
             means we checked forecasts against it.
           </p>
           <div class="filters">

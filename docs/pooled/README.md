@@ -13,7 +13,7 @@ About 2,700 open papers were screened. The usable ones give 18 studies of sets t
 | Strength on the days after **unfamiliar or damaging** exercise | **Predictable.** Error falls by about 7 to 8 points |
 | Strength on the days after **usual** training | **Not shown.** People are back within about 1 to 5% after a day, close to measurement noise |
 
-The app uses the next-set results, as [described below](#in-the-app). It does not use the recovery results.
+The app uses the next-set results, as [described below](#in-the-app). The same recovery files now drive its [recovery forecast](../recovery/README.md).
 
 [Study averages](sets.csv) · [Scores by study](new-lifter.csv) · [Totals](new-lifter-summary.csv) · [Differences with intervals](contrasts.csv) · [People](people.csv) · [Fitted rates](rates.csv) · [Repeat tests](repeats.csv) · [Recovery](recovery.csv) · [Error ranges](ranges.csv) · [Code](../../experiments/pooled.mjs)
 

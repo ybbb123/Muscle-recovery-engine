@@ -2,12 +2,13 @@ import { benchmark } from "./evidence.js";
 import { sources } from "./sources.js";
 import { icon } from "./icons.js";
 import { player } from "./motion.js";
-import { studio } from "./studio.js";
+import { levels, studio } from "./studio.js";
 import { demo as sample } from "./fixture.js";
 import { follow } from "./session.js";
 import { learn } from "./twin.js";
 import { atlas, anatomy } from "./atlas.js";
 import { recency } from "./coverage.js";
+import { recovery } from "./recovery.js";
 import { ask, enter, reflow, segmented, shake, toast } from "./feedback.js";
 import {
   empty,
@@ -221,14 +222,28 @@ function render() {
   $("mode").textContent =
     mode === "mine" ? "View demo" : "Switch to my journal";
   const range = project(visible, db, now - day * +$("days").value, now);
-  const signals = app.render({ state, range, now, mode, active });
-  const historyMode = $("metric").selectedIndex === 2;
+  const signals = app.render({
+    state,
+    range,
+    now,
+    mode,
+    active,
+    visible,
+    pending,
+  });
+  const metric = $("metric").value;
+  const historyMode = metric === "Lift history",
+    byRecovery = metric === "Recovery now";
   const labels = {
     Established: "above",
     Early: "uncertain",
     "No baseline": "none",
   };
-  const times = $("metric").selectedIndex === 1;
+  const times = metric === "Last trained";
+  const recovered = byRecovery && {
+    left: recovery(visible, db, now, "left"),
+    right: recovery(visible, db, now, "right"),
+  };
   const shown = times
     ? Object.fromEntries(
         Object.entries(range.groups).map(([id, a]) => [
@@ -255,7 +270,11 @@ function render() {
             : "mixed";
     const modeRole = historyMode
       ? labels[signals(path.dataset.region, side)]
-      : role;
+      : recovered
+        ? pending.length
+          ? "none"
+          : (recovered[side][path.dataset.region]?.level ?? "none")
+        : role;
     path.dataset.role = modeRole;
     path.classList.toggle("logged", modeRole !== "none");
   }
@@ -267,21 +286,23 @@ function render() {
     b.setAttribute("aria-pressed", b.textContent.toLowerCase() === view);
   slide();
   $("legend").replaceChildren();
-  const legend = historyMode
-    ? {
-        above: "Established",
-        uncertain: "Early",
-        none: "No baseline",
-      }
-    : times
+  const legend = recovered
+    ? levels
+    : historyMode
       ? {
-          day: "<24h",
-          two: "24–48h",
-          week: "2–7d",
-          ...($("days").value !== "7" ? { older: "7d+" } : {}),
-          none: "No log",
+          above: "Established",
+          uncertain: "Early",
+          none: "No baseline",
         }
-      : roles;
+      : times
+        ? {
+            day: "<24h",
+            two: "24–48h",
+            week: "2–7d",
+            ...($("days").value !== "7" ? { older: "7d+" } : {}),
+            none: "No log",
+          }
+        : roles;
   for (const [k, t] of Object.entries(legend))
     el($("legend"), "span", t).dataset.role = k;
   const details = $("details"),
@@ -306,7 +327,7 @@ function render() {
     );
   }
   $("limits").textContent =
-    "Estimated involvement from logged work. Recovery is unverified. Unspecified sides appear on both.";
+    "Estimated involvement from logged work. Recovery comes from study averages, not from measuring you. Unspecified sides appear on both.";
   const c = $("conflict");
   c.hidden = !pending.length;
   c.replaceChildren();

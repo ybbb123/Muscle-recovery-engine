@@ -74,7 +74,7 @@ On squats they tended to have more left than they thought, most of all in set 1.
 
 ## Recovery between days
 
-- **Usual training:** the earlier average curve beat "fully recovered" in four of five studies, which meets the planned bar. The mean gain was only about one point, 4.9 against 5.8. Nobody should see a recovery score based on that.
+- **Usual training:** the earlier average curve beat "fully recovered" in four of five studies, which meets the planned bar. The mean gain was only about one point, 4.9 against 5.8. Nobody should see a recovery score based on that alone. The app's later [recovery forecast](../recovery/README.md) shows a range and a chance instead.
 - **Women may need longer.** After the same squat session, strength was 25% down at 24 h in eight women and 8% down in 11 men. At 72 h the women were still 16% down. This is one small study.
 - **Damaging training:** the earlier curve was worse than no change (11.2 against 8.9 points). Trained men lost 7 to 11% after a day, not the 24% it expected. The earlier studies mostly used exercise people were not used to.
 
