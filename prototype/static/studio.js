@@ -980,9 +980,9 @@ export function studio({
       );
   }
   const tip = $("tip");
-  function onMap(id, side) {
-    const f = recovery(current.visible, db, current.now, side)[id];
-    if (current.paused || !f) return levels.none;
+  function onMap(id) {
+    const f = current.recovery[id];
+    if (!f) return levels.none;
     return percent(f.estimate) + "% recovered · " + odds(f) + " chance ready";
   }
   for (const path of $("atlas").querySelectorAll("path")) {
@@ -991,23 +991,14 @@ export function studio({
       const rect = $("stage").getBoundingClientRect(),
         id = path.dataset.region;
       tip.hidden = false;
-      const side = path.dataset.side === "L" ? "left" : "right";
-      const entries = (current.range.groups[id] || []).filter(
-        (r) => !["left", "right"].includes(r.item.side) || r.item.side === side,
-      );
+      const entries = current.range.groups[id] || [];
       tip.textContent =
         area(id) +
         " · " +
-        side +
-        " · " +
         ($("metric").value === "Recovery now"
-          ? onMap(id, side)
+          ? onMap(id)
           : $("metric").value === "Lift history"
-            ? signal(
-                (current.probes.get(id) || []).filter(
-                  (p) => p.t.side === "both" || p.t.side === side,
-                ),
-              )
+            ? signal(current.probes.get(id) || [])
             : setText(total(entries)));
       tip.style.left =
         Math.min(rect.width - tip.offsetWidth - 5, e.clientX - rect.left + 12) +

@@ -140,6 +140,13 @@ const width = 887,
   height = 1774;
 export function atlas(svg, select) {
   const paths = [];
+  // A muscle answers the pointer as one: left and right, front and back.
+  const light = (index, name) => {
+    for (const p of paths) p.path.classList.toggle(name, p.index === index);
+  };
+  const unlight = (...names) => {
+    for (const p of paths) p.path.classList.remove(...names);
+  };
   for (const [index, group] of anatomy.entries()) {
     for (const face of ["front", "back"]) {
       if (!group[face]) continue;
@@ -152,6 +159,15 @@ export function atlas(svg, select) {
         path.dataset.face = face;
         path.dataset.side = (face === "front") === mirrored ? "L" : "R";
         path.onclick = () => select(index, face);
+        // Listeners, because the page sets its own handlers for the label.
+        const on = (type, act) => path.addEventListener(type, act);
+        on("pointerenter", (e) => {
+          if (e.pointerType !== "touch") light(index, "hover");
+        });
+        on("pointerdown", () => light(index, "pressed"));
+        on("pointerup", () => unlight("pressed"));
+        for (const type of ["pointerleave", "pointercancel"])
+          on(type, () => unlight("hover", "pressed"));
         svg.querySelector("#" + face + "Art").append(path);
         paths.push({ path, index, face });
       }
