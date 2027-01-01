@@ -1,0 +1,21 @@
+study,exercise,people,rest,stop,rir,repeat,share,engine,last,engine_last
+refalo2023,bench press,12 men,240,failure,0,58.3333,4.0409,0.5872,5,5.0705
+refalo2023,bench press,12 women,240,failure,0,50,12.3742,7.7462,8,6.7606
+refalo2023,bench press,12 men,240,1 rep left,1,45.4545,16.9197,12.2916,6,4.6479
+refalo2023,bench press,12 women,240,1 rep left,1,35.7143,26.6599,22.0319,9,5.9155
+refalo2023,bench press,12 men,240,3 reps left,3,33.3333,29.0409,24.4128,6,3.8028
+refalo2023,bench press,12 women,240,3 reps left,3,25,37.3742,32.7462,9,5.0705
+granada2024,bench press,23 mixed,60,0.45 m/s,6.0000,27.5000,16.2826,35.5713,2.9000,1.0312
+granada2024,bench press,23 mixed,180,0.45 m/s,6.6000,4.9020,38.8806,45.0358,3.4000,1.3536
+granada2024,bench press,23 mixed,300,0.45 m/s,6.2000,2.6316,44.6598,42.5528,3.7000,1.9377
+granada2024,bench press,23 mixed,60,0.35 m/s,3.9000,42.0765,5.2558,20.9948,3.4000,1.5726
+granada2024,bench press,23 mixed,180,0.35 m/s,3.9000,20.7650,23.0175,29.1728,4.6000,2.4286
+granada2024,bench press,23 mixed,300,0.35 m/s,4.1000,9.0395,34.7430,32.6361,5.1000,3.0085
+granada2024,bench row,23 mixed,60,0.65 m/s,2.4000,27.1930,16.5896,35.8784,5.1000,1.9593
+granada2024,bench row,23 mixed,180,0.65 m/s,3.3000,6.9652,36.8174,42.9726,6.2000,2.6675
+granada2024,bench row,23 mixed,300,0.65 m/s,2.8000,3.2407,41.4678,39.3608,6.8000,3.6714
+granada2024,bench row,23 mixed,60,0.55 m/s,0,39.8693,6.5148,23.2021,5.7000,2.6295
+granada2024,bench row,23 mixed,180,0.55 m/s,0,12.0000,31.7826,37.9378,8.2000,3.9813
+granada2024,bench row,23 mixed,300,0.55 m/s,0,7.3394,36.4431,34.3362,9.7000,5.5581
+percussion2021,bench press,12 controls,180,30% velocity loss,1.5571,17.1091,26.6734,32.8287,8.3000,4.4989
+myotonometry2026,bench press,20 men,180,30% velocity loss,5.9071,17.5060,26.2766,32.4318,5,2.7670

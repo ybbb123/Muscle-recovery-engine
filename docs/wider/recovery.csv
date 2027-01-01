@@ -1,0 +1,19 @@
+study,kind,people,hours,change,average
+limerick2018,usual,11 men,24,-7.8148,-2.5613
+limerick2018,usual,11 men,48,-2.6469,-0.1938
+limerick2018,usual,11 men,72,0.2994,1.7234
+limerick2018,usual,8 women,24,-24.6768,-2.5613
+limerick2018,usual,8 women,48,-24.3101,-0.1938
+limerick2018,usual,8 women,72,-15.9985,1.7234
+capsaicin2023,usual,25 men,24,-2.1978,-2.5613
+refalo2023,usual,12 men and 12 women,24,-3.0000,-2.5613
+lincoln2019,usual,10 men,24,-10.3627,-2.5613
+lincoln2019,usual,10 men,48,-10.3627,-0.1938
+cherry2021,usual,13 men,24,1.4580,-2.5613
+cherry2021,usual,13 men,48,0.3905,-0.1938
+damage2019,damaging,9 young trained men,24,-6.7784,-23.5173
+damage2019,damaging,9 young trained men,72,-1.4977,-15.5950
+damage2019,damaging,9 middle-aged trained men,24,-10.9815,-23.5173
+damage2019,damaging,9 middle-aged trained men,72,-1.2486,-15.5950
+damage2019,damaging,9 middle-aged untrained men,24,-15.7223,-23.5173
+damage2019,damaging,9 middle-aged untrained men,72,-17.0316,-15.5950

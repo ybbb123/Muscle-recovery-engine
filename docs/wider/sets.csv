@@ -1,0 +1,20 @@
+study,lab,source,exercise,region,load,people,rest,reps
+kim2022,kim,doi:10.7236/IJIBC.2022.14.4.163,bench press,upper,65,16 men,60,20.19 9.31 6.38 5.25 4.56
+kim2022,kim,doi:10.7236/IJIBC.2022.14.4.163,biceps curl,upper,65,16 men,60,20.63 7.75 5.13 4.25 3.88
+kim2022,kim,doi:10.7236/IJIBC.2022.14.4.163,bench press,upper,65,16 men,180,20.19 14.50 11.31 9.81 8.63
+kim2022,kim,doi:10.7236/IJIBC.2022.14.4.163,biceps curl,upper,65,16 men,180,20.56 12.25 8.81 7.31 6.63
+franz2025,franz,PMC11832360,biceps curl,upper,75,10 men,60,11.5 5.20 3.60 3.20
+franz2024,franz,PMC10757371,knee extension,lower,75,10 men,60,11.2 8.0 6.7 6.4
+franz2024,franz,PMC10757371,knee extension,lower,30,10 men,60,28.7 17.6 14.6 14.2
+oxygen2024,oxygen,PMC11511377,bench press,upper,75,44 men,120,13.4 7.8 5.2 4.6 4.3
+oxygen2024,oxygen,PMC11511377,bench press,upper,75,17 women,120,13.4 9.2 6.8 5.9 4.9
+loadvelocity2026,loadvelocity,PMC12980983,squat,lower,70,28 men,120,13.7 8.2 6.3 5.3 4.2
+backgrounds2014,backgrounds,PMC3944574,half squat,lower,80,8 runners,120,12 11 12 12
+backgrounds2014,backgrounds,PMC3944574,half squat,lower,80,11 mixed athletes,120,10 10 8 7
+backgrounds2014,backgrounds,PMC3944574,half squat,lower,80,7 strength athletes,120,10 8 7 7
+tempocurl2021,tempo,PMC8670796,biceps curl,upper,60,group of 20 mixed,120,14.2 13.2 10.9
+temposquat2025,tempo,PMC11754408,squat,lower,60,group of 18 mixed,120,14.5 13.1 11.1
+calf2020,calf,PMC7326162,calf raise,lower,30,9 men,30,25.73 17.00 14.32 12.76
+grip2019,katowice,PMC6724586,bench press (close grip),upper,70,20 women,180,11.2 9.5 8.1 7.0 5.7
+grip2019,katowice,PMC6724586,bench press (wide grip),upper,70,20 women,180,12.7 10.5 8.9 7.9 6.5
+cadence2018,katowice,PMC6006544,bench press,upper,70,42 men,180,7 6 5 4 4

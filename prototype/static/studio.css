@@ -50,12 +50,7 @@
   display: block;
   position: absolute;
   inset: 0;
-  mix-blend-mode: multiply;
-}
-#atlas image,
-.thumb image,
-.movement image {
-  filter: contrast(0.78) brightness(1.13);
+  isolation: isolate;
 }
 #atlas path {
   fill: transparent;

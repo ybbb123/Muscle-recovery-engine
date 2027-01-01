@@ -1,8 +1,9 @@
 // One engine from all usable published studies. Plan: docs/pooled/protocol.md
 // Usage: node experiments/pooled.mjs docs/pooled artifacts/local/pooled
 import { readFileSync, writeFileSync } from "node:fs";
-import { EPLEY, fit, fresh, capacity, lift, oneRep, published, rest } from "../prototype/static/fatigue.js";
-import { mean, median } from "../prototype/static/personal.js";
+import { fresh, capacity, lift, oneRep, options, published, rest } from "../prototype/static/fatigue.js";
+import { mean } from "../prototype/static/personal.js";
+import { around, convert, personal, usual } from "../prototype/static/session.js";
 import { csv } from "./rest.mjs";
 
 export const table = (text) => {
@@ -20,12 +21,7 @@ export const group = (rows, key) => {
 };
 const range = (low, high, n) =>
   Array.from({ length: n }, (_, i) => low * (high / low) ** (i / (n - 1)));
-const half = (minutes) => Math.LN2 / (60 * minutes);
-export const options = [];
-for (const fast of range(0.25, 8, 21))
-  for (const slow of [10, 20, 40, 80, 160])
-    for (let share = 0; share <= 0.6001; share += 0.05)
-      options.push({ fast: half(fast), slow: half(slow), share });
+export { options };
 
 // Exploratory, added after the planned results: also learn today's capacity from
 // every set done, not only the first. Each set counts the same.
@@ -134,8 +130,7 @@ export function interval(groups, score, draws = 4000, seed = 20261229) {
   return [all[Math.floor(0.025 * draws)], all[Math.floor(0.975 * draws)]];
 }
 
-// Real people. Loads may change between sets, so convert reps with Epley.
-const convert = (s, load) => Math.max(0, EPLEY * (oneRep(s.load, s.reps) / load - 1));
+// Real people. The personal rules are the app's own code.
 export function people(rows, model) {
   const { p, kept } = model;
   const out = [];
@@ -150,22 +145,15 @@ export function people(rows, model) {
       const past = visits.slice(0, v);
       const model = ahead(sets, p[region], true);
       const again = relearn(sets, p[region]);
-      const own = past.length
-        ? ahead(sets, fit(past.map((w) => w.map((s) => ({ ...s, rir: 0 }))), { options, prior: p[region] }), true)
-        : null;
       sets.slice(1).forEach((s, i) => {
         const last = convert(sets[i], s.load);
         const line = {
           study, person, exercise, visit: v + 1, set: i + 2, actual: s.reps,
           repeat: last, share: last * kept(i + 1), model: model[i], relearn: again[i],
         };
-        if (own) {
-          const drop = past
-            .filter((w) => w.length > i + 1)
-            .map((w) => w[i + 1].reps - convert(w[i], w[i + 1].load))
-            .slice(-6);
-          line.usual = Math.max(0, last + (drop.length ? median(drop) : 0));
-          line.own = own[i];
+        if (past.length) {
+          line.usual = usual(past, sets.slice(0, i + 1), s.load).estimate;
+          line.own = personal(past, sets.slice(0, i + 1), s, p[region]);
           line.blend = (line.usual + line.own) / 2;
           line.mix = (line.usual + line.relearn) / 2;
         }
@@ -192,6 +180,26 @@ export function gap(scored, a, b) {
     mean(scored.map((f) => diff({ each: f.each.map(() => f.each[Math.floor(next() * f.each.length)]) }))),
   ).sort((x, y) => x - y);
   return { gap: mean(scored.map(diff)), low: all[100], high: all[3899] };
+}
+
+// The miss that 80% of forecasts stay within, each person counting equally within
+// a file and each file equally. held_out takes it from the other files.
+export function ranges(rows, rule) {
+  const all = [...group(rows, (r) => r.study)].map(([study, mine]) => ({
+    study, each: [...group(mine, (r) => r.person).values()] }));
+  const radius = (fs) => {
+    const miss = fs.flatMap((f) => f.each.flatMap((g) => g.map((r) =>
+      [Math.abs(r[rule] - r.actual), 1 / fs.length / f.each.length / g.length]))).sort((a, b) => a[0] - b[0]);
+    let seen = 0;
+    return miss.find(([, w]) => (seen += w) >= 0.8)[0];
+  };
+  const inside = (f, size) => mean(f.each.map((g) => mean(g.map((r) => {
+    const [low, high] = around(r[rule], size);
+    return +(r.actual >= low && r.actual <= high);
+  }))));
+  const size = radius(all);
+  return all.map((f) => ({ rule, radius: size, study: f.study, inside: inside(f, size),
+    held_out: inside(f, radius(all.filter((x) => x !== f))) }));
 }
 
 export function repeats(rows) {
@@ -272,6 +280,8 @@ if (process.argv[1] === import.meta.filename) {
   const each = people(real.filter((r) => r.study !== "retest"), { p, kept: shares(rows, "previous") });
   const start = files(each.filter((r) => r.visit === 1), ["repeat", "share", "model", "relearn"]);
   const later = files(each.filter((r) => r.visit > 1), ["repeat", "share", "model", "usual", "own", "blend", "relearn", "mix"]);
+  save("ranges", [...ranges(each.filter((r) => r.visit === 1), "share"),
+    ...["usual", "blend"].flatMap((k) => ranges(each.filter((r) => r.visit > 1), k))]);
   const tidy = (stage, f) => f.map(({ each, ...r }) => ({ stage, ...Object.fromEntries(["study", "people", "sets", "repeat", "share", "model", "usual", "own", "blend", "relearn", "mix"].map((k) => [k, r[k] ?? ""])) }));
   save("people", [...tidy("no history", start), ...tidy("with history", later)]);
   for (const [test, f, a, b] of [

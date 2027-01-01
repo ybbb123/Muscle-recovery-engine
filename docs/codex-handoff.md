@@ -1,6 +1,6 @@
 # Current local build
 
-Read the [engine plan](engine-plan.md) first, then the [every-set comparison](session/README.md) behind it. The app forecasts later sets with [session.js](../prototype/static/session.js) and records optional rest. No forecast uses rest yet.
+Read the [engine plan](engine-plan.md) first, then the [every-set comparison](session/README.md) behind it. The app forecasts later sets with [session.js](../prototype/static/session.js) and records optional rest. For studied lifts to failure it uses the [pooled engine](pooled/README.md#in-the-app), the only forecast that uses rest.
 
 Start with the [personal estimator and fresh tests](personal/README.md). Version 2 uses a load-based personal reference. There is no recovery adjustment. Read the [subsequent median comparison](median/README.md). Two new public logs with RPE and workout clocks produced one loss and one tie for the full-history median. A [second replication](median/extension/README.md) found a small win and a tie that did not survive restoring unrated history. See the [load eligibility audit](median/support/README.md) for the corrected retrospective checks. The [controlled curl and bench tests](median/controlled/README.md) are order-only. The regression that worked well in curls struggled on the timestamped logs. Keep v2. Reserve fresh lifters with prospective effort targets for confirmation. All previously scored files, including the date-only comparison, are now development data only.
 

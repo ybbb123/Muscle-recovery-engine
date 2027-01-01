@@ -676,6 +676,22 @@ function startProbe() {
     edit(draft);
   });
 }
+function expected(draft, item, j) {
+  if (item.sets[j].reps != null) return "";
+  const action = db.get(item.move)?.action;
+  const next = follow(state, draft, item, j, Date.now(), action);
+  if (!next) return "";
+  const range = next.range ? ", likely " + next.range.join(" to ") : "";
+  const why =
+    next.method === "average"
+      ? ", going by the average drop in studies"
+      : next.method === "blend"
+        ? ", from your past sets and " + +(next.rest / 60).toFixed(1) + " min rest"
+        : next.change < 0
+          ? ", allowing for your usual drop"
+          : "";
+  return "Expect about " + Math.round(next.estimate) + " reps" + range + why + ".";
+}
 let feedbackTimer;
 function feedback(text) {
   const box = $("saved");
@@ -706,6 +722,7 @@ function edit(draft) {
     const box = el(content, "div", null, "record");
     el(box, "b", idx + 1 + ". " + label(i));
     if (i.sets) {
+      const hints = [];
       reads.push(fields(box, i));
       const tag = input(box, "Superset label (optional)", i.superset);
       reads.push(() => (i.superset = tag.value.trim()));
@@ -751,7 +768,7 @@ function edit(draft) {
           }),
         );
         if (j) {
-          // Seconds of rest. No forecast uses this yet, see docs/session.
+          // Stored in seconds. Sharpens forecasts for sets to failure.
           const rest = input(
             b,
             "Rest (min)",
@@ -763,15 +780,15 @@ function edit(draft) {
             r.rest = minutes == null ? null : Math.round(minutes * 60);
           });
         }
-        const next = r.reps == null && j ? follow(state, draft, i, j) : null;
-        if (next)
-          note(
-            part,
-            "Expect about " +
-              Math.round(next.estimate) +
-              " reps" +
-              (next.change < 0 ? ", allowing for your usual drop." : "."),
-          );
+        if (j) {
+          const hint = el(part, "p");
+          hint.setAttribute("aria-live", "polite");
+          hints.push(() => {
+            const text = expected(draft, i, j);
+            if (hint.textContent !== text) hint.textContent = text;
+            hint.hidden = !text;
+          });
+        }
         if (i.sets.length > 1)
           button(
             b,
@@ -779,6 +796,17 @@ function edit(draft) {
             update(() => i.sets.splice(j, 1)),
           );
       }
+      const refresh = () => hints.forEach((fn) => fn());
+      refresh();
+      box.oninput = () => {
+        // A half-typed entry leaves the last forecast up.
+        try {
+          read();
+        } catch {
+          return;
+        }
+        refresh();
+      };
       button(
         box,
         "＋ Set",

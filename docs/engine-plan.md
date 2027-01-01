@@ -9,6 +9,7 @@ Proposed on 29 December 2026, after the project owner asked to perfect the recov
 3. **The public logs cannot settle it.** They lack rest times, most lack effort, and lifters who stop at a planned number hide their fatigue.
 
 4. **Published experiments go further than logs.** Pooling [18 studies](pooled/README.md) gives forecasts for lifters with no history, and shows how recovery differs between usual and unfamiliar training.
+5. **Wider research confirms the blend, not more.** A [second sweep](wider/README.md) of 7,712 papers found no reliable gain from adding studies, and no better rule for sets stopped early.
 
 The owner has no lifters' data to give, so published studies are the main source. More modelling on the same public logs is unlikely to help.
 
@@ -17,8 +18,8 @@ The owner has no lifters' data to give, so published studies are the main source
 | Stage | What it delivers | Finished when | Needs the owner |
 |---|---|---|---|
 | 1. Within-workout forecast | Expected reps for each next set, and a place to log rest | In the app and matching the benchmark code | No. Built |
-| 2. Rest-aware fatigue model | A published fatigue and rest model, fitted to every usable study | It beats simple rules on labs it has never seen | No. [Passed](pooled/README.md), not yet in the app |
-| 3. Put it in the app | First-session forecasts from the pooled rates, then a blend of the model and the lifter's usual drop | The app matches the tested code and shows honest error ranges | No |
+| 2. Rest-aware fatigue model | A published fatigue and rest model, fitted to every usable study | It beats simple rules on labs it has never seen | No. [Passed](pooled/README.md) at first, then [not confirmed](wider/README.md#new-groups-sets-to-failure) on nine new studies |
+| 3. Put it in the app | First-session forecasts from the average drop, which beat the model there, then a blend of the model and the lifter's usual drop | The app matches the tested code and shows honest error ranges | No. [Built](pooled/README.md#in-the-app) for lifts like those studied, taken to failure |
 | 4. Between-day recovery | The same model extended across days and shared muscles | It beats "fully recovered" on lifters it has never seen. [First screen](pooled/README.md#recovery-between-days): yes after unfamiliar exercise, not shown for usual training | **Yes.** Any study with people |
 | 5. Product | Accounts, sync, real imports, and a recovery map backed by stage 4 | Stage 4 passes, or the owner accepts a product without recovery claims | **Yes** |
 

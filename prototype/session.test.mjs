@@ -1,8 +1,11 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { empty, save } from "./static/journal.js";
-import { follow, nextSet } from "./static/session.js";
+import { convert, failureSet, follow, kept, nextSet } from "./static/session.js";
 import { hour } from "./static/twin.js";
+import { pooled } from "./static/fatigue.js";
+import { read, shares, table } from "../experiments/pooled.mjs";
+import { readFileSync } from "node:fs";
 
 const visit = (...reps) => reps.map((y) => y && { load: 60, y });
 const day = 24 * hour;
@@ -89,4 +92,90 @@ test("Rest is optional and checked", () => {
   assert.equal(s.sessions[0][0].items[0].sets[1].rest, 180);
   row.items[0].sets[1].rest = -1;
   assert.throws(() => save(s, row, 2 * day));
+});
+
+// Sets to failure, with rest in minutes before each set after the first.
+const hard = (reps, minutes, load = 60) => ({
+  ...item(...reps),
+  sets: reps.map((r, i) => ({
+    ...work(r, load),
+    rir: 0,
+    rest: i && minutes ? minutes * 60 : null,
+  })),
+});
+function gym(...items) {
+  const s = empty();
+  items.forEach((x, i) =>
+    save(s, { origin: "manual", id: "h" + i, at: (i + 1) * day, items: [x] }, (i + 1) * day + 1),
+  );
+  return s;
+}
+const press = (s, i, j = i.sets.length - 1, action = "Horizontal press") =>
+  follow(s, draft, i, j, draft.at + hour, action);
+
+test("The study numbers in the app match the published files", () => {
+  const file = (name) => readFileSync(new URL(`../docs/pooled/${name}.csv`, import.meta.url), "utf8");
+  const share = shares(read(file("sets")), "previous");
+  kept.forEach((k, i) => assert.ok(Math.abs(k - share(i + 1)) < 1e-4));
+  for (const r of table(file("rates")).filter((r) => r.group !== "all")) {
+    assert.ok(Math.abs(Math.LN2 / pooled[r.group].fast / 60 - r.fast_half_life_min) < 1e-3);
+    assert.equal(pooled[r.group].share, +r.slow_share);
+  }
+});
+
+test("A first session uses the average drop", () => {
+  const p = press(gym(), hard([10, null]));
+  assert.equal(p.method, "average");
+  assert.ok(Math.abs(p.estimate - 6.959) < 1e-9);
+  assert.deepEqual(p.range, [4, 10]);
+  assert.equal(press(gym(), hard([10, 8, 7, 6, 5, 4, null])), null);
+});
+
+test("Past sessions bring in the usual drop, and rests the fatigue model", () => {
+  const past = [hard([10, 8, 7], 3), hard([10, 8, 7], 3)];
+  const short = press(gym(...past), hard([10, null], 1)),
+    long = press(gym(...past), hard([10, null], 5));
+  assert.equal(short.method, "blend");
+  assert.ok(short.estimate < long.estimate);
+  // With no rest typed in, the last session's is assumed.
+  assert.equal(press(gym(...past), hard([10, null])).rest, 180);
+  const untimed = press(gym(hard([10, 8]), hard([10, 8])), hard([10, null]));
+  assert.deepEqual([untimed.method, untimed.estimate], ["usual", 8]);
+  // Rests the studies did not cover are not used.
+  assert.equal(press(gym(...past), hard([10, null], 9)).method, "usual");
+  // A set number never reached before has no usual drop.
+  assert.equal(press(gym(...past), hard([10, 8, 7, null], 3)).method, "average");
+});
+
+test("The study rules stay within what was tested", () => {
+  const s = gym(hard([10, 8], 3));
+  const now = hard([10, null], 3);
+  assert.ok(press(s, now));
+  assert.equal(press(s, now, 1, "Elbow flexion"), null);
+  assert.equal(press(s, { ...now, basis: "added" }), null);
+  assert.equal(press(s, { ...now, superset: "A" }), null);
+  const easy = hard([10, null], 3);
+  easy.sets.forEach((x) => (x.rir = 2));
+  assert.equal(press(s, easy), null);
+  const jump = hard([10, null], 3);
+  jump.sets[1].load = 40;
+  assert.equal(press(s, jump), null);
+  jump.sets[1].load = 55;
+  assert.ok(press(s, jump).estimate > press(s, now).estimate);
+});
+
+test("Six untimed workouts keep the rule tested on public logs", () => {
+  const s = gym(...Array.from({ length: 6 }, () => hard([10, 8])));
+  assert.equal(press(s, hard([12, null])).method, "Usual drop");
+});
+
+test("A paired past workout teaches the study rules nothing", () => {
+  const s = gym({ ...hard([10, 3], 3), superset: "A" });
+  assert.equal(press(s, hard([10, null], 3)).method, "average");
+});
+
+test("Converting reps keeps the load unchanged", () => {
+  assert.ok(Math.abs(convert({ load: 60, reps: 10 }, 60) - 10) < 1e-9);
+  const sets = [{ load: 60, reps: 10, rest: null }];
+  assert.equal(failureSet([], sets, { load: 60, rest: 60 }, "upper").method, "average");
 });
