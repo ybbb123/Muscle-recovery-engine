@@ -333,11 +333,6 @@ aside {
     55px 60px 14px;
 }
 .recoveryHead {
-  display: flex;
-  justify-content: flex-end;
-  gap: 12px;
-  padding-right: 26px;
-  margin-top: 8px;
   font-size: 11px;
   color: var(--muted);
 }
