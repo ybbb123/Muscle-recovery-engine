@@ -3,7 +3,7 @@
 import { readFileSync, writeFileSync } from "node:fs";
 import { mean } from "../prototype/static/personal.js";
 import curves from "../prototype/static/recovery-curves.js";
-import { forecast, ready } from "../prototype/static/recovery.js";
+import { curve, ready, steady } from "../prototype/static/recovery.js";
 import { files, gap, group, random, table } from "./pooled.mjs";
 import { build, percentiles, results, strengthGroups } from "./recovery.mjs";
 import { csv } from "./rest.mjs";
@@ -13,7 +13,7 @@ export const read = (rows) =>
 
 export function score(rows, tables, kind, fixed, other = tables) {
   return rows.map((r) => {
-    const f = forecast(kind ?? r.kind, r.hours, tables), g = forecast(kind ?? r.kind, r.hours, other);
+    const f = curve(kind ?? r.kind, r.hours, tables), g = curve(kind ?? r.kind, r.hours, other);
     const was = +(r.actual >= ready);
     return { ...r, was, chance: f.chance, error: (f.chance - was) ** 2, other: (g.chance - was) ** 2,
       fixed: (fixed - was) ** 2, everyone: (1 - was) ** 2, width: f.range[1] - f.range[0],
@@ -85,10 +85,22 @@ if (process.argv[1] === import.meta.filename) {
   save("hours", hours);
   save("tests", tests);
 
+  // Not in the plan: the steady chance the app now shows, chosen after the scores.
+  const usual = score([...old, ...fresh].filter((r) => r.kind === "usual" && r.hours && r.hours <= 72), curves, null, steady);
+  const even = byFile(usual), better = gap(even, "fixed", "error");
+  save("steady", [
+    ...even.map((f) => ({ what: f.study, people: f.people, ready: f.was, curve_error: f.error, steady_error: f.fixed, low: "", high: "" })),
+    ...[24, 48, 72].map((h) => {
+      const f = byFile(usual.filter((r) => r.hours === h)), people = f.reduce((n, x) => n + x.people, 0);
+      return { what: `people at ${h} h`, people, ready: f.reduce((n, x) => n + x.was * x.people, 0) / people, curve_error: "", steady_error: "", low: "", high: "" };
+    }),
+    { what: "steady minus curve", people: even.reduce((n, x) => n + x.people, 0), ready: "", curve_error: "", steady_error: better.gap, low: better.low, high: better.high },
+  ]);
+
   // Test 4.
   const source = load(`${docs}/groups.csv`);
   const averages = [...group(newGroups, (r) => `${r.study}|${r.people}|${r.hours}`).values()].map((g) => {
-    const f = forecast(g[0].kind, g[0].hours, curves), average = mean(g.map((r) => r.percent));
+    const f = curve(g[0].kind, g[0].hours, curves), average = mean(g.map((r) => r.percent));
     const muscle = [...new Set(source.filter((r) => r.study === g[0].study).map((r) => r.muscle))].join(" and ");
     return { study: g[0].study, kind: g[0].kind, people: g[0].people, sex: g[0].sex, muscle, hours: g[0].hours, average, middle: f.estimate,
       low: f.range[0], high: f.range[1], inside: +(average >= f.range[0] && average <= f.range[1]) };
@@ -144,7 +156,7 @@ if (process.argv[1] === import.meta.filename) {
   }));
   const tables = build(everyone, [...oldGroups, ...newGroups], "person");
   save("refit-forecasts", ["usual", "unfamiliar"].flatMap((kind) => [24, 48, 72].map((h) => {
-    const f = forecast(kind, h, curves), g = forecast(kind, h, tables);
+    const f = curve(kind, h, curves), g = curve(kind, h, tables);
     return { kind, hours: h, now: f.estimate, now_low: f.range[0], now_high: f.range[1], now_chance: f.chance, all: g.estimate, all_low: g.range[0], all_high: g.range[1], all_chance: g.chance };
   })));
 }
