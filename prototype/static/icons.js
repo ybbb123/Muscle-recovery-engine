@@ -22,6 +22,9 @@ const paths = {
   download: "M12 4v11m-5-5 5 5 5-5M5 20h14",
   open: "M14 4h6v6m0-6-9 9M18 14v6H4V6h6",
   pause: "M9 5v14M15 5v14",
+  trash: "M4 7h16M9 7V4h6v3M6.5 7l1 13h9l1-13M10 11v5m4-5v5",
+  up: "M12 20V5m-6 6 6-6 6 6",
+  back: "M20 12H5m6-6-6 6 6 6",
   check: "m5 12.5 4.5 4.5L19 7",
 };
 export function icon(key) {

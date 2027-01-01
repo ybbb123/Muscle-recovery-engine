@@ -66,6 +66,12 @@ export function toast(text, kind = "done") {
   }, 5600);
 }
 
+// A message from the last screen would sit blurred behind a new dialog.
+export function clearToast() {
+  clearTimeout(timer);
+  box.replaceChildren();
+}
+
 // In-app replacement for confirm(). Resolves to true only on the named action.
 const sheet = document.createElement("dialog");
 sheet.id = "ask";

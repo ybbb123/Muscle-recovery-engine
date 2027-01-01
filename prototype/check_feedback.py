@@ -54,6 +54,17 @@ def press_all(page, screen, scope):
         if down == hover and not field:
             silent.append(f"press: {screen} / {name}")
         pressed[screen] = pressed.get(screen, 0) + 1
+    # Controls that share a row share a bottom edge or a centre, whatever their labels.
+    crooked = page.locator(scope).evaluate("""root=>[...root.querySelectorAll('.row,.filters')]
+      .flatMap(row=>{
+        const bottoms=[...row.querySelectorAll('input,select,button')]
+          .filter(n=>n.checkVisibility()).map(n=>n.getBoundingClientRect())
+        const lines=bottoms.filter(a=>bottoms.some(b=>
+          a!==b && Math.abs(a.bottom-b.bottom)>1 &&
+          Math.abs(a.top+a.bottom-b.top-b.bottom)>2 && a.top<b.bottom-4 && b.top<a.bottom-4))
+        return lines.length?[row.textContent.slice(0,60)]:[]
+      })""")
+    assert not crooked, f"Misaligned on {screen}: {crooked}"
     speed.send("Animation.setPlaybackRate", {"playbackRate": 1})
     speed.detach()
 
@@ -80,6 +91,16 @@ with sync_playwright() as pw:
         press_all(page, screen, "#sheet")
 
     press_all(page, "Overview", "body")
+    days = page.locator("#days")
+    days.hover()
+    assert "chevron" in days.evaluate("n=>getComputedStyle(n).backgroundImage")
+    # Escape in an open dropdown closes the list and leaves the dialog.
+    click("Simulate workout")
+    page.get_by_label("Exercise", exact=True).click()
+    page.keyboard.press("Escape")
+    page.wait_for_timeout(300)
+    expect(sheet).to_be_visible()
+    close.click()
     for name in ("Simulate workout", "View all muscles", "Details", "Demo journal"):
         click(name)
         dialog(name)
@@ -114,11 +135,11 @@ with sync_playwright() as pw:
     # The editor keeps its place, and focus follows the change.
     click("Log workout")
     for _ in range(2):
-        click("＋ Exercise")
+        click("Add exercise")
         page.locator("#choices button").first.click()
     click("Add set details")
     for n in range(2, 5):
-        click("＋ Set")
+        click("Add set")
         expect(page.locator(".set")).to_have_count(n)
     assert page.evaluate("document.querySelector('#sheet').scrollTop") > 0
     assert page.evaluate("document.activeElement.matches('.set')")
@@ -138,7 +159,7 @@ with sync_playwright() as pw:
     close.click()
     click("Keep editing")
     expect(page.locator(".set")).to_have_count(4)
-    click("＋ Exercise")
+    click("Add exercise")
     close.click()
     click("Discard changes")
     expect(sheet).to_be_hidden()

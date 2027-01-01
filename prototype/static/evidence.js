@@ -28,9 +28,12 @@ export async function benchmark({ el, note }) {
     for (const [label, value] of scores) {
       const line = el(box, "div", null, "benchmarkLine");
       el(line, "span", label);
-      const bar = el(line, "meter");
-      bar.max = max;
-      bar.value = +value;
+      const bar = el(line, "span", null, "meter");
+      bar.setAttribute("role", "meter");
+      bar.setAttribute("aria-valuemin", 0);
+      bar.setAttribute("aria-valuemax", max);
+      bar.setAttribute("aria-valuenow", value);
+      el(bar, "i").style.width = `${(value / max) * 100}%`;
       bar.setAttribute("aria-label", label);
       el(line, "b", Number(value).toFixed(2));
     }
