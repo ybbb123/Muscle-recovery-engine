@@ -747,7 +747,7 @@ dialog {
 .recoveryLine {
   grid-template-columns:
     38px minmax(86px, 1.25fr) minmax(45px, 1.3fr)
-    56px 74px 14px;
+    60px 76px 14px;
 }
 .recoveryHead {
   display: grid;
@@ -756,7 +756,7 @@ dialog {
   white-space: nowrap;
 }
 .recoveryHead span {
-  text-align: right;
+  justify-self: end;
 }
 .recoveryHead span:first-child {
   grid-column: -4;
@@ -772,13 +772,13 @@ dialog {
   .recoveryLine {
     grid-template-columns:
       33px minmax(76px, 1.4fr) minmax(28px, 1fr)
-      54px 73px 12px;
+      58px 73px 12px;
   }
 }
 @media (max-width: 380px) {
   .recoveryHead,
   .recoveryLine {
-    grid-template-columns: 33px 1fr 54px 73px 12px;
+    grid-template-columns: 33px 1fr 58px 73px 12px;
   }
   .recoveryLine .track {
     display: none;
