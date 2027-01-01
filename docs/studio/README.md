@@ -15,6 +15,8 @@
 
 7. While logging, choose **＋ Set** to see the expected reps for the next set. It appears after six comparable workouts and uses your [usual drop](../session/README.md) from the last set. **Rest (min)** is optional and does not change the forecast yet.
 
+8. **Sources** lists every study, dataset and project behind the engine, with links, downloads and first-page previews where the licence allows. To add one, edit [sources.json](../../prototype/sources.json) and run [sources.py](../../prototype/sources.py).
+
 ## What changed and why
 
 The [browser and Node estimator](../../prototype/static/twin.js) uses the [same personal rule](../../prototype/static/personal.js) as the public benchmark. The old regression remains available for reproducing the [independent first-set tests](../replication/README.md). The [Python engine](../phase-07-engine.md) is separate.

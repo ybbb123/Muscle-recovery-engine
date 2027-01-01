@@ -1,4 +1,5 @@
 import { benchmark } from "./evidence.js";
+import { sources } from "./sources.js";
 import { player } from "./motion.js";
 import { studio } from "./studio.js";
 import { demo as sample } from "./fixture.js";
@@ -1281,4 +1282,7 @@ render();
 
 benchmark({ el, note }).catch(() =>
   note($("benchmark"), "Benchmark unavailable. Reload to retry."),
+);
+sources({ el, note, modal, content }).catch(() =>
+  note($("sourceList"), "Sources unavailable. Reload to retry."),
 );

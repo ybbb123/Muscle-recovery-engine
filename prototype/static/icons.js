@@ -16,6 +16,11 @@ const paths = {
   info: "M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0 M12 11v5m0-9v.3",
   calendar: "M4 5h16v16H4z M8 3v4m8-4v4M4 10h16",
   play: "M8 5v14l11-7z",
+  paper: "M6 3h8l5 5v13H6z M14 3v5h5 M9 13h7m-7 4h7",
+  table: "M4 5h16v14H4z M4 10h16M4 14.5h16M10 5v14",
+  code: "m8 7-5 5 5 5m8-10 5 5-5 5M14 4l-4 16",
+  download: "M12 4v11m-5-5 5 5 5-5M5 20h14",
+  open: "M14 4h6v6m0-6-9 9M18 14v6H4V6h6",
 };
 export function icon(key) {
   const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
