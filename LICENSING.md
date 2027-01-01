@@ -4,7 +4,7 @@
 | --- | --- |
 | Source code, tests, scripts, configuration, and the app's HTML and CSS | [AGPL-3.0-only](LICENSE) |
 | The project's own documentation, charts and aggregate result tables | [CC BY 4.0](LICENSES/CC-BY-4.0.txt) |
-| Exercise clips, exercise records, 3D body, anatomy maps, and images derived from them, including the muscle map drawings `prototype/static/anterior.webp` and `posterior.webp` | CC BY 4.0 from Tenset and BodyParts3D. Keep the credits in [credits.txt](prototype/static/credits.txt) and the [Phase 3 media credits](docs/research/phase-03/visuals/CREDITS.txt) |
+| Exercise clips, exercise records, 3D body, anatomy maps, and images derived from them, including the muscle map drawings `prototype/static/anterior.webp` and `posterior.webp` | CC BY 4.0 from Tenset, human-muscle-rig and BodyParts3D. Keep the credits in [credits.txt](prototype/static/credits.txt) and the [Phase 3 media credits](docs/research/phase-03/visuals/CREDITS.txt) |
 | Manrope font | [SIL Open Font License 1.1](prototype/static/manrope-OFL.txt) |
 | `docs/pilot/desktop.png` and `docs/pilot/phone.png` | Not licensed for reuse. They show an earlier design with drawings that have since been replaced |
 

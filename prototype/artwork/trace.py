@@ -1,45 +1,10 @@
-"""Turn the region ID renders into one smooth SVG path per muscle group and view.
-
-python trace.py <work directory>
-"""
+"""Step 6. Trace one contour per group and write ../static/atlas.js."""
 
 import re
-import sys
 from pathlib import Path
 
-import cv2
-import numpy as np
-from PIL import Image
+from regions import *
 from scipy.ndimage import gaussian_filter1d
-
-W = sys.argv[1]
-STATIC = Path(__file__).resolve().parents[1] / "static"
-r = lambda *p: [i for a, b in p for i in range(a, b + 1)]
-GROUPS = {
-    "pectoralis_major": {"front": r((1, 4))},
-    "deltoid.anterior": {"front": r((5, 6))},
-    "triceps_brachii": {"back": r((21, 24))},
-    "neck": {"front": r((77, 78))},
-    "deltoid.lateral": {"front": r((7, 8)), "back": r((7, 8))},
-    "deltoid.posterior": {"back": r((9, 10))},
-    "biceps_brachii": {"front": r((11, 14))},
-    "forearm.flexors": {"front": r((15, 18))},
-    "forearm.extensors": {"back": r((19, 20))},
-    "serratus": {"front": r((37, 38))},
-    "rectus_abdominis": {"front": r((39, 40))},
-    "obliques": {"front": r((41, 42)), "back": r((41, 42))},
-    "trapezius": {"back": r((25, 30), (83, 84))},
-    "upper_back": {"back": r((33, 36))},
-    "latissimus_dorsi": {"back": r((31, 32))},
-    "erectors": {"back": r((43, 44))},
-    "gluteus_maximus": {"back": r((45, 46))},
-    "abductors": {"front": r((47, 50)), "back": r((47, 50))},
-    "adductors": {"front": r((59, 62))},
-    "quadriceps": {"front": r((53, 58))},
-    "hamstrings": {"back": r((63, 68))},
-    "tibialis": {"front": r((75, 76))},
-    "calves": {"back": r((69, 74))},
-}
 
 
 def path(mask, minimum=120):
@@ -55,7 +20,7 @@ def path(mask, minimum=120):
         if len(q) < 4:
             continue
         # Catmull-Rom through the simplified outline, written as cubic curves.
-        d = "M%.1f %.1f" % tuple(q[0])
+        d = "M%.0f %.0f" % tuple(q[0]) if False else "M%.1f %.1f" % tuple(q[0])
         n = len(q)
         for i in range(n):
             a, b, c1, e = q[i - 1], q[i], q[(i + 1) % n], q[(i + 2) % n]
@@ -67,42 +32,51 @@ def path(mask, minimum=120):
     return "".join(out)
 
 
-ids = {}
-for f in ("front", "back"):
-    x = cv2.imread(f"{W}/ids-{f}.png", -1)
-    ids[f] = np.where(x[..., 3] > 0, x[..., 2], 0)
 res = {}
-half = ids["front"].shape[1] // 2
-for g, faces in GROUPS.items():
-    for f, wanted in faces.items():
-        m = np.isin(ids[f], wanted).astype(np.uint8)
-        iou = (m[:, :half] & m[:, ::-1][:, :half]).sum() / max(
-            (m[:, :half] | m[:, ::-1][:, :half]).sum(), 1
+for f in ("front", "back"):
+    i = load(f)
+    h = i.shape[1] // 2
+    for g, d in G.items():
+        if f not in d:
+            continue
+        m = np.isin(i, cells(d[f])).astype(np.uint8)
+        iou = (m[:, :h] & m[:, ::-1][:, :h]).sum() / max(
+            (m[:, :h] | m[:, ::-1][:, :h]).sum(), 1
         )
-        m[:, half:] = 0
+        m[:, h:] = 0
+        n_, l_, t_, _ = cv2.connectedComponentsWithStats(m)
+        big = t_[1:, 4].max()
+        m = np.isin(l_, [k for k in range(1, n_) if t_[k, 4] > 0.12 * big]).astype(
+            np.uint8
+        )
         res.setdefault(g, {})[f] = path(m)
-        print(g, f, "mirror overlap %.3f" % iou, res[g][f].count("M"), len(res[g][f]))
+        print(g, f, "%.3f" % iou, res[g][f].count("M"), len(res[g][f]))
+json.dump(res, open("paths.json", "w"), indent=1)
 
-# Replace each path in atlas.js, keeping its ids, names and order.
-source = (STATIC / "atlas.js").read_text()
-for g, faces in res.items():
-    start = source.index(f'id: "{g}"')
-    end = source.index("},", start)
-    block = source[start:end]
-    for f, d in faces.items():
-        block, n = re.subn(rf'({f}:\s*)"[^"]*"', rf'\1"{d}"', block)
-        assert n == 1, (g, f)
-    source = source[:start] + block + source[end:]
-(STATIC / "atlas.js").write_text(source)
-
-# Final grade: slightly deeper shadows and brighter highlights, then web size.
-for f, name in (("front", "anterior"), ("back", "posterior")):
-    x = cv2.imread(f"{W}/art-{f}.png", -1).astype(np.float32) / 65535
-    x[..., :3] = np.clip((x[..., :3] - 0.05) / 0.88, 0, 1) ** 0.85
-    x[..., :3] *= x[..., 3:]
-    x = cv2.resize(x, (1330, 2660), interpolation=cv2.INTER_AREA)
-    x[..., :3] /= np.maximum(x[..., 3:], 1e-4)
-    rgba = cv2.cvtColor(
-        (x.clip(0, 1) * 255).round().astype(np.uint8), cv2.COLOR_BGRA2RGBA
-    )
-    Image.fromarray(rgba).save(STATIC / f"{name}.webp", quality=88, method=6)
+p = Path(__file__).resolve().parents[1] / "static/atlas.js"
+s = open(p).read()
+d = res
+i = s.index("export const anatomy")
+j = s.index("const width = 887")
+blk = s[i:j]
+heads = re.findall(r'id: "([^"]+)",\s*name: "([^"]+)"', blk)
+out = 'export const anatomy = [\n  { id: "other", name: "Other regions" },\n'
+for g, n in heads:
+    if g == "other":
+        continue
+    out += '  {\n    id: "%s",\n    name: "%s",\n' % (g, n)
+    for f in ("front", "back"):
+        if f in d[g]:
+            out += '    %s:\n      "%s",\n' % (f, d[g][f])
+    out += "  },\n"
+out += "];\n\n"
+s = s[:i] + out + s[j:]
+s = s.replace(
+    "// Each contour uses its own illustration's native pixel coordinates.",
+    "// Contours are traced from region renders of the same 3D figure as the artwork.\n// See ../artwork. Units are the 887 by 1774 frame shared by both views.",
+)
+s = s.replace(
+    "`translate(${2 * (group.axis ?? 443)} 0) scale(-1 1)`",
+    "`translate(${width} 0) scale(-1 1)`",
+)
+open(p, "w").write(s)

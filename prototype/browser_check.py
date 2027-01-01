@@ -52,11 +52,11 @@ with sync_playwright() as pw:
     print(f"{len(targets)} contour hits across 23 groups")
     box = atlas.bounding_box()
     points = [
-        (358, 377, "Chest"),
-        (652, 377, "Front delt"),
-        (1055, 546, "Triceps"),
-        (1205, 1055, "Hamstrings"),
-        (546, 377, "Chest"),
+        (371, 444, "Chest"),
+        (626, 366, "Front delt"),
+        (1096, 513, "Triceps"),
+        (1242, 1100, "Hamstrings"),
+        (526, 444, "Chest"),
     ]
     for x, y, region in points:
         p.mouse.click(

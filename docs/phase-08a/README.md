@@ -8,9 +8,9 @@ Bundled artwork · [Phone screenshot](atlas-phone.png) · [Desktop screenshot](a
 
 ## Design direction · provisional
 
-The project uses its own [front](../../prototype/static/anterior.webp) and [back](../../prototype/static/posterior.webp) illustrations. Each fills an 887 × 1774 frame. The paired chart uses a 1774 × 1774 SVG coordinate system. Each view has its own locally defined contours, with the back view offset by 887 pixels. The source illustrations stay grayscale. The SVG paths provide all live colour, selection and hit testing.
+The project uses its own [front](../../prototype/static/anterior.webp) and [back](../../prototype/static/posterior.webp) illustrations. Each fills an 887 × 1774 frame. The paired chart uses a 1774 × 1774 SVG coordinate system. Each view has its own locally defined contours, with the back view offset by 887 pixels. The source illustrations stay a neutral clay colour. The SVG paths provide all live colour, selection and hit testing.
 
-Both views are Blender renders of one 3D figure, adapted from the CC BY 4.0 Tenset and BodyParts3D body described in the [credits](../../prototype/static/credits.txt). They replace the earlier generated drawings, whose style followed a private reference picture. No generated image, reference screenshot or earlier drawing was an input. The [artwork scripts](../../prototype/artwork/README.md) reproduce the renders and the contours. Surface anatomy is approximate. Independent anatomical review is pending.
+Both views are Blender renders of one 3D figure, styled as matte clay. Its muscles come from human-muscle-rig, which adapts BodyParts3D, and its hands and feet from the Tenset body. All are CC BY 4.0, as described in the [credits](../../prototype/static/credits.txt). They replace the earlier generated drawings, whose style followed a private reference picture. No generated image, reference screenshot or earlier drawing was an input. The [artwork scripts](../../prototype/artwork/README.md) reproduce the renders and the contours. Surface anatomy is approximate. Independent anatomical review is pending.
 
 ## Chart research and design decisions
 
