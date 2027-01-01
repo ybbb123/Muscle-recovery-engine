@@ -91,6 +91,13 @@ with sync_playwright() as pw:
         press_all(page, screen, "#sheet")
 
     press_all(page, "Overview", "body")
+    # Each heading of the recovery list ends where its numbers end.
+    edges = page.locator("#recovery").evaluate("""n=>{
+      const end=x=>{const r=document.createRange();r.selectNodeContents(x);
+        return Math.round(r.getBoundingClientRect().right)};
+      return ['.recoveryHead span:first-child','.sets','.recoveryHead span:last-child','.when']
+        .map(s=>end(n.querySelector(s)))}""")
+    assert abs(edges[0] - edges[1]) < 2 and abs(edges[2] - edges[3]) < 2, edges
     days = page.locator("#days")
     days.hover()
     assert "chevron" in days.evaluate("n=>getComputedStyle(n).backgroundImage")
