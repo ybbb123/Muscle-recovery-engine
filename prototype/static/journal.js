@@ -1,3 +1,4 @@
+import { left, moved } from "./effort.js";
 // Immutable session revisions. All timestamps are milliseconds since epoch.
 export const empty = () => ({
   sessions: [],
@@ -64,12 +65,21 @@ export function remove(s, id) {
   for (const [key, v] of Object.entries(s.reviews))
     if (v.id === id) delete s.reviews[key];
 }
-// Source snapshots are kept out of the independent journal, including deleted versions.
+// Hevy workouts are kept apart from the manual journal, including deletions.
+// templates is a table from Hevy's exercise id to a move, or a function of the
+// exercise that returns { move, muscles }. Empty fields are left out, because a
+// long history has to fit in browser storage.
+const ahead = 86400000; // Hevy's clock and this one can disagree.
+const meaning = ({ items, ...rest }) =>
+  JSON.stringify({
+    ...rest,
+    items: items?.map(({ move: _, muscles: __, ...i }) => i),
+  });
 export function sync(s, event, templates) {
   const id = "hevy:" + event.id,
     prev = s.feed[id],
     version = Date.parse(event.updated_at ?? event.deleted_at);
-  number(version, 0, Date.now());
+  number(version, 0, Date.now() + ahead);
   if (!event.id || String(event.id).includes("|"))
     throw Error("Invalid provider identity");
   if (prev?.version > version) return;
@@ -80,7 +90,7 @@ export function sync(s, event, templates) {
     deleted: Boolean(event.deleted_at),
   };
   if (!next.deleted) {
-    next.at = number(Date.parse(event.end_time), 0, Date.now());
+    next.at = number(Date.parse(event.end_time), 0, Date.now() + ahead);
     next.start = number(Date.parse(event.start_time), 0, next.at);
     const ordered = (rows) => {
       const indices = rows.map((r) => number(r.index, 0, 10000, true));
@@ -88,39 +98,102 @@ export function sync(s, event, templates) {
         throw Error("Duplicate source index");
       return [...rows].sort((a, b) => a.index - b.index);
     };
-    next.items = ordered(event.exercises).map((x) => ({
-      move: Object.hasOwn(templates, x.exercise_template_id)
-        ? templates[x.exercise_template_id]
-        : null,
-      template: x.exercise_template_id,
-      custom: "Unmapped exercise",
-      superset: x.superset_id,
-      basis: "unknown",
-      unit: "kg",
-      sets: ordered(x.sets).map((t) => ({
-        kind: t.type,
-        load: t.weight_kg == null ? null : number(t.weight_kg),
-        reps: t.reps == null ? null : number(t.reps, 0, 100000, true),
-        seconds: t.duration_seconds,
-        distance: t.distance_meters,
-        rpe: t.rpe,
-        customMetric: t.custom_metric,
-      })),
-    }));
+    const find =
+      typeof templates === "function"
+        ? templates
+        : (x) => ({
+            move: Object.hasOwn(templates, x.exercise_template_id)
+              ? templates[x.exercise_template_id]
+              : null,
+          });
+    const put = (to, key, value) => {
+      if (value != null) to[key] = value;
+    };
+    next.items = ordered(event.exercises).map((x) => {
+      const item = { custom: x.title || "Unmapped exercise", ...find(x) };
+      put(item, "template", x.exercise_template_id);
+      put(item, "superset", x.superset_id);
+      item.sets = ordered(x.sets).map((t) => {
+        const set = { kind: t.type };
+        if (t.weight_kg != null) set.load = number(t.weight_kg);
+        if (t.reps != null) set.reps = number(t.reps, 0, 100000, true);
+        put(set, "seconds", t.duration_seconds);
+        put(set, "distance", t.distance_meters);
+        put(set, "rpe", t.rpe);
+        put(set, "customMetric", t.custom_metric);
+        return set;
+      });
+      return item;
+    });
   }
   if (JSON.stringify(next) === JSON.stringify(prev)) return;
-  if (prev?.version === version || (prev?.deleted && !next.deleted))
+  // A better exercise match is not a change to the workout.
+  const same = prev && meaning(next) === meaning(prev);
+  if (!same && (prev?.version === version || (prev?.deleted && !next.deleted)))
     throw Error("Conflicting source revision. Refresh required.");
   s.feed[id] = next;
+  if (same) return;
   for (const k of Object.keys(s.reviews))
     if (k.startsWith(id + "|")) delete s.reviews[k];
 }
+// Match every stored Hevy exercise again, after the lifter picks one by hand.
+export function rematch(s, find) {
+  for (const [id, row] of Object.entries(s.feed))
+    if (row.items)
+      // New objects, because expanded rows are cached by identity.
+      s.feed[id] = {
+        ...row,
+        items: row.items.map(({ move: _, muscles: __, ...item }) => ({
+          ...item,
+          ...find({ title: item.custom, exercise_template_id: item.template }),
+        })),
+      };
+}
+// Hevy names the exercise and its equipment but not the setup, the side or what
+// the weight covers. Sets under one title are compared only with each other.
+export const LOGGED = "as logged";
+const POUND = 0.45359237;
+const expanded = { kg: new WeakMap(), lb: new WeakMap() };
+function expand(row, unit = "kg") {
+  const done = expanded[unit];
+  // Hevy stores kilograms. Lifters who train in pounds see round numbers again.
+  const shown = (load) =>
+    unit === "lb" ? Math.round((load / POUND) * 100) / 100 : load;
+  if (!done.has(row))
+    done.set(row, {
+      ...row,
+      rev: row.version,
+      items: row.items.map((i) => {
+        // Bodyweight sets have no weight: compare them at zero added.
+        const bare = i.sets?.every((t) => t.load == null);
+        return {
+          ...i,
+          setup: i.custom,
+          basis: LOGGED,
+          side: "both",
+          unit,
+          sets: i.sets?.map((t) => ({
+            ...t,
+            load: bare ? 0 : t.load == null ? null : shown(t.load),
+            reps: t.reps ?? null,
+            rir: left(t.rpe, t.kind),
+            reason: "logged",
+          })),
+        };
+      }),
+    });
+  return done.get(row);
+}
+export const imported = (s) =>
+  Object.values(s.feed)
+    .filter((x) => !x.deleted)
+    .map((x) => expand(x, s.hevy?.unit));
 export function reconcile(s) {
   const manual = fresh(s),
     hidden = new Set(),
     pending = [],
     linked = new Set();
-  const imports = Object.values(s.feed).filter((x) => !x.deleted);
+  const imports = imported(s);
   for (const x of imports)
     for (const y of manual) {
       // Conservative review window, never an automatic merge.
@@ -155,7 +228,8 @@ export function project(rows, db, from, to) {
       const n = work(item);
       if (!n) continue;
       total += n;
-      const m = db.get(item.move);
+      const known = db.get(item.move);
+      const m = known?.primary ? known : item.muscles;
       if (!m?.primary && !item.region) unknown += n;
       for (const role of ["primary", "secondary", "reported"]) {
         for (const id of role === "reported"
@@ -179,14 +253,27 @@ export function first(row) {
   }
   return null;
 }
+// The sets a forecast can learn from. A manual workout gives its first exercise
+// only. A Hevy workout gives the first work set of each exercise, which is how
+// the rule was tested on public logs.
+export function firsts(row) {
+  if (row.origin !== "hevy") return [first(row)];
+  const seen = new Set();
+  return row.items.flatMap((item) => {
+    const set = item.sets?.find((s) => s.kind !== "warmup");
+    if (!set || seen.has(item.setup)) return [];
+    seen.add(item.setup);
+    return [{ ...item, ...set }];
+  });
+}
 export function kg(r) {
-  return r.load * (r.unit === "lb" ? 0.45359237 : 1);
+  return r.load * (r.unit === "lb" ? POUND : 1);
 }
 export function comparable(r, t) {
   return Boolean(
     r &&
-      r.move &&
-      r.move === t.move &&
+      // A Hevy title, which is also its setup, names the lift by itself.
+      (r.basis === LOGGED || (r.move && r.move === t.move)) &&
       r.reps != null &&
       ["kg", "lb"].includes(r.unit) &&
       ["kg", "lb"].includes(t.unit) &&
@@ -195,34 +282,41 @@ export function comparable(r, t) {
       r.side === t.side &&
       ["both", "left", "right"].includes(r.side) &&
       r.basis === t.basis &&
-      ["per hand", "total", "assisted", "added", "machine"].includes(r.basis) &&
+      ["per hand", "total", "assisted", "added", "machine", LOGGED].includes(
+        r.basis,
+      ) &&
       r.load != null &&
       t.load != null &&
       Math.abs(kg(r) - kg(t)) < 1e-7 &&
-      r.rir != null &&
-      r.rir === t.rir &&
-      r.kind === "normal" &&
-      r.reason === "target",
+      (r.basis === LOGGED
+        ? r.reason === "logged" && ["normal", "failure"].includes(r.kind)
+        : r.rir != null &&
+          r.rir === t.rir &&
+          r.kind === "normal" &&
+          r.reason === "target"),
   );
 }
+// Reps at the effort planned in t. Without a plan, reps as logged.
+export const worth = (r, t) =>
+  r.basis === LOGGED ? moved(r.reps, r.rir, t.rir) : r.reps;
 export function reference(s, target, now = Date.now()) {
-  const { linked, pending } = reconcile(s);
-  const pairs = s.sessions
-    .map((h) => h.findLast((r) => r.saved <= now))
-    .filter(
-      (r) =>
-        r &&
-        r.origin === "manual" &&
-        r.at < now &&
-        !linked.has(r.id) &&
-        comparable(first(r), target),
-    )
-    .sort((a, b) => a.at - b.at);
-  const values = pairs.map((r) => first(r).reps);
+  const { linked, pending, visible } = reconcile(s);
+  const rows =
+    target.basis === LOGGED
+      ? visible.filter((r) => r.origin === "hevy")
+      : s.sessions
+          .map((h) => h.findLast((r) => r.saved <= now))
+          .filter((r) => r && r.origin === "manual" && !linked.has(r.id));
+  const pairs = rows
+    .filter((r) => r.at < now)
+    .map((row) => ({ row, set: firsts(row).find((r) => comparable(r, target)) }))
+    .filter((p) => p.set)
+    .sort((a, b) => a.row.at - b.row.at);
+  const values = pairs.map((p) => worth(p.set, target));
   const sorted = [...values].sort((a, b) => a - b),
     n = values.length;
   return {
-    sources: pairs.map((r) => [r.id, r.rev]),
+    sources: pairs.map(({ row }) => [row.id, row.rev]),
     values,
     median:
       n >= 3 && !pending.length
@@ -252,16 +346,22 @@ export function lock(s, target, at, now = Date.now()) {
 }
 export function settle(s, row, now = Date.now()) {
   const issue = s.issues.find((x) => x.status === "open");
+  const began = row.start ?? row.at;
   if (
     !issue ||
-    row.origin !== "manual" ||
-    row.at <= issue.issued ||
-    Math.abs(row.at - issue.at) > issue.window ||
+    row.origin !== (issue.target.basis === LOGGED ? "hevy" : "manual") ||
+    began <= issue.issued ||
+    Math.abs(began - issue.at) > issue.window ||
     now < row.at ||
     reconcile(s).linked.has(row.id)
   )
     return;
-  const observed = first(row);
+  const logged = issue.target.basis === LOGGED;
+  const observed = logged
+    ? firsts(row).find((r) => r.setup === issue.target.setup)
+    : first(row);
+  // Another lift on the same day says nothing about this forecast.
+  if (logged && !observed) return;
   issue.status = comparable(observed, issue.target)
     ? "matched"
     : observed?.reason === "cap"
@@ -272,17 +372,20 @@ export function settle(s, row, now = Date.now()) {
   issue.outcome = issue.status === "matched" ? observed.reps : null;
   issue.closed = now;
 }
+// Takes every Hevy workout with it, and the forecasts built on them.
 export function disconnect(s) {
   delete s.watermark;
+  delete s.hevy;
   s.feed = {};
   s.reviews = {};
+  s.issues = s.issues.filter((x) => x.target?.basis !== LOGGED);
 }
 
 // Compare only forecasts for the same declared target. Keep the original
 // as-issued records after edits, but withhold their scores pending review.
 export function review(s, target) {
   const { linked, pending } = reconcile(s);
-  const current = new Map(fresh(s).map((r) => [r.id, r]));
+  const current = new Map([...fresh(s), ...imported(s)].map((r) => [r.id, r]));
   const scores = { rolling: 0, last: 0, frozen: 0 };
   const paired = { n: 0, model: 0, median: 0 };
   let attempts = 0,
@@ -292,9 +395,15 @@ export function review(s, target) {
   for (const issue of s.issues) {
     if (
       !comparable(
-        { ...issue.target, kind: "normal", reason: "target", reps: 0 },
+        {
+          ...issue.target,
+          kind: "normal",
+          reason: issue.target.basis === LOGGED ? "logged" : "target",
+          reps: 0,
+        },
         target,
-      )
+      ) ||
+      issue.target.rir !== target.rir
     )
       continue;
     attempts++;

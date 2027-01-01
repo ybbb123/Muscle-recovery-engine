@@ -2,6 +2,7 @@ import { benchmark } from "./evidence.js";
 import { sources } from "./sources.js";
 import { icon } from "./icons.js";
 import { player } from "./motion.js";
+import { hevyLink } from "./hevy-link.js";
 import { levels, studio } from "./studio.js";
 import { demo as sample } from "./fixture.js";
 import { follow } from "./session.js";
@@ -31,6 +32,7 @@ import {
   settle,
   sync,
   disconnect,
+  LOGGED,
   work,
   review,
 } from "./journal.js";
@@ -117,6 +119,7 @@ function select(p, t, options, v) {
   return i;
 }
 function modal(title) {
+  delete content.dataset.panel; // a running sync redraws only its own panel
   sheet.className = "";
   content.querySelectorAll("video").forEach((v) => v.pause());
   content.oninput = null;
@@ -188,7 +191,7 @@ function load() {
   stored = localStorage.getItem(key());
   state = stored ? JSON.parse(stored) : mode === "sample" ? sample() : empty();
 }
-function change(fn, message, stay) {
+function write(fn) {
   if (localStorage.getItem(key()) !== stored)
     throw Error("This journal changed in another tab. Reload before editing.");
   const next = structuredClone(state);
@@ -196,11 +199,15 @@ function change(fn, message, stay) {
   const raw = JSON.stringify(next);
   if (new Blob([raw]).size > 3900000)
     throw Error(
-      "Journal too large. Export a backup before removing old entries.",
+      "Journal too large for this browser. Remove old entries or the Hevy import.",
     );
   localStorage.setItem(key(), raw);
   stored = raw;
   state = next;
+  return next;
+}
+function change(fn, message, stay) {
+  write(fn);
   form = null;
   if (!stay) sheet.close();
   render();
@@ -212,6 +219,7 @@ $("mode").onclick = () => {
   localStorage.formaMode = mode;
   load();
   render();
+  link.wake();
   toast(
     mode === "mine" ? "Showing your journal." : "Showing the demo journal.",
   );
@@ -363,7 +371,7 @@ function render() {
   for (const { key, x, y } of pending) {
     el(c, "b", "Possible overlap · both totals paused");
     note(c, "Manual · " + summary(y));
-    note(c, "Simulated Hevy · " + summary(x));
+    note(c, (mode === "sample" ? "Simulated Hevy · " : "Hevy · ") + summary(x));
     const buttons = row(c);
     for (const [v, t] of [
       ["same", "Same · keep manual"],
@@ -378,6 +386,7 @@ function render() {
         ),
       );
   }
+  link.draw();
   reflow($("log"), () => drawLog(visible, pending, linked));
   drawHistory();
 }
@@ -407,7 +416,9 @@ function drawLog(visible, pending, linked) {
       fmt(r.at) +
         " · " +
         (r.origin === "hevy"
-          ? "Hevy simulation"
+          ? mode === "sample"
+            ? "Hevy simulation"
+            : "Hevy"
           : linked.has(r.id)
             ? "Manual + linked"
             : "Manual") +
@@ -424,7 +435,12 @@ function drawLog(visible, pending, linked) {
         el(
           disclosure,
           "b",
-          [label(i), i.setup, i.basis, i.side].filter(Boolean).join(" · "),
+          (i.basis === LOGGED
+            ? [i.setup]
+            : [label(i), i.setup, i.basis, i.side]
+          )
+            .filter(Boolean)
+            .join(" · "),
         );
         for (const [j, set] of i.sets.entries())
           note(
@@ -434,8 +450,12 @@ function drawLog(visible, pending, linked) {
               set.load == null ? null : set.load + " " + i.unit,
               set.reps == null ? null : set.reps + " reps",
               set.seconds == null ? null : set.seconds + " s",
-              set.rir == null ? null : set.rir + " RIR",
-              set.reason,
+              set.rpe != null
+                ? "RPE " + set.rpe
+                : set.rir == null
+                  ? null
+                  : set.rir + " RIR",
+              set.reason === "logged" ? null : set.reason,
             ]
               .filter(Boolean)
               .join(" · "),
@@ -1155,7 +1175,8 @@ function drawEditor(draft) {
 function plan(item) {
   modal("Before warm-up");
   el(content, "b", label(item));
-  const read = fields(content, item),
+  const synced = item.basis === LOGGED;
+  const read = synced ? () => {} : fields(content, item),
     line = row(content);
   const load = input(line, "Weight", item.load, "number"),
     rir = input(line, "Target RIR", item.rir, "number");
@@ -1177,7 +1198,9 @@ function plan(item) {
         ? "Resolve overlaps first."
         : ref.median == null
           ? ref.values.length +
-            " matches. Need three independent first sets with the same setup, side, weight basis, load and RIR."
+            (synced
+              ? " matches. Need three synced workouts that start this lift at this weight."
+              : " matches. Need three independent first sets with the same setup, side, weight basis, load and RIR.")
           : ref.median +
             " reps median · " +
             ref.values.length +
@@ -1238,7 +1261,9 @@ function plan(item) {
 
   note(
     content,
-    "First work exercise only. The next new manual workout in this window records a match or deviation. With six comparable first sets, locking also saves the personal baseline for tests within 72 hours.",
+    synced
+      ? "Train and log it in Hevy as usual. The next synced workout that starts within an hour of this time records the result. Leave RIR blank for your usual effort."
+      : "First work exercise only. The next new manual workout in this window records a match or deviation. With six comparable first sets, locking also saves the personal baseline for tests within 72 hours.",
   );
   show();
 }
@@ -1356,7 +1381,7 @@ $("settings").onclick = () => {
   );
   const backup = setting(
     "Back up",
-    "Contains private workout data. Keep it on a trusted device. Excludes the simulated feed.",
+    "Contains private workout data. Keep it on a trusted device. Hevy workouts are left out, because Hevy keeps them.",
   );
   button(backup, "Export journal", () => {
     const copy = structuredClone(state);
@@ -1466,11 +1491,15 @@ $("settings").onclick = () => {
     }
   };
   const hevy = setting(
-    "Hevy · simulation only",
-    "Live account access is unavailable. Use the sample journal to test an overlapping import.",
+    mode === "sample" ? "Hevy · simulation" : "Hevy",
+    mode === "sample"
+      ? "Try an overlapping import. Your real account connects to your own journal."
+      : "Sync your workouts, or import a file.",
   );
+  if (mode !== "sample") button(hevy, "Open Hevy", link.open);
   if (mode === "sample") {
     const tools = el(hevy, "div", null, "stack");
+    button(tools, "Connect my Hevy", link.open);
     button(tools, "Simulate delayed import", () =>
       change((s) => {
         const r = s.sessions.find((x) => x[0].id === "legs")?.at(-1);
@@ -1523,6 +1552,28 @@ $("settings").onclick = () => {
     "risk",
   );
 };
+const link = hevyLink({
+  $,
+  el,
+  row,
+  note,
+  button,
+  input,
+  modal,
+  content,
+  ui: {
+    db,
+    library,
+    fail,
+    read: () => ({ state, mode }),
+    // Saves behind whatever is open, so a sync never closes an unsaved form.
+    commit(fn) {
+      if (localStorage.getItem(key()) !== stored) load();
+      write(fn);
+      render();
+    },
+  },
+});
 const app = studio({
   db,
   clips,

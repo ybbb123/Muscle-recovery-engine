@@ -69,167 +69,172 @@ def press_all(page, screen, scope):
     speed.detach()
 
 
-with sync_playwright() as pw:
-    browser = pw.chromium.launch()
-    page = browser.new_page(viewport={"width": 1280, "height": 860})
-    page.set_default_timeout(4000)
-    errors = []
-    page.on("pageerror", lambda e: errors.append(str(e)))
-    page.on("dialog", lambda d: errors.append("Browser pop-up: " + d.message))
-    page.goto(URL)
-    sheet = page.locator("#sheet")
-    close = page.locator("#close")
+def main():
+    with sync_playwright() as pw:
+        browser = pw.chromium.launch()
+        page = browser.new_page(viewport={"width": 1280, "height": 860})
+        page.set_default_timeout(4000)
+        errors = []
+        page.on("pageerror", lambda e: errors.append(str(e)))
+        page.on("dialog", lambda d: errors.append("Browser pop-up: " + d.message))
+        page.goto(URL)
+        sheet = page.locator("#sheet")
+        close = page.locator("#close")
 
-    def click(name):
-        page.get_by_role("button", name=name, exact=True).first.click()
+        def click(name):
+            page.get_by_role("button", name=name, exact=True).first.click()
 
-    def go(name):
-        page.get_by_role("link", name=name, exact=True).first.click()
+        def go(name):
+            page.get_by_role("link", name=name, exact=True).first.click()
 
-    def dialog(screen):
-        expect(sheet).to_be_visible()
-        press_all(page, screen, "#sheet")
+        def dialog(screen):
+            expect(sheet).to_be_visible()
+            press_all(page, screen, "#sheet")
 
-    press_all(page, "Overview", "body")
-    days = page.locator("#days")
-    days.hover()
-    assert "chevron" in days.evaluate("n=>getComputedStyle(n).backgroundImage")
-    # Escape in an open dropdown closes the list and leaves the dialog.
-    click("Simulate workout")
-    page.get_by_label("Exercise", exact=True).click()
-    page.keyboard.press("Escape")
-    page.wait_for_timeout(300)
-    expect(sheet).to_be_visible()
-    close.click()
-    for name in (
-        "Simulate workout",
-        "View all recovery",
-        "View all muscles",
-        "Details",
-        "Demo journal",
-    ):
-        click(name)
-        dialog(name)
-        close.click()
-    click("Settings")
-    dialog("Settings")
-    # Destructive actions ask inside the app, and Cancel changes nothing.
-    click("Reset sample")
-    expect(page.locator("#ask")).to_be_visible()
-    press_all(page, "Confirmation", "#ask")
-    click("Cancel")
-    expect(page.locator("#ask")).to_be_hidden()
-    assert page.evaluate("localStorage.length") == 0
-    click("Simulate delayed import")
-    expect(page.locator("#saved")).to_contain_text("Simulated import added")
-    press_all(page, "Overlap", "#conflict")
-    click("Same · keep manual")
-    expect(page.locator("#saved")).to_contain_text("Kept the manual workout")
-
-    go("Training log")
-    press_all(page, "Training log", "#journal .record:first-child")
-    click("Delete")
-    press_all(page, "Delete workout", "#ask")
-    page.keyboard.press("Escape")
-    expect(page.locator("#ask")).to_be_hidden()
-    count = page.locator("#log .record").count()
-    click("Delete")
-    click("Delete workout")
-    expect(page.locator("#saved")).to_contain_text("Workout deleted")
-    assert page.locator("#log .record").count() <= count
-
-    # The editor keeps its place, and focus follows the change.
-    click("Log workout")
-    for _ in range(2):
-        click("Add exercise")
-        page.locator("#choices button").first.click()
-    click("Add set details")
-    for n in range(2, 5):
-        click("Add set")
-        expect(page.locator(".set")).to_have_count(n)
-    assert page.evaluate("document.querySelector('#sheet').scrollTop") > 0
-    assert page.evaluate("document.activeElement.matches('.set')")
-    dialog("Workout editor")
-    page.get_by_label("Workout start").fill("")
-    click("Save workout")
-    expect(page.locator("#error")).to_be_in_viewport()
-    expect(page.locator("#error")).to_have_text("Enter the workout start time.")
-    page.get_by_label("Workout start").fill("2026-01-02T10:00")
-    expect(page.locator("#error")).to_be_empty()
-    # Closing with unsaved work asks first, every time. Keeping it loses nothing.
-    for _ in range(3):
+        press_all(page, "Overview", "body")
+        days = page.locator("#days")
+        days.hover()
+        assert "chevron" in days.evaluate("n=>getComputedStyle(n).backgroundImage")
+        # Escape in an open dropdown closes the list and leaves the dialog.
+        click("Simulate workout")
+        page.get_by_label("Exercise", exact=True).click()
         page.keyboard.press("Escape")
-        expect(page.locator("#ask")).to_contain_text("Discard your changes?")
+        page.wait_for_timeout(300)
+        expect(sheet).to_be_visible()
+        close.click()
+        for name in (
+            "Simulate workout",
+            "View all recovery",
+            "View all muscles",
+            "Details",
+            "Demo journal",
+        ):
+            click(name)
+            dialog(name)
+            close.click()
+        click("Settings")
+        dialog("Settings")
+        # Destructive actions ask inside the app, and Cancel changes nothing.
+        click("Reset sample")
+        expect(page.locator("#ask")).to_be_visible()
+        press_all(page, "Confirmation", "#ask")
+        click("Cancel")
+        expect(page.locator("#ask")).to_be_hidden()
+        assert page.evaluate("localStorage.length") == 0
+        click("Simulate delayed import")
+        expect(page.locator("#saved")).to_contain_text("Simulated import added")
+        press_all(page, "Overlap", "#conflict")
+        click("Same · keep manual")
+        expect(page.locator("#saved")).to_contain_text("Kept the manual workout")
+
+        go("Training log")
+        press_all(page, "Training log", "#journal .record:first-child")
+        click("Delete")
+        press_all(page, "Delete workout", "#ask")
         page.keyboard.press("Escape")
         expect(page.locator("#ask")).to_be_hidden()
-    close.click()
-    click("Keep editing")
-    expect(page.locator(".set")).to_have_count(4)
-    click("Add exercise")
-    close.click()
-    click("Discard changes")
-    expect(sheet).to_be_hidden()
-    click("Log workout")
-    expect(page.locator(".set")).to_have_count(0)
-    close.click()
-    expect(sheet).to_be_hidden()
-    for name in ("Edit", "Repeat"):
-        click(name)
+        count = page.locator("#log .record").count()
+        click("Delete")
+        click("Delete workout")
+        expect(page.locator("#saved")).to_contain_text("Workout deleted")
+        assert page.locator("#log .record").count() <= count
+
+        # The editor keeps its place, and focus follows the change.
+        click("Log workout")
+        for _ in range(2):
+            click("Add exercise")
+            page.locator("#choices button").first.click()
+        click("Add set details")
+        for n in range(2, 5):
+            click("Add set")
+            expect(page.locator(".set")).to_have_count(n)
+        assert page.evaluate("document.querySelector('#sheet').scrollTop") > 0
+        assert page.evaluate("document.activeElement.matches('.set')")
+        dialog("Workout editor")
+        page.get_by_label("Workout start").fill("")
+        click("Save workout")
+        expect(page.locator("#error")).to_be_in_viewport()
+        expect(page.locator("#error")).to_have_text("Enter the workout start time.")
+        page.get_by_label("Workout start").fill("2026-01-02T10:00")
+        expect(page.locator("#error")).to_be_empty()
+        # Closing with unsaved work asks first, every time. Keeping it loses nothing.
+        for _ in range(3):
+            page.keyboard.press("Escape")
+            expect(page.locator("#ask")).to_contain_text("Discard your changes?")
+            page.keyboard.press("Escape")
+            expect(page.locator("#ask")).to_be_hidden()
+        close.click()
+        click("Keep editing")
+        expect(page.locator(".set")).to_have_count(4)
+        click("Add exercise")
+        close.click()
+        click("Discard changes")
+        expect(sheet).to_be_hidden()
+        click("Log workout")
+        expect(page.locator(".set")).to_have_count(0)
         close.click()
         expect(sheet).to_be_hidden()
+        for name in ("Edit", "Repeat"):
+            click(name)
+            close.click()
+            expect(sheet).to_be_hidden()
 
-    go("Exercises")
-    press_all(page, "Exercises", "#exercises")
-    page.evaluate("document.querySelector('.tile').dataset.kept = 'yes'")
-    click("Show more")
-    expect(page.locator(".tile")).to_have_count(24)
-    expect(page.locator(".tile").first).to_have_attribute("data-kept", "yes")
-    page.locator(".tile").first.click()
-    dialog("Exercise player")
-    close.click()
-    go("Model")
-    press_all(page, "Model", "#model")
-    go("Sources")
-    press_all(page, "Sources", "#sourceList .sourceGrid:nth-of-type(1)")
+        go("Exercises")
+        press_all(page, "Exercises", "#exercises")
+        page.evaluate("document.querySelector('.tile').dataset.kept = 'yes'")
+        click("Show more")
+        expect(page.locator(".tile")).to_have_count(24)
+        expect(page.locator(".tile").first).to_have_attribute("data-kept", "yes")
+        page.locator(".tile").first.click()
+        dialog("Exercise player")
+        close.click()
+        go("Model")
+        press_all(page, "Model", "#model")
+        go("Sources")
+        press_all(page, "Sources", "#sourceList .sourceGrid:nth-of-type(1)")
 
-    # The map glides to its new view, then rests exactly on it.
-    go("Overview")
-    click("Front")
-    expect(page.locator("#atlas")).to_have_attribute("viewBox", "0 0 887 1774")
-    page.evaluate("scrollTo(0, 300)")
-    go("Overview")
-    page.wait_for_function("scrollY === 0")
-    part = page.locator('#atlas [data-region="pectoralis_major"]').first
-    rest = part.evaluate(LOOK)
-    part.hover()
-    page.wait_for_timeout(250)
-    assert part.evaluate(LOOK) != rest
-    page.goto(URL + "index.html")
-    press_all(page, "Earlier study", "body")
-    page.close()
+        # The map glides to its new view, then rests exactly on it.
+        go("Overview")
+        click("Front")
+        expect(page.locator("#atlas")).to_have_attribute("viewBox", "0 0 887 1774")
+        page.evaluate("scrollTo(0, 300)")
+        go("Overview")
+        page.wait_for_function("scrollY === 0")
+        part = page.locator('#atlas [data-region="pectoralis_major"]').first
+        rest = part.evaluate(LOOK)
+        part.hover()
+        page.wait_for_timeout(250)
+        assert part.evaluate(LOOK) != rest
+        page.goto(URL + "index.html")
+        press_all(page, "Earlier study", "body")
+        page.close()
 
-    # Touch screens: no lingering hover. Reduced motion: no movement at all.
-    phone = browser.new_context(
-        viewport={"width": 390, "height": 844},
-        has_touch=True,
-        is_mobile=True,
-        reduced_motion="reduce",
-    ).new_page()
-    phone.on("pageerror", lambda e: errors.append(str(e)))
-    phone.goto(URL)
-    button = phone.locator("#simulate")
-    rest = button.evaluate(LOOK)
-    button.tap()
-    assert phone.evaluate("document.getAnimations().length") == 0
-    phone.locator("#close").tap()
-    expect(phone.locator("#sheet")).to_be_hidden()
-    assert button.evaluate(LOOK).split("|")[0] == rest.split("|")[0]
-    phone.get_by_role("button", name="Back", exact=True).tap()
-    expect(phone.locator("#atlas")).to_have_attribute("viewBox", "887 0 887 1774")
-    assert phone.evaluate("document.getAnimations().length") == 0
-    assert not errors, errors
-    browser.close()
+        # Touch screens: no lingering hover. Reduced motion: no movement at all.
+        phone = browser.new_context(
+            viewport={"width": 390, "height": 844},
+            has_touch=True,
+            is_mobile=True,
+            reduced_motion="reduce",
+        ).new_page()
+        phone.on("pageerror", lambda e: errors.append(str(e)))
+        phone.goto(URL)
+        button = phone.locator("#simulate")
+        rest = button.evaluate(LOOK)
+        button.tap()
+        assert phone.evaluate("document.getAnimations().length") == 0
+        phone.locator("#close").tap()
+        expect(phone.locator("#sheet")).to_be_hidden()
+        assert button.evaluate(LOOK).split("|")[0] == rest.split("|")[0]
+        phone.get_by_role("button", name="Back", exact=True).tap()
+        expect(phone.locator("#atlas")).to_have_attribute("viewBox", "887 0 887 1774")
+        assert phone.evaluate("document.getAnimations().length") == 0
+        assert not errors, errors
+        browser.close()
 
-print(pressed)
-assert not silent, "No feedback on " + "; ".join(silent)
-print(sum(pressed.values()), "controls respond to hover and press")
+    print(pressed)
+    assert not silent, "No feedback on " + "; ".join(silent)
+    print(sum(pressed.values()), "controls respond to hover and press")
+
+
+if __name__ == "__main__":
+    main()

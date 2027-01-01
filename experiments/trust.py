@@ -121,6 +121,58 @@ def next_sets(series, trust):
     return errors
 
 
+STOPS = {4: 5, 2: 6, 0: 7}  # reps left: column
+PLANNED = (0, 0.5, 0.75, 1, 1.25)
+
+
+def plans(rows):
+    """Errors by trust for each (exercise, person), averaged over directions."""
+    first = {}
+    for r in rows:
+        if r[3] == 1 and None not in r:
+            first[r[2], r[0], r[1]] = r
+    people = defaultdict(list)
+    for (lift, who, session), today in sorted(first.items()):
+        last = first.get((lift, who, session - 1))
+        if not last:
+            continue
+        for then, a in STOPS.items():
+            for planned, b in STOPS.items():
+                if then == planned:
+                    continue
+                errors = []
+                for trust in PLANNED:
+                    # Same order as the app: capacity at the old load, then the new.
+                    reps = max(0, last[a] + trust * (then - planned))
+                    guess = max(0, 30 * (last[4] * (1 + reps / 30) / today[4] - 1))
+                    errors.append(abs(guess - today[b]))
+                people[lift, who].append(errors)
+    return {k: np.mean(v, 0) for k, v in people.items()}
+
+
+def planned(rows):
+    each, rng, out = plans(rows), np.random.default_rng(20270101), []
+    for lift in sorted({k[0] for k in each}):
+        errors = np.array([v for k, v in each.items() if k[0] == lift])
+        draws = rng.integers(0, len(errors), (10000, len(errors)))
+        for i, trust in enumerate(PLANNED):
+            gain = errors[:, i] - errors[:, 0]
+            low, high = np.quantile(gain[draws].mean(1), (0.025, 0.975))
+            out.append(
+                {
+                    "exercise": lift,
+                    "people": len(errors),
+                    "trust": trust,
+                    "error": errors[:, i].mean(),
+                    "against_zero": gain.mean(),
+                    "low": low,
+                    "high": high,
+                    "helped": int((gain < 0).sum()),
+                }
+            )
+    return out
+
+
 def main(folder, out):
     import openpyxl
 
@@ -129,6 +181,7 @@ def main(folder, out):
     book = openpyxl.load_workbook(path, read_only=True, data_only=True)
     rows = [r[:8] for r in book["RIR_data"].iter_rows(min_row=2, values_only=True)]
     write(out / "worth.csv", worth(rows))
+    write(out / "planned.csv", planned(rows))
     scores = []
     for key, name in (("KK", "kk.csv"), ("SM", "sm.csv")):
         data = (folder / name).read_bytes()

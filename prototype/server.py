@@ -10,6 +10,8 @@ from pathlib import Path
 from recovery import Store
 from recovery.__main__ import execute
 
+from . import hevy
+
 ROOT = Path(__file__).resolve().parent
 STATIC = ROOT / "static"
 PRESS = json.loads((ROOT.parent / "docs/research/phase-03/press.json").read_text())
@@ -162,7 +164,7 @@ class Handler(BaseHTTPRequestHandler):
     def do_POST(self):
         if (
             not self.allowed()
-            or self.path != "/forecast"
+            or (self.path != "/forecast" and not self.path.startswith("/hevy/"))
             or self.headers.get("Content-Type") != "application/json"
         ):
             return self.send_error(403)
@@ -170,7 +172,16 @@ class Handler(BaseHTTPRequestHandler):
             n = int(self.headers.get("Content-Length", "0"))
             if not 0 < n <= 250000:
                 return self.send_error(413)
-            result = forecast(json.loads(self.rfile.read(n)))
+            data = json.loads(self.rfile.read(n))
+            if self.path == "/forecast":
+                result = forecast(data)
+            else:
+                # Needs an Origin, so that only this page can use the account.
+                if not self.headers.get("Origin") or not isinstance(data, dict):
+                    return self.send_error(403)
+                result = hevy.answer(self.path, data)
+        except hevy.Trouble as e:
+            result = {"error": str(e), "code": e.code}
         except (KeyError, ValueError, TypeError, OverflowError):
             return self.send_error(400)
         self.respond(json.dumps(result).encode())

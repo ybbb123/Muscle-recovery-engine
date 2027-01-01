@@ -1,7 +1,8 @@
 import { icon } from "./icons.js";
 import { anatomy } from "./atlas.js";
 import { learn, targets, hour, signal } from "./twin.js";
-import { project } from "./journal.js";
+import { LOGGED, project } from "./journal.js";
+import { ahead } from "./session.js";
 import { enter, still } from "./feedback.js";
 import { ready, recovery, wait } from "./recovery.js";
 
@@ -212,11 +213,27 @@ export function studio({
     model: "Model & evidence",
     sources: "Research sources",
   };
-  const name = (t) => db.get(t.move).name;
+  const fromHevy = (t) => t.basis === LOGGED;
+  const name = (t) =>
+    fromHevy(t) ? t.setup : (db.get(t.move)?.name ?? t.custom);
   const desc = (t) =>
-    t.load + " " + t.unit + " " + t.basis + " · " + t.rir + " RIR";
+    fromHevy(t)
+      ? t.load + " " + t.unit + " · from Hevy"
+      : t.load + " " + t.unit + " " + t.basis + " · " + t.rir + " RIR";
   const title = (t) =>
-    name(t) + " · " + desc(t) + " · " + t.setup + " · " + t.side;
+    fromHevy(t)
+      ? name(t) + " · " + desc(t)
+      : name(t) + " · " + desc(t) + " · " + t.setup + " · " + t.side;
+  // The effort planned for the next set of a Hevy lift, kept for this visit.
+  const planned = new Map();
+  const efforts = {
+    "": "Usual effort",
+    0: "RPE 10 · nothing left",
+    1: "RPE 9 · 1 rep left",
+    2: "RPE 8 · 2 reps left",
+    3: "RPE 7 · 3 reps left",
+  };
+  const plural = (n, word) => n + " " + word + (n === 1 ? "" : "s");
 
   const gif = (id) => "/demo-" + id + ".mp4";
   function route() {
@@ -326,7 +343,10 @@ export function studio({
   }
   function learnMore(t, p, parent) {
     el(parent, "b", name(t));
-    note(parent, desc(t) + " · " + t.setup + " · " + t.side);
+    note(
+      parent,
+      fromHevy(t) ? desc(t) : desc(t) + " · " + t.setup + " · " + t.side,
+    );
     note(parent, p.n + " comparable workouts · " + p.exact + " at this weight");
     if (p.outsideRange)
       note(
@@ -379,11 +399,46 @@ export function studio({
     node.classList.toggle("fresh", node.dataset.shown !== signature);
     node.dataset.shown = signature;
   }
+  // The forecast for a lift at the effort chosen for it.
+  function model(i) {
+    const { ts, models, state, now } = current,
+      t = ts[i];
+    return t && planned.has(t.setup)
+      ? learn(state, { ...t, rir: planned.get(t.setup) }, db, now)
+      : models[i];
+  }
+  function effort(parent, p, t) {
+    const pick = el(parent, "select", null, "lift effort");
+    pick.setAttribute("aria-label", "Planned effort");
+    for (const [k, text] of Object.entries(efforts))
+      pick.add(new Option(text, k));
+    pick.value = planned.get(t.setup) ?? "";
+    pick.onchange = () => {
+      if (pick.value === "") planned.delete(t.setup);
+      else planned.set(t.setup, +pick.value);
+      forecast();
+      $("forecast").querySelector(".effort").focus();
+    };
+    if (!planned.has(t.setup)) return;
+    const size = dec(Math.abs(p.shift));
+    note(
+      parent,
+      !p.rated
+        ? "Your recent sets have no RPE, so this is the forecast at your usual effort."
+        : +size
+          ? "Your logged RPE moves this " +
+            (p.shift > 0 ? "up " : "down ") +
+            size +
+            (size === "1" ? " rep" : " reps") +
+            ". RPE is a feeling, so the range is wider."
+          : "Your logged RPE already matches this effort.",
+    );
+  }
   function forecast() {
-    const { ts, models, now } = current;
+    const { ts, now } = current;
     const f = $("forecast"),
       t = ts[selected],
-      p = models[selected];
+      p = model(selected);
     renew(f, t ? title(t) + (p?.n ?? t.n) : "");
     f.replaceChildren();
     if (!t) {
@@ -401,7 +456,7 @@ export function studio({
       picker.add(
         new Option(
           name(x) +
-            (ts.filter((j) => j.move === x.move).length > 1
+            (!fromHevy(x) && ts.filter((j) => j.move === x.move).length > 1
               ? " · " + desc(x) + " · " + x.setup + " · " + x.side
               : ""),
           i,
@@ -417,10 +472,15 @@ export function studio({
     if (!p) {
       note(
         f,
-        t.n +
-          " of 3 comparable first sets logged. Repeat this setup to establish a baseline.",
+        fromHevy(t)
+          ? "Synced from " +
+              plural(t.n, "workout") +
+              ". A forecast needs three at this weight, or six with weights on both sides of it."
+          : t.n +
+              " of 3 comparable first sets logged. Repeat this setup to establish a baseline.",
       );
-      button(f, "Repeat first set", () => addTarget(t));
+      if (!fromHevy(t))
+        button(f, "Repeat first set", () => addTarget(t));
       return;
     }
     const summary = el(f, "div", null, "prediction");
@@ -446,6 +506,17 @@ export function studio({
           ? point.band.join("–") + " rep range"
           : "Range pending";
     });
+    if (fromHevy(t)) {
+      const later = ahead(current.state, t, point.estimate, now);
+      if (later.length)
+        note(
+          f,
+          "Then about " +
+            later.map((n) => Math.round(n)).join(", ") +
+            " on your next sets, if each goes as forecast.",
+        ).className = "later";
+      effort(f, p, t);
+    }
     f.append(base);
     const b = button(
       base,
@@ -456,25 +527,31 @@ export function studio({
     b.append(icon("right"));
   }
   $("forecastInfo").onclick = () => {
-    const { ts, models } = current,
-      t = ts[selected],
-      p = models[selected];
+    const t = current.ts[selected],
+      p = model(selected);
     modal("First-set forecast");
     if (p) learnMore(t, p, content);
     note(
       content,
       "With six comparable sets, the estimator repeats your last result at the same weight. For a new weight within your range, it takes median reps from the three closest loads in your last six sets. With fewer sets, it uses the median at this weight. Rep ranges use past errors, including estimates at weights outside your previous range.",
     );
+    if (t && fromHevy(t))
+      note(
+        content,
+        "This uses the first work set of " +
+          name(t) +
+          " in each synced workout. Your logged RPE changes the forecast only when you plan a different effort. In tests on two public logs, adjusting for RPE every time made forecasts worse.",
+      );
     const foot = el(content, "div", null, "foot");
     if (t) {
       if (p)
         button(
           foot,
           p.exact >= 3 ? "Lock a forecast" : "Preview a weight",
-          () => plan({ ...t }),
+          () => plan({ ...t, rir: planned.get(t.setup) ?? t.rir }),
           "strong",
         );
-      button(foot, "Log this setup", () => addTarget(t));
+      if (!fromHevy(t)) button(foot, "Log this setup", () => addTarget(t));
     }
     button(foot, "How it works", () => {
       $("sheet").close();
@@ -913,7 +990,9 @@ export function studio({
   };
   function render({ state, range, now, mode, active, visible, pending }) {
     const previous = current?.mode === mode ? current.ts[selected] : null;
-    const ts = targets(state, now).filter((t) => db.has(t.move));
+    const ts = targets(state, now).filter(
+      (t) => fromHevy(t) || db.has(t.move),
+    );
     selected = Math.max(
       0,
       ts.findIndex((t) => previous && title(t) === title(previous)),
@@ -923,7 +1002,7 @@ export function studio({
     ts.forEach((t, i) => {
       const p = models[i];
       if (!p) return;
-      for (const id of db.get(t.move).primary || []) {
+      for (const id of db.get(t.move)?.primary || []) {
         if (!probes.has(id)) probes.set(id, []);
         probes.get(id).push({ ...p.forecast(now), n: p.n, t });
       }
