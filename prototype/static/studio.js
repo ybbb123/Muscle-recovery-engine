@@ -69,12 +69,12 @@ function chart(parent, p, next, show) {
   const line = history.map((h, i) => x(i) + "," + y(h.y)).join(" ");
   draw("polygon", {
     points: line + " " + x(n - 1) + ",115 " + x(0) + ",115",
-    fill: "#fff1e9",
+    fill: "var(--peach)",
   });
   draw("polyline", {
     points: line,
     fill: "none",
-    stroke: "#ef4d22",
+    stroke: "var(--trace)",
     "stroke-width": 2.4,
     "stroke-linejoin": "round",
   });
@@ -83,8 +83,8 @@ function chart(parent, p, next, show) {
       cx: x(i),
       cy: y(points[i]),
       r: 3.5,
-      stroke: "#ef4d22",
-      fill: "white",
+      stroke: "var(--trace)",
+      fill: "var(--card)",
       "stroke-width": 1.8,
     });
   if (next.band)
@@ -101,11 +101,11 @@ function chart(parent, p, next, show) {
     y1: y(points[n - 1]),
     x2: x(n),
     y2: y(points[n]),
-    stroke: "#697079",
+    stroke: "var(--next)",
     "stroke-dasharray": "4 3",
     "stroke-width": 1.7,
   });
-  draw("circle", { cx: x(n), cy: y(points[n]), r: 4, fill: "#24272c" });
+  draw("circle", { cx: x(n), cy: y(points[n]), r: 4, fill: "var(--ink)" });
   const date = (i) =>
     new Date(history[i].at).toLocaleDateString("en-US", {
       month: "short",
@@ -121,8 +121,8 @@ function chart(parent, p, next, show) {
   const marker = draw("circle", {
     class: "marker",
     r: 6,
-    fill: "#ef4d22",
-    stroke: "white",
+    fill: "var(--trace)",
+    stroke: "var(--card)",
     "stroke-width": 2,
   });
   let selected = n;

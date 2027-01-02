@@ -155,6 +155,7 @@ def main():
 
     from . import hevy
     from .check_feedback import press_all, silent
+    from .contrast import FAINT
     from .server import Handler
 
     OUT.mkdir(parents=True, exist_ok=True)
@@ -188,6 +189,14 @@ def main():
                 "(d=>!d.open||d.scrollWidth<=d.clientWidth+1)(document.querySelector('#sheet'))"
             )
 
+        def readable(screen):
+            for mode in ("dark", "light"):
+                page.emulate_media(color_scheme=mode)
+                expect(page.locator("html")).to_have_attribute("data-theme", mode)
+                expect(page.locator("html")).not_to_have_class("repaint")
+                page.screenshot(path=OUT / f"{screen}-{mode}.png")
+                assert not (faint := page.evaluate(FAINT)), (screen, mode, faint)
+
         def feed():
             return page.evaluate(
                 "JSON.parse(localStorage['forma.journal.v1.mine']||'{}')"
@@ -205,6 +214,7 @@ def main():
             page.screenshot(path=OUT / f"connect-{width}.png")
 
         press_all(page, "Hevy, not connected", "#sheet")
+        readable("connect")
 
         # A file first, as a free account would.
         page.get_by_label("Hevy export (.csv)").set_input_files(
@@ -247,6 +257,7 @@ def main():
             fits()
             page.screenshot(path=OUT / f"account-{width}.png")
         press_all(page, "Hevy account", "#sheet")
+        readable("account")
         click("Match Mystery Move")
         page.get_by_label("Search 303 exercises or aliases").fill("hack squat")
         click("Hack Squat")
@@ -272,6 +283,7 @@ def main():
             page.set_viewport_size({"width": width, "height": 900})
             fits()
             page.screenshot(path=OUT / f"log-{width}.png")
+        readable("log")
         expect(page.locator("#log")).to_contain_text("latest 15 of 23 workouts")
         click("Load earlier workouts")
         expect(page.locator("#log .record")).to_have_count(23)
@@ -288,6 +300,7 @@ def main():
         expect(card).to_contain_text("moves this up 2.0 reps")
         page.screenshot(path=OUT / "forecast.png", full_page=True)
         press_all(page, "Hevy forecast", "#forecast")
+        readable("forecast")
         page.set_viewport_size({"width": 390, "height": 900})
         fits()
         page.set_viewport_size({"width": 1280, "height": 900})

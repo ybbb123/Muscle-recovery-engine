@@ -90,6 +90,7 @@ jobs:
       - run: python prototype/browser_check.py
       - run: python prototype/check_journal.py
       - run: python prototype/check_feedback.py
+      - run: python prototype/check_theme.py
       - run: python prototype/check_media.py
       # Runs its own server and a stand-in for Hevy, with no real account.
       - run: python -m prototype.check_hevy

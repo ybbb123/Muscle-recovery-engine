@@ -18,6 +18,8 @@
 
 8. **Sources** lists every study, dataset and project behind the engine, with links, downloads and first-page previews where the licence allows. A graph shows which papers cite each other ([NIH iCite](https://icite.od.nih.gov/) data, PubMed papers only) and which of our results link to each source. A paper linked from any document here joins by itself, under **Just added**, the next time the local server starts. Give it a topic, a use and a note in [sources.json](../../prototype/sources.json). Datasets and projects are added there by hand. The server contacts PubMed, PubMed Central and iCite only when the list is out of date. [sources.py](../../prototype/sources.py) does the same without the server. Graph colours for light and dark are variables in [sources.css](../../prototype/static/sources.css).
 
+9. The sun or moon button at the top switches between light and dark mode. Until you choose, Forma follows your device. **Settings → Appearance** has all three choices. Every colour that differs between modes is in [theme.css](../../prototype/static/theme.css), so new screens should use its names instead of fixed colours.
+
 ## Hevy
 
 Open **Training log → Connect Hevy** in your own journal.
@@ -73,6 +75,7 @@ python experiments/transfer.py artifacts/local/replication > artifacts/local/tra
 cmp prototype/static/transfer.csv artifacts/local/transfer.csv
 python prototype/check_journal.py
 python prototype/check_feedback.py
+python prototype/check_theme.py
 python prototype/check_media.py
 ```
 

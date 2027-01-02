@@ -1,6 +1,7 @@
 import { benchmark } from "./evidence.js";
 import { sources } from "./sources.js";
 import { icon } from "./icons.js";
+import { appearance } from "./appearance.js";
 import { player } from "./motion.js";
 import { begun, drawSets, length } from "./hevy-log.js";
 import { hevyLink } from "./hevy-link.js";
@@ -1376,6 +1377,7 @@ $("settings").onclick = () => {
     note(words, about);
     return line;
   }
+  appearance(setting("Appearance", "Device follows your phone or computer."));
   const checks = button(
     setting(
       "Check-ins",

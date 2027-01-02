@@ -2,7 +2,6 @@
    dates, files and sliders, because each browser draws them differently. */
 :root {
   --field: 40px;
-  --line: #dadde1;
 }
 button,
 select,
@@ -20,7 +19,7 @@ input:focus-visible,
 select:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: -1px;
-  box-shadow: 0 0 0 4px #ee4b2224;
+  box-shadow: 0 0 0 4px var(--glow);
 }
 
 /* Dropdowns */
@@ -29,7 +28,7 @@ select {
   line-height: 22px;
   padding-block: calc((var(--field) - 24px) / 2);
   padding-right: 34px;
-  background: white url(/chevron.svg) no-repeat right 11px center / 15px;
+  background: var(--input) var(--chevron) no-repeat right 11px center / 15px;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -74,7 +73,7 @@ select {
 }
 @media (hover: hover) {
   select:hover {
-    background-color: #fafafa;
+    background-color: var(--hush);
   }
   #region:hover,
   #forecast .lift:hover {
@@ -109,12 +108,12 @@ select {
       min-width: max(anchor-size(width), 150px);
       max-width: min(460px, 92vw);
       color: var(--ink);
-      background: white;
+      background: var(--card);
       border: 1px solid var(--edge);
       border-radius: 12px;
       box-shadow:
-        0 12px 32px #15161a24,
-        0 2px 6px #15161a12;
+        0 12px 32px var(--fall),
+        0 2px 6px var(--drop);
       scrollbar-width: thin;
       opacity: 0;
       transform: translateY(-5px);
@@ -147,12 +146,12 @@ select {
     }
     option:hover,
     option:focus-visible {
-      background: #f1f2f4;
+      background: var(--tint);
       outline: none;
     }
     option:checked {
       color: var(--hot);
-      background: #fdf0ea;
+      background: var(--warmfaint);
     }
     option::checkmark {
       order: 1;
@@ -166,13 +165,13 @@ select {
 input[type="search"] {
   appearance: none;
   padding-left: 38px;
-  background: white url(/search.svg) no-repeat 12px center / 17px;
+  background: var(--input) var(--search) no-repeat 12px center / 17px;
 }
 input[type="search"]::-webkit-search-cancel-button {
   appearance: none;
   width: 16px;
   height: 16px;
-  background: url(/clear.svg) center / 16px;
+  background: var(--clear) center / 16px;
   cursor: pointer;
 }
 input[type="number"] {
@@ -187,7 +186,7 @@ input::-webkit-calendar-picker-indicator {
   width: 17px;
   height: 17px;
   padding: 0;
-  background: url(/calendar.svg) center / contain no-repeat;
+  background: var(--calendar) center / contain no-repeat;
   cursor: pointer;
 }
 input[type="file"] {
@@ -202,7 +201,7 @@ input::file-selector-button {
   border: 0;
   border-radius: 7px;
   color: var(--ink);
-  background: #eceef0;
+  background: var(--well);
   font: inherit;
   font-weight: 710;
   cursor: pointer;
@@ -223,13 +222,13 @@ input[type="range"]::-webkit-slider-runnable-track {
   background: linear-gradient(
     to right,
     var(--accent) var(--at, 0%),
-    #dfe1e4 var(--at, 0%)
+    var(--line) var(--at, 0%)
   );
 }
 input[type="range"]::-moz-range-track {
   height: 4px;
   border-radius: 2px;
-  background: #dfe1e4;
+  background: var(--line);
 }
 input[type="range"]::-moz-range-progress {
   height: 4px;
@@ -241,7 +240,7 @@ input[type="range"]::-webkit-slider-thumb {
   width: 16px;
   height: 16px;
   margin-top: -6px;
-  border: 2px solid white;
+  border: 2px solid var(--card);
   border-radius: 50%;
   background: var(--accent);
   box-shadow: 0 1px 4px #21242c59;
@@ -250,7 +249,7 @@ input[type="range"]::-webkit-slider-thumb {
 input[type="range"]::-moz-range-thumb {
   width: 12px;
   height: 12px;
-  border: 2px solid white;
+  border: 2px solid var(--card);
   border-radius: 50%;
   background: var(--accent);
   box-shadow: 0 1px 4px #21242c59;
@@ -273,7 +272,7 @@ input[type="range"]:active::-webkit-slider-thumb {
   justify-content: flex-start;
   border: 0;
   border-radius: 13px;
-  background: #c9ccd1;
+  background: var(--knob);
 }
 .switch::before {
   content: "";
@@ -292,7 +291,7 @@ input[type="range"]:active::-webkit-slider-thumb {
 }
 @media (hover: hover) {
   .switch:hover {
-    background: #b7bbc1;
+    background: var(--firm);
   }
   .switch[aria-checked="true"]:hover {
     background: #bf3510;
@@ -312,10 +311,10 @@ button > .icon {
 .weak {
   padding: 8px 12px;
   min-height: var(--field);
-  color: #565a61;
+  color: var(--soft);
 }
 .risk:not(.weak, .iconOnly) {
-  color: #a02619;
+  color: var(--bad);
 }
 /* Square icon buttons. The negative margin lines the icon, not its padding,
    up with the edge of the card. */
@@ -343,7 +342,7 @@ button > .icon {
   height: 18px;
 }
 .iconOnly {
-  color: #6a6e75;
+  color: var(--muted);
   background: transparent;
 }
 #zoom {
@@ -357,20 +356,20 @@ button > .icon {
   height: 15px;
 }
 #conflict button {
-  background: white;
-  border-color: #ead9c0;
+  background: var(--card);
+  border-color: var(--noteedge);
 }
 #conflict .row {
   margin-bottom: 0;
 }
 @media (hover: hover) {
   #conflict button:hover {
-    background: #fff4e4;
-    border-color: #d9bf98;
+    background: var(--notehover);
+    border-color: var(--notefirm);
   }
 }
 #conflict button:active {
-  background: #fbe9d0;
+  background: var(--notepress);
 }
 
 /* Disclosure */
@@ -388,7 +387,7 @@ summary::before {
   width: 13px;
   height: 13px;
   margin: 0 5px 0 -2px;
-  background: url(/disclose.svg) center / contain no-repeat;
+  background: var(--disclose) center / contain no-repeat;
   transition: transform 0.2s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 details[open] > summary::before {
@@ -461,7 +460,7 @@ label > * {
   gap: 10px;
   margin: 16px calc(var(--pad) * -1) 0;
   padding: 14px var(--pad) 18px;
-  background: white;
+  background: var(--card);
   border-top: 1px solid var(--edge);
   border-radius: 0 0 17px 17px;
 }
@@ -547,7 +546,7 @@ dialog.scrolled > .line:first-child {
 }
 dialog {
   scrollbar-width: thin;
-  scrollbar-color: #c9ccd1 transparent;
+  scrollbar-color: var(--knob) transparent;
 }
 
 /* Lists */
@@ -565,7 +564,7 @@ dialog {
   content: "";
   position: absolute;
   inset: 0 10px auto;
-  border-top: 1px solid #eff0f1;
+  border-top: 1px solid var(--hair);
 }
 #choices button {
   position: relative;
@@ -576,7 +575,7 @@ dialog {
   }
   .iconOnly:hover {
     color: var(--ink);
-    background: #eceef0;
+    background: var(--well);
   }
 }
 #details .record {
@@ -598,14 +597,14 @@ dialog {
 .meter {
   height: 10px;
   border-radius: 5px;
-  background: #eff1f3;
+  background: var(--tint);
   overflow: hidden;
 }
 .meter i {
   display: block;
   height: 100%;
   border-radius: 5px;
-  background: #858a90;
+  background: var(--dim);
 }
 .benchmarkLine:first-of-type .meter i {
   background: var(--accent);
@@ -618,7 +617,7 @@ dialog {
   gap: 2px;
   padding: 4px;
   border-radius: 11px;
-  background: #f1f2f4;
+  background: var(--tint);
 }
 .demoSheet .roleMap button {
   min-height: 32px;
@@ -629,7 +628,7 @@ dialog {
 }
 .demoSheet .roleMap button[aria-pressed="true"] {
   color: var(--ink);
-  background: white;
+  background: var(--pill);
   box-shadow: 0 1px 4px #21242c1f;
 }
 .demoSheet .roleMap button:hover {
