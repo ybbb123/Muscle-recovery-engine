@@ -61,10 +61,13 @@ export function decision(chance) {
   if (!Number.isFinite(chance) || chance < 0 || chance > 1)
     throw new RangeError("Expected a probability from 0 to 1");
   const trainable = chance === 0.5 ? null : chance > 0.5;
+  // Match the UI's <51% confidence label. This display band never
+  // changes the binary decision, the recovery estimate or future forecasts.
+  const confidence = Math.max(chance, 1 - chance);
   return {
     trainable,
-    confidence: Math.max(chance, 1 - chance),
-    level: trainable === null ? "partial" : trainable ? "ready" : "wait",
+    confidence,
+    level: confidence < 0.51 ? "partial" : trainable ? "ready" : "wait",
   };
 }
 

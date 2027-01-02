@@ -73,7 +73,7 @@ export function colourSettings(content, el, button) {
   }, "plain");
   for (const [role, title, description, history] of [
     ["ready", "Recovered", "Ready to train", "Established"],
-    ["partial", "Borderline", "Partially recovered", "Early"],
+    ["partial", "Borderline", "Under 51% confidence", "Early"],
     ["wait", "Not recovered", "Needs more recovery", "No baseline"],
   ]) {
     const line = el(box, "div", null, "sampleKey");

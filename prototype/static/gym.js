@@ -7,7 +7,7 @@ import { player } from "./motion.js";
 import { begun, drawSets, length } from "./hevy-log.js";
 import { hevyLink } from "./hevy-link.js";
 import { levels, studio } from "./studio.js";
-import { demo as sample, demoRecovery } from "./fixture.js";
+import { demo as sample } from "./fixture.js";
 import { follow } from "./session.js";
 import { learn } from "./twin.js";
 import { atlas, anatomy } from "./atlas.js";
@@ -281,8 +281,11 @@ const summary = (r) =>
     .map((i) => (r.origin === "hevy" ? i.custom : label(i)) + " × " + work(i))
     .join(" · ") || "No exercises";
 function render() {
-  const now = Date.now(),
-    { visible, pending, linked } = reconcile(state);
+  const now = Date.now();
+  // Keep the untouched example relative to today. Once edited, the journal
+  // advances in real time and retains the original times of every workout.
+  if (mode === "sample" && !stored) state = sample(now);
+  const { visible, pending, linked } = reconcile(state);
   $("mode").textContent =
     mode === "mine" ? "View demo" : "Switch to my journal";
   const range = project(visible, db, now - day * +$("days").value, now);
@@ -301,8 +304,6 @@ function render() {
   const historyMode = metric === "Data coverage",
     byRecovery = metric === "Recovery now";
   $("coverageInfo").hidden = !historyMode;
-  const demoMap = byRecovery && mode === "sample";
-  $("demoMapNote").hidden = !demoMap;
   const labels = {
     Established: "above",
     Early: "uncertain",
@@ -335,10 +336,7 @@ function render() {
             ? items[0].role
             : "mixed";
     const forecast = forecasts[side][path.dataset.region];
-    // Saved demo workouts age. Keep the illustration independent of the clock.
-    const modeRole = demoMap
-      ? demoRecovery(path.dataset.region)
-      : historyMode
+    const modeRole = historyMode
         ? labels[signals(path.dataset.region, side)]
         : recovered
           ? pending.length ? "none" : (forecast?.level ?? "none")
@@ -1594,10 +1592,14 @@ $("settings").onclick = () => {
           demo ? "Reset demo" : "Erase journal",
         )
       )
-        change(
-          (s) => Object.assign(s, demo ? sample() : empty()),
-          demo ? "Demo journal reset." : "Journal erased.",
-        );
+        if (demo) {
+          localStorage.removeItem(key());
+          load();
+          form = null;
+          sheet.close();
+          render();
+          toast("Demo journal reset.");
+        } else change((s) => Object.assign(s, empty()), "Journal erased.");
     },
     "risk",
   );

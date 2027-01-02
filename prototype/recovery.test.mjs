@@ -209,3 +209,13 @@ test("Sided views separate prior exposure and ignore irrelevant history", () => 
     "unfamiliar",
   );
 });
+
+test("Borderline marks low confidence without changing the more probable answer", () => {
+  for (const [p, level, answer] of [
+    [0.49, "wait", false], [0.495, "partial", false], [0.5, "partial", null],
+    [0.505, "partial", true], [0.51, "ready", true],
+  ]) {
+    assert.equal(decision(p).level, level);
+    assert.equal(decision(p).trainable, answer);
+  }
+});

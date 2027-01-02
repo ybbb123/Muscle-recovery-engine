@@ -7,7 +7,7 @@ export const percent = (n) =>
   n < 90 && n >= 89.5 ? (n >= 89.95 ? "<90" : n.toFixed(1)) : Math.round(n);
 export const confidence = (f) => {
   const n = f.confidence * 100;
-  return (n > 50 && n < 50.5 ? "<51" : Math.round(n)) + "%";
+  return (n > 50 && n < 51 ? "<51" : Math.round(n)) + "%";
 };
 export const answer = (f) =>
   f.trainable === null ? "Even odds" : f.trainable ? "Yes" : "No";

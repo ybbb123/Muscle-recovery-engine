@@ -122,6 +122,30 @@ with sync_playwright() as pw:
     click("Close")
     expect(first.locator(".verdict")).to_have_text("No")
     click("View all recovery")
+    rows = page.locator("#content .recoveryLine")
+    assert rows.evaluate_all("""rows => {
+      const levels = new Set();
+      for (const row of rows) {
+        const role = row.querySelector('.verdict').dataset.role;
+        levels.add(role);
+        const paths = document.querySelectorAll('#atlas path[data-region="' + row.dataset.region + '"]');
+        if (!paths.length || [...paths].some(p => p.dataset.role !== role) ||
+            row.querySelector('.track').dataset.role !== role) return false;
+      }
+      return ['ready','partial','wait'].every(role => levels.has(role));
+    }""")
+    amber = rows.filter(has=page.locator('.verdict[data-role="partial"]')).first
+    estimate = amber.locator(".sets").inner_text()
+    verdict = amber.locator(".verdict").inner_text()
+    confidence = amber.locator(".when").inner_text()
+    amber.click()
+    panel = page.locator("#content .recovered")
+    expect(panel.locator(".level")).to_have_text("Borderline")
+    for value in (estimate, verdict, confidence):
+        expect(panel.locator("output")).to_contain_text(value)
+    page.screenshot(path=OUT / "borderline.png", animations="disabled")
+    click("Close")
+    click("View all recovery")
     page.locator("#content .regionLine", has_text="Chest").click()
     expect(page.locator("#title")).to_have_text("Chest")
     card = page.locator("#content .recovered")

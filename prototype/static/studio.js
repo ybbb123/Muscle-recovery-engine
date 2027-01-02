@@ -17,7 +17,7 @@ import { ready, wait, projectRecovery } from "./recovery.js";
 const $ = (id) => document.getElementById(id);
 export const levels = {
   wait: "Trainable · No",
-  partial: "Even odds",
+  partial: "Borderline",
   ready: "Trainable · Yes",
   none: "No estimate",
 };
@@ -561,6 +561,8 @@ export function studio({
     el(top, "strong", percent(f.estimate) + "%");
     el(top, "span", "recovered");
     el(top, "span", levels[f.level], "level").dataset.role = f.level;
+    if (f.level === "partial")
+      note(card, "Trainable · " + answer(f) + ". Neither outcome reaches 51% confidence.");
     track(card, f);
     const ends = el(card, "div", null, "line scale");
     el(ends, "span", "40% of normal strength");
@@ -573,7 +575,7 @@ export function studio({
       el(r, "span", label);
       el(r, "b", value);
     }
-    const left = f.level === "ready" ? 0 : wait(f);
+    const left = f.trainable ? 0 : wait(f);
     if (left)
       note(
         card,
@@ -731,6 +733,7 @@ export function studio({
         () => inspect(i, f.side === "both" ? undefined : f.side),
         "regionLine recoveryLine",
       );
+      b.dataset.region = g.id;
       thumbnail(b, g).dataset.role = f.level;
       const title = el(b, "span", null, "who");
       el(title, "b", g.name);

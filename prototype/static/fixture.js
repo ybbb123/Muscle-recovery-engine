@@ -99,24 +99,3 @@ export function demo(now = Date.now()) {
   session("older", 250, [{ region: "abductors", count: 2 }]);
   return state;
 }
-
-export function demoRecovery(region) {
-  switch (region) {
-    case "neck":
-    case "adductors":
-    case "abductors":
-      return "none";
-    case "trapezius":
-    case "rectus_abdominis":
-    case "deltoid.lateral":
-    case "tibialis":
-      return "wait";
-    case "forearm.flexors":
-    case "forearm.extensors":
-    case "calves":
-    case "quadriceps":
-      return "partial";
-    default:
-      return "ready";
-  }
-}

@@ -950,4 +950,4 @@ aside {
   background: var(--tone);
 }
 
-#demoMapNote { font-size: 12px; color: var(--dim); margin: 8px 0 0; }
+.verdict[data-role="partial"] { background: color-mix(in srgb, var(--tone) 30%, var(--paper, white)); }
