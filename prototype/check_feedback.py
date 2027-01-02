@@ -221,6 +221,24 @@ def main():
         part.hover()
         page.wait_for_timeout(250)
         assert part.evaluate(LOOK) != rest
+        # Left and right answer as one muscle, and the label names no side.
+        chest = page.locator('#atlas [data-region="pectoralis_major"]')
+        lit = page.locator("#atlas .hover")
+        expect(chest).to_have_count(2)
+        for i in range(2):
+            chest.nth(i).hover()
+            expect(lit).to_have_count(2)
+            for half in range(2):
+                expect(chest.nth(half)).to_have_css("fill-opacity", "1")
+                expect(chest.nth(half)).to_have_css("stroke", "rgb(70, 33, 26)")
+            expect(page.locator("#tip")).to_contain_text("Chest · ")
+            expect(page.locator("#tip")).not_to_contain_text("left")
+            expect(page.locator("#tip")).not_to_contain_text("right")
+            page.mouse.down()
+            expect(page.locator("#atlas .pressed")).to_have_count(2)
+            page.mouse.move(0, 0)
+            page.mouse.up()
+            expect(page.locator("#atlas .hover, #atlas .pressed")).to_have_count(0)
         page.goto(URL + "index.html")
         press_all(page, "Earlier study", "body")
         page.close()

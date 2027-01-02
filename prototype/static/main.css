@@ -635,7 +635,7 @@ summary:active {
     fill 0.2s ease,
     fill-opacity 0.2s ease;
 }
-#atlas path:hover {
+#atlas path.hover {
   stroke: #183853;
   stroke-width: 1;
 }
