@@ -30,9 +30,59 @@ with sync_playwright() as pw:
     page.evaluate("document.fonts.ready")
     page.wait_for_timeout(250)
     page.screenshot(path=OUT / "desktop.png")
-    for width in (320, 768, 1024, 390):
+    # Exercise the overview itself, independently of the settings previews.
+    for metric in ["Data coverage", "Involvement", "Last trained", "Recovery now"]:
+        page.locator("#metric").select_option(label=metric)
+        for face in ("front", "back"):
+            page.wait_for_function("""face => {
+              const paths = [...document.querySelectorAll('#atlas path')].filter(
+                p => p.dataset.face === face);
+              return [...document.querySelectorAll('#legend span')].every(label =>
+                paths.some(p => p.dataset.role === label.dataset.role &&
+                  (p.dataset.role === 'none' || getComputedStyle(p).fill ===
+                    getComputedStyle(label, '::before').backgroundColor)));
+            }""", arg=face)
+        if metric in ["Data coverage", "Recovery now"]:
+            page.locator(".visual").first.screenshot(path=OUT / (metric + ".png"))
+
+    page.locator("#settings").click()
+    palettes = page.locator(".colourSettings > .mapColors button")
+    samples = page.locator(".mapSamples svg")
+    expect(samples).to_have_count(2)
+    def check_samples():
+        for i, sample in enumerate(samples.all()):
+            fills = sample.locator("path").evaluate_all(
+                "ps => [...new Set(ps.map(p=>getComputedStyle(p).fill))]"
+            )
+            assert set(fills) == {"rgb(186, 190, 195)" if i else "rgb(233, 118, 112)", "rgb(234, 182, 83)", "rgb(89, 187, 139)"}
+    check_samples()
+    click("Show back")
+    check_samples()
+    click("Show front")
+    page.set_viewport_size({"width":320, "height":780})
+    fits()
+    page.set_viewport_size({"width":1280, "height":860})
+    expect(palettes).to_have_count(10)
+    tones = set()
+    for choice in palettes.all():
+        choice.click()
+        expect(choice).to_have_attribute("aria-pressed", "true")
+        tones.add(page.locator('#legend [data-role="ready"]').evaluate(
+            'e => getComputedStyle(e, "::before").backgroundColor'
+        ))
+    assert len(tones) == 10
+    page.reload()
+    expect(page.locator("#atlas path")).to_have_count(52)
+    page.locator("#settings").click()
+    expect(page.locator(".mapColors [aria-pressed=true]")).to_have_text("Melon")
+    click("Meadow")
+    click("Close")
+    for width in (320, 440, 768, 821, 960, 1024, 1100, 1250, 1400, 390):
         page.set_viewport_size({"width": width, "height": 844})
         fits()
+        assert page.locator("#recovery .regionLine").evaluate_all(
+            "rows => rows.every(r => r.scrollWidth <= r.clientWidth + 1)"
+        ), width
     page.screenshot(path=OUT / "phone.png")
     atlas = page.locator("#atlas")
     targets = atlas.evaluate("""svg=>[...svg.querySelectorAll("path")].map(p=>{
@@ -56,23 +106,47 @@ with sync_playwright() as pw:
     click("Reset zoom")
     click("Back")
     click("Both")
-    # Recovery opens first, least ready muscle on top, and nothing is ready in a day.
+    # Recovery opens first, least ready muscle on top, with no artificial first-day wait.
     chest = atlas.locator('[data-region="pectoralis_major"]').first
-    expect(chest).to_have_attribute("data-role", "wait")
-    expect(page.locator("#legend")).to_contain_text("Likely ready")
+    expect(chest).to_have_attribute("data-role", "ready")
+    expect(page.locator("#legend")).to_contain_text("Recovered")
     expect(page.locator("#recovery .regionLine")).to_have_count(4)
+    first = page.locator("#recovery .regionLine").first
+    expect(first.locator(".verdict")).to_have_text("No")
+    first.click()
+    preview = page.locator("#content .trajectory")
+    preview.locator("select").select_option("usual")
+    expect(preview.locator("output")).to_contain_text("Yes")
+    preview.locator("select").select_option("unfamiliar")
+    expect(preview.locator("output")).to_contain_text("No")
+    click("Close")
+    expect(first.locator(".verdict")).to_have_text("No")
     click("View all recovery")
     page.locator("#content .regionLine", has_text="Chest").click()
     expect(page.locator("#title")).to_have_text("Chest")
     card = page.locator("#content .recovered")
-    expect(card).to_contain_text("Chance ready")
+    expect(card).to_contain_text("Confidence in Yes")
+    expect(card.locator("output")).to_contain_text("96%")
+    slider = card.locator('input[type="range"]')
+    slider.fill("24")
+    expect(card.locator("output")).to_contain_text("90% confidence")
+    slider.fill("0")
+    fits()
     expect(card).to_contain_text("Barbell Bench Press, 22h ago")
     expect(card).to_contain_text("four weeks before")
+    page.wait_for_timeout(500)
     page.screenshot(path=OUT / "recovery.png")
     click("Close")
-    page.locator("#metric").select_option(label="Lift history")
+    page.locator("#metric").select_option(label="Data coverage")
     expect(atlas.locator('[data-region="pectoralis_major"]').first).to_have_attribute("data-role","above")
+    click("About data coverage")
+    for label in ["Established", "Early", "No baseline"]:
+        expect(page.locator(".coverageKey", has_text=label)).to_have_count(1)
+    fits()
+    page.screenshot(path=OUT / "coverage-info.png", animations="disabled")
+    click("Close")
     page.locator("#metric").select_option(label="Involvement")
+    expect(page.locator("#coverageInfo")).to_be_hidden()
     page.locator("#days").select_option("30")
     click("View all muscles")
     expect(page.locator("#content .regionLine")).to_have_count(23)
@@ -90,8 +164,25 @@ with sync_playwright() as pw:
     for width in (320, 768, 390):
         page.set_viewport_size({"width": width, "height": 844})
         fits()
-    page.locator("button.sourceThumb").first.click()
-    page.wait_for_function("document.querySelector('.sourcePage').naturalWidth > 0")
+    expect(page.locator(".sourceThumb")).to_have_count(LISTED)
+    images = page.locator(".sourceThumb img")
+    expected_pages = sum("preview" in s for s in json.loads(
+        Path("prototype/static/sources.json").read_text()))
+    expect(images).to_have_count(expected_pages)
+    images.evaluate_all("""async images => {
+      for (const image of images) {
+        image.loading = "eager";
+        await image.decode();
+      }
+    }""")
+    expect(page.locator(".sourceThumb .citationCover")).to_have_count(LISTED - expected_pages)
+    page.locator(".sourceThumb:has(.citationCover)").first.click()
+    expect(page.locator(".sourcePage.citationCover strong")).to_be_visible()
+    fits()
+    page.screenshot(path=OUT / "citation.png", animations="disabled")
+    click("Close")
+    page.locator("button.sourceThumb:has(img)").first.click()
+    page.wait_for_function("document.querySelector('.sourcePage img').naturalWidth > 0")
     fits()
     click("Close")
     # A source in the list opens in the graph, and its neighbours can be walked.
@@ -107,7 +198,18 @@ with sync_playwright() as pw:
     expect(page.locator("#sourceGraph")).not_to_have_class("full")
     click("Reset the graph")
     expect(info).to_contain_text("How the sources connect")
-    page.locator("#sourceSearch").fill("estimating repetitions in reserve")
+    for screen, count in [("Workbook papers", 413), ("Workbook datasets", 41), ("Earlier screen", 98)]:
+        page.locator("#sourceScreen").select_option(label=screen)
+        expect(page.locator("#sourceCount")).to_have_text(f"{count} sources")
+    page.locator("#sourceScreen").select_option("")
+    page.locator("#sourceSearch").fill("full text screened")
+    expect(page.locator("#sourceCount")).to_have_text("318 sources")
+    page.locator("#sourceSearch").fill("pmid:40029149")
+    expect(page.locator(".source")).to_contain_text("Full text screened")
+    expect(page.locator(".source")).to_contain_text("Used in tests")
+    expect(page.locator(".source a", has_text="Full text")).to_have_count(1)
+    fits()
+    page.locator("#sourceSearch").fill("pmid:33337690")
     expect(page.locator("#sourceCount")).to_have_text("1 source")
     expect(page.locator(".source")).to_contain_text("Retracted")
     go("Overview")

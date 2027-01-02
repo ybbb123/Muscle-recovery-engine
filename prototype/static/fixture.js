@@ -68,5 +68,55 @@ export function demo(now = Date.now()) {
       at -= gap * hour;
     }
   }
+  // Short histories sit alongside the established lifts. Keep each lift first
+  // in its own workout so the demo uses the normal baseline builder.
+  function session(id, hours, items) {
+    const at = now - hours * hour;
+    save(state, { id: "sample-" + id, origin: "manual", at, items }, at + 60000);
+  }
+  for (const [move, load, setup, age] of [
+    [710, 25, "Standing curl", 118],
+    [205, 30, "Reverse fly", 126],
+  ]) {
+    for (let i = 0; i < 4; i++) {
+      session(move + "-" + i, age + i * 84, [{
+        move, setup, side: "both", unit: "kg", basis: move === 710 ? "total" : "machine",
+        sets: [10, 9, 8].map(reps => ({
+          kind: "normal", load, reps: reps - i, rir: 2, reason: "target",
+        })),
+      }]);
+    }
+  }
+  // Unfamiliar accessories around the even-odds point, fresh work, and
+  // older entries for the 30-day and all-time views.
+  session("balance", 23.1, [
+    { move: 708, count: 3 }, { move: 709, count: 3 }, { move: 601, count: 4 },
+  ]);
+  session("core", 5, [
+    { region: "rectus_abdominis", count: 3 }, { region: "trapezius", count: 2 },
+    { move: 603, count: 3 },
+  ]);
+  session("older", 250, [{ region: "abductors", count: 2 }]);
   return state;
+}
+
+export function demoRecovery(region) {
+  switch (region) {
+    case "neck":
+    case "adductors":
+    case "abductors":
+      return "none";
+    case "trapezius":
+    case "rectus_abdominis":
+    case "deltoid.lateral":
+    case "tibialis":
+      return "wait";
+    case "forearm.flexors":
+    case "forearm.extensors":
+    case "calves":
+    case "quadriceps":
+      return "partial";
+    default:
+      return "ready";
+  }
 }

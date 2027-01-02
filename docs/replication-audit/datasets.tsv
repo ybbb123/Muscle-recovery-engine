@@ -1,0 +1,42 @@
+row	doi	file prefix	files checked	decision
+2	10.17632/f9fs3smtcb.1	f0-	5	Five SPSS files. VMP, force and power under load do not establish maximal strength. The best, middle and worst files have 13 rows, the protocol and normalized files have 14. No inferred cohort link.
+3	10.5281/zenodo.3253731	f1-	4	The protocol and 3–7RM table pair load with repetitions across exercises, without the delayed baseline and retest needed here. Videos omitted.
+4	10.5281/zenodo.6801210	f2-	1	Same hash as the loss workbook used in training. Count once.
+5	10.5281/zenodo.15679911	f3-	2	Acute paired-leg MVIC sensitivity test only. Workbook has 21 rows against 20 participants in the description.
+6	10.5281/zenodo.15689819	f4-	1	Delayed plantar flexion test. Only nine rows in each coded group versus 16 each in the description. Selection is unknown.
+7	10.5281/zenodo.25009040	f5-	2	Review-level MVIC contrasts only. Matched Long to Short. Excluded Full comparisons. No individual labels.
+8	10.24339/5699ed09-2bfb-4438-9547-ec4ea6fd6c87	f6-	0	Repository denied access (403). No table verified.
+9	10.5281/zenodo.23398334	f7-	1	Exact hash match to the earlier calling workbook. Used as development evidence only.
+10	10.5281/zenodo.15692104	f8-	2	Perceived versus device velocity loss. Neither is a direct next-day maximal test.
+11	10.5281/zenodo.22184532	f9-	2	Loaded rep velocities across sessions and RPE. No verified intention to reach failure on each set.
+12	10.5281/zenodo.13937112	f10-	3	Read metadata and protocol and indexed the self-report archive. Multi-gigabyte signal archive omitted. Requires force validation.
+13	10.5281/zenodo.22098417	f11-	0	Restricted Zenodo record. No file access.
+14	10.7910/dvn/a6qhlf	f12-	0	Harvard Dataverse rate limited the file listing (429). Landing page yielded no data.
+15	10.17632/4ctp368fg5	f13-	0	Mendeley root file list empty. No additional public file listing resolved.
+16	10.5281/zenodo.19202207	f14-	1	Calf adaptation measures span a training intervention. Do not infer day-scale recovery.
+17	10.5281/zenodo.23682086	f15-	5	Review tables cover exercise transfer and execution. Not independent lifter trajectories.
+18	10.17632/zytw6vbm2k	f16-	0	Mendeley root file list empty. No additional public file listing resolved.
+19	10.25909/35069299.v1	f17-	2	Tolerability and session exertion under restriction. No paired maximal test in these two tables.
+20	10.6084/m9.figshare.8242889.v1	f18-	1	Bilateral and unilateral load–velocity profiles. Preserve limb and device differences.
+21	10.6084/m9.figshare.22615546.v1	f19-	1	App velocity validity measurements. No recovery outcome.
+22	10.6084/m9.figshare.28000148.v1	f20-	1	Oxygenation and temperature readings require an independent strength criterion.
+23	10.5281/zenodo.15783465	f21-	1	Torque across hip positions and limbs. No eligible recovery time series identified.
+24	10.17632/8j2p29hnbv.1	f22-	1	Arm EMG table. No matched delayed strength criterion identified.
+25	10.6084/m9.figshare.24412597.v3	f23-	1	Possible personal identifiers in the workbook. Exclude from modeling and redistribution.
+26	10.17632/855rxpdvw9	f24-	2	Baseline and weekly training sheets. Programmed exposure cannot establish failure.
+27	10.25824/redu/oac7km	f25-	0	Repository denied access (403). No table verified.
+28	10.5281/zenodo.23256168	f26-	6	Manifest files and documentation only. Grip EMG model transfer requires separate performance validation.
+29	10.24339/655b814f-302e-4b43-a46f-769c5695553a	f27-	0	Repository denied access (403). No table verified.
+30	10.25340/r4/vlwbl6	f28-	0	Waveform workbook listed but download returned HTTP 400. No data read.
+31	10.5281/zenodo.15379543	f29-	1	Archive inventory contains crossover and HRV data. No verified maximal strength pairs extracted.
+32	10.17632/f5hc9nfmbz.1	f30-	1	Pre and post training MVC separated by six weeks. Exclude from acute evaluation.
+33	10.17028/rd.lboro.32881076	f31-	1	Supplementary figures of individual performance under supplementation. No machine-readable per-set series extracted.
+34	10.17028/rd.lboro.20296914.v1	f32-	1	Document contains embedded imagery. No raw delayed maximal test table verified.
+35	10.17029/98c91472-98f8-4668-b5d8-d1a24627891c	f33-	0	Repository denied access (403). No table verified.
+36	10.60483/unab/wzcifd	f34-	0	Repository denied access (403). No table verified.
+37	10.24378/exe.3964	f35-	0	Empty landing response. Linked paper supplement from the earlier run contains statistical summary tables.
+38	10.6084/m9.figshare.14290346.v1	f36-	0	Figshare lists a small XLS and figures. The XLS returned 404 from both download endpoints.
+39	10.7910/dvn/r3zkyh	f37-	0	Harvard Dataverse rate limited the listing (429). Landing page yielded no data.
+40	10.5281/zenodo.25206931	f38-	1	Pre and post intervention outcomes and changes. Training adaptation confounds immediate fatigue.
+41	10.25824/redu/2n0jp4	f39-	0	Repository denied access (403). No table verified.
+42	10.5281/zenodo.19944853	f40-	16	Raw_Strength contains 48 distinct subject codes across the four files. The participant metadata CSV lists 32 rows. Resolve identity, oxygen conditions and fractional values before interpreting these as repetition counts.

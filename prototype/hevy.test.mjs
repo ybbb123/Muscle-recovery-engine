@@ -192,12 +192,16 @@ test("an export file is read with its quotes, dates, pounds and repeats", () => 
 
 const pages =
   (workouts, events = []) =>
-  async ({ kind }) => ({ page_count: 1, [kind]: kind === "workouts" ? workouts : events });
+  async ({ kind }) => kind === "count"
+    ? { total: workouts.length }
+    : { page_count: 1, [kind]: kind === "workouts" ? workouts : events };
 
 test("an account replaces a file, and one unreadable workout is set aside", async () => {
   const text = [head, line("28 Mar 2025, 17:29", "28 Mar 2025, 18:29", bench, 0, 8)].join("\n");
   const before = load(empty(), text, find).state;
   const broken = workout("bad", now - day, [-4]);
+  await assert.rejects(refresh(before, pages([]), find, now), /verify/);
+  await assert.rejects(refresh(before, pages([broken]), find, now), /verify/);
   const { state, skipped } = await refresh(before, pages([workout("a", now - day), broken]), find, now);
   assert.deepEqual(Object.keys(state.feed), ["hevy:a"]);
   assert.deepEqual(skipped, ["bad"]);
@@ -270,4 +274,23 @@ test("the log shows every kind of set", () => {
   ]);
   assert.equal(length({ start: 0, at: 75 * 60000 }), "1 h 15 min");
   assert.equal(length({ start: 5, at: 5 }), null);
+});
+
+test("full imports verify missing IDs before pruning, and reject competing syncs", async () => {
+  const a = workout("a", now - day);
+  const b = workout("b", now - day);
+  const { state: before } = await refresh(empty(), pages([a, b]), find, now);
+  delete before.watermark;
+  const snapshot = total => req => req.kind === "count"
+    ? { total } : pages([a])(req);
+  await assert.rejects(refresh(before, snapshot(2), find, now), /verify/);
+  await assert.rejects(refresh(before, pages([a, a]), find, now), /duplicate/);
+  assert.equal(Object.keys(before.feed).length, 2);
+  const { state: after } = await refresh(before, snapshot(1), find, now);
+  assert.deepEqual(Object.keys(after.feed), ["hevy:a"]);
+  assert.equal(changes(before, after).removed, 1);
+  const live = structuredClone(before);
+  live.watermark = now + 1;
+  assert.throws(() => merge(live, before, after), /changed/);
+  assert.deepEqual(live.feed, before.feed);
 });

@@ -18,7 +18,9 @@ The [personal load baseline](docs/personal/README.md) repeats the last result at
 
 ## Recovery now
 
-For each muscle worked in the last week, Forma shows the likely strength as a share of normal, an 80% range and the chance of being ready, meaning at least 90% of normal. The numbers come from [studies of strength after training](docs/recovery/README.md). Tested on people it had not seen, the range held 82% of results. After usual training most people are close to normal within a day, so time adds little there and the chance errs low. These are odds from studies, not a measurement of a muscle.
+Select a muscle in Forma to see estimated strength relative to normal, an 80% range, a Yes or No prediction and confidence in that answer. Trainable means reaching at least 90% of usual maximal strength. The more likely answer wins, including during the first day. The [interactive outlook](docs/studio/outlook.png) lets you explore later hours and missing training history.
+
+**Experimental.** In a [new leg press check](docs/trainability/README.md), the app estimated only a 51% chance when prior training was unknown. Strength met the target in 23 of 24 visits from 12 men. The [study curves](docs/recovery/README.md) cannot establish an individual muscle's condition or whether exercise is safe.
 
 ## Next-set forecast
 

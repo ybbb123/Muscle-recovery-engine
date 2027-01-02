@@ -1,0 +1,4 @@
+bin,studies,peopleWithinBin,confidence,correct,falseYes,falseNo
+50,1,48,0.5567,0.2917,0,0.7083
+70,2,65,0.7516,0.4556,0,0.5444
+90,2,24,0.9000,0.9792,0.0208,0

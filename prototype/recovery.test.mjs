@@ -9,7 +9,9 @@ import {
   curve,
   forecast,
   knots,
-  level,
+  decision,
+  regionalForecasts,
+  projectRecovery,
   quantile,
   recovery,
   spread,
@@ -94,7 +96,7 @@ test("Recent training, a long gap and a short journal are told apart", () => {
   const kind = (...rows) => recovery(rows, db, now).chest.kind;
   assert.equal(kind(row(30), row(30 + weeks(1))), "usual");
   assert.equal(kind(row(30), row(30 + weeks(6))), "unfamiliar");
-  assert.equal(kind(row(30), row(30 + weeks(6), 2)), "unfamiliar");
+  assert.equal(kind(row(30), row(30 + weeks(6), 2)), "unknown");
   assert.equal(kind(row(30)), "unknown");
   assert.equal(kind(row(30), row(30 + weeks(1), 2)), "unknown");
 });
@@ -137,10 +139,73 @@ test("The latest of two equally ready sessions is shown", () => {
     assert.equal(recovery(r, db, now).chest.hours, 30);
 });
 
-test("Nothing is called ready within a day", () => {
-  assert.equal(level({ hours: 23.9, chance: 0.99 }), "wait");
-  assert.equal(level({ hours: 24, chance: 0.75 }), "ready");
-  assert.equal(level({ hours: 24, chance: 0.6 }), "partial");
-  assert.equal(wait({ hours: 20, kind: "usual" }), 4);
-  assert.ok(wait({ hours: 24, kind: "unfamiliar" }) > 72);
+test("Unrounded decisions, complements and exact ties", () => {
+  for (const [p, yes, c] of [
+    [0, false, 1],
+    [0.25, false, 0.75],
+    [0.4999, false, 0.5001],
+    [0.5, null, 0.5],
+    [0.5001, true, 0.5001],
+    [1, true, 1],
+  ]) {
+    assert.equal(decision(p).trainable, yes);
+    assert.equal(decision(p).confidence, c);
+  }
+  for (const p of [NaN, Infinity, undefined, 1.1, -1])
+    assert.throws(() => decision(p), RangeError);
+});
+
+test("Familiar chest is a Yes before 24 hours, without clipping the range", () => {
+  const f = recovery([row(22), row(200)], db, now).chest;
+  assert.equal(f.trainable, true);
+  assert.equal(wait(f), 0);
+  assert.ok(f.range[1] > 100);
+  assert.equal(projectRecovery(f.sessions, 2).confidence, 0.9);
+  assert.equal(projectRecovery(f.sessions, 146).estimate, 101);
+  assert.equal(projectRecovery(f.sessions, 146.01), undefined);
+  assert.throws(() => projectRecovery(f.sessions, -1), RangeError);
+});
+
+test("Look ahead using all logged sessions and no imagined workouts", () => {
+  const rows = [row(60), row(30), row(60 + weeks(6))];
+  const f = recovery(rows, db, now).chest;
+  const h = wait(f);
+  assert.ok(h > 0);
+  for (const offset of [0, h - 1, h, 109]) {
+    const future = projectRecovery(f.sessions, offset);
+    const replay = recovery(rows, db, now + hour * offset).chest;
+    assert.equal(future.chance, replay.chance);
+    assert.equal(future.entry.row.id, replay.entry.row.id);
+  }
+  assert.equal(projectRecovery(f.sessions, h - 1).trainable, false);
+  assert.equal(projectRecovery(f.sessions, h).trainable, true);
+  assert.equal(projectRecovery(f.sessions, 109).entry.row, rows[1]);
+});
+
+test("Sided views separate prior exposure and ignore irrelevant history", () => {
+  const rows = [
+    row(22),
+    row(200, 1, { side: "left" }),
+    row(900, 2),
+    row(220, 999),
+    row(-1),
+  ];
+  const { regions, left, right } = regionalForecasts(rows, db, now);
+  assert.equal(regions.chest.length, 2);
+  assert.equal(left.chest.kind, "usual");
+  assert.equal(right.chest.kind, "unknown");
+  assert.equal(right.chest.trainable, false);
+  assert.equal(
+    regionalForecasts([row(24), row(24 + weeks(4))], db, now).regions.chest[0]
+      .side,
+    "both",
+  );
+  assert.equal(
+    recovery([row(24), row(24 + weeks(4))], db, now).chest.kind,
+    "usual",
+  );
+  assert.equal(
+    recovery([row(24), row(24 + weeks(4) + 1)], db, now).chest.kind,
+    "unfamiliar",
+  );
 });

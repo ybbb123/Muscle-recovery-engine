@@ -1,3 +1,4 @@
+import { colourSettings, paintMap } from "./map-colours.js";
 import { benchmark } from "./evidence.js";
 import { sources } from "./sources.js";
 import { icon } from "./icons.js";
@@ -6,12 +7,12 @@ import { player } from "./motion.js";
 import { begun, drawSets, length } from "./hevy-log.js";
 import { hevyLink } from "./hevy-link.js";
 import { levels, studio } from "./studio.js";
-import { demo as sample } from "./fixture.js";
+import { demo as sample, demoRecovery } from "./fixture.js";
 import { follow } from "./session.js";
 import { learn } from "./twin.js";
 import { atlas, anatomy } from "./atlas.js";
 import { recency } from "./coverage.js";
-import { recovery } from "./recovery.js";
+import { regionalForecasts } from "./recovery.js";
 import {
   ask,
   clearToast,
@@ -186,6 +187,7 @@ sheet.addEventListener("cancel", (e) => {
 sheet.addEventListener("input", () => ($("error").textContent = ""));
 sheet.onclose = () =>
   content.querySelectorAll("video").forEach((v) => v.pause());
+paintMap();
 let mode = localStorage.formaMode === "mine" ? "mine" : "sample",
   historyLimit = 15,
   active = 1,
@@ -232,9 +234,9 @@ $("mode").onclick = () => {
     mode === "mine" ? "Showing your journal." : "Showing the demo journal.",
   );
 };
-const paint = atlas($("atlas"), (i, face) => {
+const paint = atlas($("atlas"), (i, face, side) => {
   focus = face;
-  app.inspect(i);
+  app.inspect(i, $("metric").value === "Recovery now" ? side : undefined);
 });
 regions.forEach((g, i) => $("region").add(new Option(g.name, i + 1)));
 $("region").onchange = (e) => {
@@ -258,6 +260,21 @@ $("zoom").onclick = () => {
   zoom = !zoom;
   render();
 };
+$("coverageInfo").onclick = () => {
+  modal("Data coverage");
+  note(content, "This map shows which muscles have enough logged lifts for a personal first-set rep forecast. To see whether a muscle is ready to train, choose Recovery now.");
+  for (const [role, name, text] of [
+    ["above", "Established", "At least one lift has 6 or more comparable first sets. Forma can use your history to estimate reps at supported weights."],
+    ["uncertain", "Early", "A lift has 3–5 comparable first sets at the same weight. Forma uses your median rep count as a starting estimate."],
+    ["missing", "No baseline", "No lift has enough matching sets for a forecast yet. Grey says nothing about your strength or recovery."],
+  ]) {
+    const row = el(content, "div", null, "coverageKey");
+    row.dataset.role = role;
+    el(row, "b", name);
+    note(row, text);
+  }
+  note(content, "Each muscle shows the strongest baseline among lifts that train it directly. Log the same exercise with a consistent setup, side and effort target across workouts. Extra sets in one workout don’t count as separate visits.");
+};
 $("metric").onchange = $("days").onchange = () => render();
 const summary = (r) =>
   r.items
@@ -269,7 +286,9 @@ function render() {
   $("mode").textContent =
     mode === "mine" ? "View demo" : "Switch to my journal";
   const range = project(visible, db, now - day * +$("days").value, now);
+  const forecasts = regionalForecasts(pending.length ? [] : visible, db, now);
   const signals = app.render({
+    forecasts,
     state,
     range,
     now,
@@ -279,18 +298,18 @@ function render() {
     pending,
   });
   const metric = $("metric").value;
-  const historyMode = metric === "Lift history",
+  const historyMode = metric === "Data coverage",
     byRecovery = metric === "Recovery now";
+  $("coverageInfo").hidden = !historyMode;
+  const demoMap = byRecovery && mode === "sample";
+  $("demoMapNote").hidden = !demoMap;
   const labels = {
     Established: "above",
     Early: "uncertain",
-    "No baseline": "none",
+    "No baseline": "missing",
   };
   const times = metric === "Last trained";
-  const recovered = byRecovery && {
-    left: recovery(visible, db, now, "left"),
-    right: recovery(visible, db, now, "right"),
-  };
+  const recovered = byRecovery && forecasts;
   const shown = times
     ? Object.fromEntries(
         Object.entries(range.groups).map(([id, a]) => [
@@ -315,13 +334,15 @@ function render() {
           : unique.size === 1
             ? items[0].role
             : "mixed";
-    const modeRole = historyMode
-      ? labels[signals(path.dataset.region, side)]
-      : recovered
-        ? pending.length
-          ? "none"
-          : (recovered[side][path.dataset.region]?.level ?? "none")
-        : role;
+    const forecast = forecasts[side][path.dataset.region];
+    // Saved demo workouts age. Keep the illustration independent of the clock.
+    const modeRole = demoMap
+      ? demoRecovery(path.dataset.region)
+      : historyMode
+        ? labels[signals(path.dataset.region, side)]
+        : recovered
+          ? pending.length ? "none" : (forecast?.level ?? "none")
+          : role;
     path.dataset.role = modeRole;
     path.classList.toggle("logged", modeRole !== "none");
   }
@@ -334,12 +355,12 @@ function render() {
   slide();
   $("legend").replaceChildren();
   const legend = recovered
-    ? levels
+    ? { ready: "Recovered", partial: "Borderline", wait: "Not recovered", none: levels.none }
     : historyMode
       ? {
           above: "Established",
           uncertain: "Early",
-          none: "No baseline",
+          missing: "No baseline",
         }
       : times
         ? {
@@ -454,9 +475,7 @@ function drawLog(visible, pending, linked) {
         el(
           disclosure,
           "b",
-          [label(i), i.setup, i.basis, i.side]
-            .filter(Boolean)
-            .join(" · "),
+          [label(i), i.setup, i.basis, i.side].filter(Boolean).join(" · "),
         );
         for (const [j, set] of i.sets.entries())
           note(
@@ -532,7 +551,11 @@ function drawLog(visible, pending, linked) {
   if (visible.length > historyLimit) {
     note(
       log,
-      "Showing the latest " + historyLimit + " of " + visible.length + " workouts.",
+      "Showing the latest " +
+        historyLimit +
+        " of " +
+        visible.length +
+        " workouts.",
     );
     button(log, "Load earlier workouts", () => {
       historyLimit += 50;
@@ -756,10 +779,7 @@ function info(m) {
       if (!key || m[key].length)
         button(actions, name, () => highlight(key)).dataset.key = key;
     highlight("");
-    note(
-      content,
-      "Both figures use provisional muscle roles.",
-    );
+    note(content, "Both figures use provisional muscle roles.");
   } else
     note(
       side,
@@ -1378,6 +1398,7 @@ $("settings").onclick = () => {
     return line;
   }
   appearance(setting("Appearance", "Device follows your phone or computer."));
+  colourSettings(content, el, button);
   const checks = button(
     setting(
       "Check-ins",

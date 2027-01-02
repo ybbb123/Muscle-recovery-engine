@@ -102,6 +102,8 @@ class HevyTest(unittest.TestCase):
         self.assertEqual(body, {"connected": True, "workouts": 1, "unit": "lb"})
         self.assertEqual(self.file.stat().st_mode & 0o777, 0o600)
         self.assertEqual(self.post("/hevy/status", {})[1], {"connected": True})
+        _, count = self.post("/hevy/page", {"kind": "count", "page": 1})
+        self.assertEqual(count, {"total": 1})
         ask = {"kind": "events", "page": 1, "since": "2026-12-01T00:00:00.000Z"}
         for request in ({"kind": "workouts", "page": 1}, ask):
             _, body = self.post("/hevy/page", request)

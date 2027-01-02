@@ -4,6 +4,7 @@ import curves from "./recovery-curves.js";
 import { project } from "./journal.js";
 import { hour } from "./twin.js";
 
+export const recoveryVersion = "study-curves-v2";
 export const ready = 90; // percent of normal strength
 export const knots = [0, 24, 48, 72, 168];
 // From a day after usual training, one chance fits better than one that climbs.
@@ -54,26 +55,46 @@ export function forecast(kind, hours, tables = curves) {
   return { ...f, chance: start + part * (steady - start) };
 }
 
-// A muscle counts as used to training if it worked in the four weeks before.
-// A journal that does not reach back that far cannot tell.
-function familiarity(entry, earlier, began) {
-  if (earlier.some((e) => entry.row.at - e.row.at <= familiar)) return "usual";
-  return entry.row.at - began >= familiar ? "unfamiliar" : "unknown";
+// Apply the decision to unrounded probabilities. A tie is not evidence
+// for either outcome. This is a prediction of strength, not medical clearance.
+export function decision(chance) {
+  if (!Number.isFinite(chance) || chance < 0 || chance > 1)
+    throw new RangeError("Expected a probability from 0 to 1");
+  const trainable = chance === 0.5 ? null : chance > 0.5;
+  return {
+    trainable,
+    confidence: Math.max(chance, 1 - chance),
+    level: trainable === null ? "partial" : trainable ? "ready" : "wait",
+  };
 }
-// Under a day is always "wait": only hours 0 and 24 were measured.
-export const level = (f) =>
-  f.hours < 24 || f.chance < 0.5
-    ? "wait"
-    : f.chance < 0.75
-      ? "partial"
-      : "ready";
 
-// Every muscle worked in the last week, from the journal's visible workouts.
-// The session with the lowest chance counts, or the latest of equals. Sessions
-// are not added together.
-// side is "left" or "right", or empty for both.
+// History for another muscle does not establish a break in this one.
+function familiarity(entry, previous) {
+  if (previous === undefined) return "unknown";
+  return entry.row.at - previous <= familiar ? "usual" : "unfamiliar";
+}
+
+// A trajectory uses the same history at every horizon. Once the limiting
+// session changes or ages out, another logged session may take its place.
+export function projectRecovery(sessions, ahead = 0) {
+  if (!Number.isFinite(ahead) || ahead < 0)
+    throw new RangeError("Invalid horizon");
+  let least;
+  for (const session of sessions) {
+    const hours = session.hours + ahead;
+    if (hours > shown) continue;
+    const f = forecast(session.kind, hours);
+    if (
+      !least ||
+      f.chance < least.chance ||
+      (f.chance === least.chance && hours < least.hours)
+    )
+      least = { ...session, ...f, hours, ahead, ...decision(f.chance) };
+  }
+  return least;
+}
+
 export function recovery(rows, db, now, side) {
-  const began = Math.min(...rows.map((r) => r.at));
   const out = {};
   const { groups } = project(rows, db, 0, now);
   for (const [id, entries] of Object.entries(groups)) {
@@ -81,28 +102,60 @@ export function recovery(rows, db, now, side) {
       ({ item }) =>
         !side || !["left", "right"].includes(item.side) || item.side === side,
     );
-    for (const entry of mine) {
+    // Sort a filtered copy. Exercises logged at the same instant do not
+    // establish familiarity with each other, even when input is unordered.
+    const sessions = [];
+    let last, previous;
+    for (const entry of mine.sort((a, b) => a.row.at - b.row.at)) {
+      if (entry.row.at !== last) {
+        previous = last;
+        last = entry.row.at;
+      }
       const hours = (now - entry.row.at) / hour;
-      if (hours > shown) continue;
-      const earlier = mine.filter((e) => e.row.at < entry.row.at);
-      const kind = familiarity(entry, earlier, began);
-      const f = { ...forecast(kind, hours), kind, hours, entry };
-      const least = out[id];
-      if (
-        !least ||
-        f.chance < least.chance ||
-        (f.chance === least.chance && hours < least.hours)
-      )
-        out[id] = f;
+      if (hours <= shown)
+        sessions.push({
+          kind: familiarity(entry, previous),
+          hours,
+          entry,
+          side,
+          issuedAt: now,
+          model: recoveryVersion,
+        });
     }
-    if (out[id]) out[id].level = level(out[id]);
+    if (sessions.length)
+      out[id] = { ...projectRecovery(sessions), sessions, side };
   }
   return out;
 }
-// Hours until a muscle is likely ready, or null if not within a week.
+
+// First whole hour with a Yes. Missing data beyond day seven is not a Yes.
 export function wait(f) {
-  for (let h = Math.ceil(f.hours); h <= shown; h++)
-    if (level({ hours: h, chance: forecast(f.kind, h).chance }) === "ready")
-      return h - f.hours;
+  for (let h = 0; h <= shown; h++) {
+    const next = projectRecovery(f.sessions, h);
+    if (!next) return null;
+    if (next.trainable) return h;
+  }
   return null;
+}
+
+// Collapse sides only when the contributing sessions and history agree.
+export function regionalForecasts(rows, db, now) {
+  const left = recovery(rows, db, now, "left"),
+    right = recovery(rows, db, now, "right");
+  const regions = {};
+  for (const id of new Set([...Object.keys(left), ...Object.keys(right)])) {
+    const a = left[id],
+      b = right[id];
+    const same =
+      a &&
+      b &&
+      a.sessions.length === b.sessions.length &&
+      a.sessions.every(
+        (s, i) =>
+          s.entry.item === b.sessions[i].entry.item &&
+          s.kind === b.sessions[i].kind,
+      );
+    regions[id] = same ? [{ ...a, side: "both" }] : [a, b].filter(Boolean);
+  }
+  return { left, right, regions };
 }

@@ -50,6 +50,8 @@ export function hevyLink({
     busy = null, // the running sync, if any
     message = "",
     tried = 0,
+    retryAt = 0,
+    warning = "",
     trouble = "";
 
   const settings = () => read().state.hevy ?? {};
@@ -97,13 +99,19 @@ export function hevyLink({
             secondary_muscle_groups: t.secondary_muscle_groups,
           };
     }
-    for (const id of missing) found[id] ??= {};
+    // A temporary omission must be retried on the next sync.
+    if ([...missing].some(id => !found[id]))
+      warning = "Some exercises still need matching.";
     state.hevy = { ...state.hevy, templates: found };
     rematch(state, finder(state));
   }
 
   // quiet syncs run by themselves, so they speak only about changes.
   function sync({ quiet = false, over = false } = {}) {
+    if (Date.now() < retryAt) {
+      if (!quiet) toast("Hevy is limiting requests. Please wait before retrying.", "error");
+      return busy;
+    }
     busy ??= (async () => {
       tried = Date.now();
       const before = read().state;
@@ -125,7 +133,11 @@ export function hevyLink({
           },
         );
         // Muscle groups are an extra. Losing them must not lose the workouts.
-        await groups(after).catch(() => {});
+        warning = "";
+        await groups(after).catch((error) => {
+          if (error.code === "wait") retryAt = Date.now() + 5 * minute;
+          warning = "Exercise matching incomplete. " + error.message;
+        });
         if (read().mode !== "mine") return;
         const diff = changes(before, after);
         const moved = diff.added + diff.updated + diff.removed;
@@ -154,6 +166,7 @@ export function hevyLink({
               : "Hevy is up to date.",
           );
       } catch (e) {
+        if (e.code === "wait") retryAt = Date.now() + 5 * minute;
         trouble = e.message;
         if (!quiet) toast(e.message, "error");
       } finally {
@@ -202,7 +215,7 @@ export function hevyLink({
       { synced } = settings();
     if (connected)
       return synced
-        ? plural(n, "workout") + " · synced " + ago(synced)
+        ? [plural(n, "workout") + " · synced " + ago(synced), warning].filter(Boolean).join(" · ")
         : "Connected. Ready for the first sync.";
     return n
       ? plural(n, "workout") + " from a Hevy file"
@@ -243,6 +256,11 @@ export function hevyLink({
     panel();
   }
   let typed = "";
+  $("sheet").addEventListener("close", () => {
+    typed = "";
+    const key = content.querySelector('[data-part="key"]');
+    if (key) key.value = "";
+  });
   function panel() {
     const focus = content.contains(document.activeElement)
       ? document.activeElement.dataset.part
@@ -433,6 +451,8 @@ export function hevyLink({
       return;
     if (connected) await call("disconnect");
     connected = false;
+    retryAt = 0;
+    warning = "";
     trouble = "";
     commit((s) => disconnect(s));
     toast("Hevy workouts removed.");

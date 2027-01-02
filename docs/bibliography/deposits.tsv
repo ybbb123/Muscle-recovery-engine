@@ -1,0 +1,42 @@
+DOI	repository URL agrees	resource type	relations	description
+10.17632/f9fs3smtcb.1	True	Dataset	IsVersionOf 10.17632/f9fs3smtcb	True
+10.5281/zenodo.3253731	False	Dataset	IsVersionOf 10.5281/zenodo.3253730	True
+10.5281/zenodo.6801210	False	Dataset	HasVersion 10.5281/zenodo.6801211	True
+10.5281/zenodo.15679911	True	Dataset	IsVersionOf 10.5281/zenodo.15679910	True
+10.5281/zenodo.15689819	True	Dataset	HasVersion 10.5281/zenodo.15689820	True
+10.5281/zenodo.25009040	True	Dataset	IsSupplementTo 10.17605/OSF.IO/WXVB5 | HasVersion 10.5281/zenodo.25009041 | HasVersion 10.5281/zenodo.25334813 | HasVersion 10.5281/zenodo.25232961	True
+10.24339/5699ed09-2bfb-4438-9547-ec4ea6fd6c87	True	Dataset		True
+10.5281/zenodo.23398334	True	Dataset	HasVersion 10.5281/zenodo.23398335 | HasVersion 10.5281/zenodo.24707080	False
+10.5281/zenodo.15692104	True	Dataset	HasVersion 10.5281/zenodo.15692105	True
+10.5281/zenodo.22184532	False	Dataset	HasVersion 10.5281/zenodo.22184533 | HasVersion 10.5281/zenodo.24265019	False
+10.5281/zenodo.13937112	True	Dataset	IsVersionOf 10.5281/zenodo.13937111	True
+10.5281/zenodo.22098417	True	Dataset	HasVersion 10.5281/zenodo.22098418	True
+10.7910/dvn/a6qhlf	True	Dataset		True
+10.17632/4ctp368fg5	True	Dataset	HasVersion 10.17632/4ctp368fg5.1	True
+10.5281/zenodo.19202207	True	Dataset	HasVersion 10.5281/zenodo.19202208	True
+10.5281/zenodo.23682086	True	Dataset	IsVersionOf 10.5281/zenodo.23682085	False
+10.17632/zytw6vbm2k	True	Dataset	HasVersion 10.17632/zytw6vbm2k.1	True
+10.25909/35069299.v1	True	Dataset	IsIdenticalTo 10.25909/35069299	True
+10.6084/m9.figshare.8242889.v1	True	Dataset	IsPreviousVersionOf 10.6084/m9.figshare.8242889	True
+10.6084/m9.figshare.22615546.v1	True	Dataset	IsIdenticalTo 10.6084/m9.figshare.22615546	True
+10.6084/m9.figshare.28000148.v1	True	Dataset	IsIdenticalTo 10.6084/m9.figshare.28000148	True
+10.5281/zenodo.15783465	True	Dataset	HasVersion 10.5281/zenodo.15783466 | IsPartOf 1932-6203	True
+10.17632/8j2p29hnbv.1	True	Dataset	IsVersionOf 10.17632/8j2p29hnbv	True
+10.6084/m9.figshare.24412597.v3	True	Dataset	IsIdenticalTo 10.6084/m9.figshare.24412597	True
+10.17632/855rxpdvw9	True	Dataset	HasVersion 10.17632/855rxpdvw9.1	True
+10.25824/redu/oac7km	True	Dataset		True
+10.5281/zenodo.23256168	True	Dataset	IsSupplementTo 10.1109/TNSRE.2025.3541227 | IsDocumentedBy https://github.com/HuimingPan/EMG-Muscle-Fatigue-Domain-Adaptation | HasPart 10.5281/zenodo.23263718 | HasPart 10.5281/zenodo.23263815 | HasPart 10.5281/zenodo.23263819 | HasPart 10.5281/zenodo.23263821 | HasPart 10.5281/zenodo.23263829 | HasPart 10.5281/zenodo.23263833 | HasPart 10.5281/zenodo.23263835 | HasPart 10.5281/zenodo.23263839 | HasPart 10.5281/zenodo.23263841 | HasPart 10.5281/zenodo.23263845 | HasPart 10.5281/zenodo.23263849 | HasPart 10.5281/zenodo.23263851 | HasPart 10.5281/zenodo.23263854 | HasPart 10.5281/zenodo.23263861 | HasPart 10.5281/zenodo.23263869 | HasPart 10.5281/zenodo.23263877 | HasPart 10.5281/zenodo.23263886 | HasPart 10.5281/zenodo.23263892 | HasVersion 10.5281/zenodo.23256169	True
+10.24339/655b814f-302e-4b43-a46f-769c5695553a	True	Dataset		True
+10.25340/r4/vlwbl6	True	Dataset		True
+10.5281/zenodo.15379543	True	Dataset	HasVersion 10.5281/zenodo.15379544	True
+10.17632/f5hc9nfmbz.1	True	Dataset	IsVersionOf 10.17632/f5hc9nfmbz	True
+10.17028/rd.lboro.32881076	True	Dataset	IsSupplementTo 2134/32824832	True
+10.17028/rd.lboro.20296914.v1	True	Dataset	IsSupplementTo 10.1007/s00421-022-04947-x | IsIdenticalTo 10.17028/rd.lboro.20296914	True
+10.17029/98c91472-98f8-4668-b5d8-d1a24627891c	True	Dataset		True
+10.60483/unab/wzcifd	True	Dataset	HasPart 10.60483/unab/wzcifd/mgdqgy | HasPart 10.60483/unab/wzcifd/qd0i1g	True
+10.24378/exe.3964	True	Dataset		True
+10.6084/m9.figshare.14290346.v1	True	Dataset	IsSupplementTo 10.1590/s1980-6574202000030065 | IsIdenticalTo 10.6084/m9.figshare.14290346	True
+10.7910/dvn/r3zkyh	True	Dataset	HasPart 10.7910/dvn/r3zkyh/xrltes	True
+10.5281/zenodo.25206931	True	Dataset	HasVersion 10.5281/zenodo.25206932	True
+10.25824/redu/2n0jp4	True	Dataset		True
+10.5281/zenodo.19944853	False	Dataset	HasVersion 10.5281/zenodo.19944854 | HasVersion 10.5281/zenodo.19947401 | HasVersion 10.5281/zenodo.25068233	True

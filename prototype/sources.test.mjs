@@ -23,7 +23,7 @@ test("every source can be shown and opened", () => {
       Object.hasOwn(topics, s.topic) && Object.hasOwn(uses, s.use),
       s.id,
     );
-    for (const url of [s.url, s.pdf, s.data?.[1]].filter((u) => u != null))
+    for (const url of [s.url, s.article, s.pdf, s.data?.[1]].filter((u) => u != null))
       assert.equal(new URL(url).protocol, "https:", s.id);
   }
 });
@@ -78,4 +78,12 @@ test("a source with no links yet still appears under its topic", () => {
   });
   assert.equal(net.lines.length, 1);
   assert.equal(net.nodes.length, 2);
+});
+
+test("research availability is searchable independently of model use", () => {
+  assert.equal(find(list, "full text screened", "", "").filter(s=>s.audit==="Full text screened").length,318);
+  assert.equal(list.filter(s=>s.audit==="Full text unresolved").length,193);
+  assert.equal(list.filter(s=>s.audit==="Files checked").length,27);
+  assert.equal(list.filter(s=>s.audit==="No files verified").length,14);
+  assert.equal(find(list, "pmid:40029149", "", "test").length,1);
 });

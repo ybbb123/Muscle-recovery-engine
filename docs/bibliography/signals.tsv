@@ -1,0 +1,414 @@
+PMID	priority	area	confirmed terms	unconfirmed terms	other terms	hasSuppl	supplement comparison
+42374131	A	Between-session recovery	RIR/RPE, Reps	-	Force/strength	N	agrees
+41745678	A	Between-session recovery	Force/strength, Reps, Velocity	-	-	N	agrees
+40845234	A	Between-session recovery	Force/strength, Reps, Velocity	-	-	N	agrees
+39881202	A	Prediction and mathematical models	-	-	-	Y	agrees
+11964225	A	Prediction and mathematical models	Force/strength	-	-	N	agrees
+41549493	A	Within-session rest	RIR/RPE, Reps, Velocity	-	Force/strength	N	agrees
+41710093	A	Acute fatigue and performance	Reps, Velocity	Force/strength	-	N	agrees
+42043073	A	Acute fatigue and performance	Force/strength, Reps, Velocity	-	-	N	agrees
+42390588	A	Acute fatigue and performance	EMG, Force/strength	-	-	Y	agrees
+42956730	A	Acute fatigue and performance	Force/strength, RIR/RPE, Reps, Velocity	-	-	N	agrees
+41804856	A	Acute fatigue and performance	Force/strength, Reps	-	-	N	agrees
+42051618	A	Acute fatigue and performance	Force/strength, Reps, Velocity	-	-	N	agrees
+42926124	A	Acute fatigue and performance	Reps, Velocity	-	Force/strength	N	agrees
+42168782	A	Acute fatigue and performance	Force/strength	-	-	Y	agrees
+41734356	A	Acute fatigue and performance	EMG, Force/strength, Reps	-	-	N	agrees
+42658433	A	Acute fatigue and performance	Force/strength, Reps, Velocity	-	-	N	agrees
+43081354	A	Acute fatigue and performance	RIR/RPE, Reps, Velocity	-	-	N	agrees
+41944695	A	Acute fatigue and performance	Force/strength, RIR/RPE, Reps, Soreness/CK, Velocity	-	-	N	agrees
+42881562	A	Acute fatigue and performance	Reps, Velocity	-	-	N	agrees
+41584803	A	Acute fatigue and performance	Force/strength, RIR/RPE, Velocity	-	-	N	agrees
+40840068	A	Acute fatigue and performance	Force/strength	-	-	N	agrees
+40110914	A	Acute fatigue and performance	EMG, Force/strength, Reps	-	-	N	agrees
+40415788	A	Acute fatigue and performance	EMG	-	Force/strength	Y	agrees
+41085612	A	Acute fatigue and performance	Force/strength, Reps, Velocity	-	-	Y	agrees
+40447271	A	Acute fatigue and performance	Force/strength, Velocity	-	-	N	agrees
+41228812	A	Acute fatigue and performance	EMG, Force/strength, RIR/RPE	-	-	N	agrees
+40267413	A	Acute fatigue and performance	Force/strength, Reps, Soreness/CK	-	-	N	agrees
+39993431	A	Acute fatigue and performance	RIR/RPE, Reps, Velocity	-	Force/strength	N	agrees
+41333294	A	Acute fatigue and performance	EMG, RIR/RPE, Reps, Velocity	-	Force/strength	Y	agrees
+39808810	A	Acute fatigue and performance	Force/strength, RIR/RPE, Reps, Velocity	-	-	N	agrees
+35872038	A	Acute fatigue and performance	EMG, Force/strength, Reps	-	-	N	agrees
+35704398	A	Acute fatigue and performance	EMG, Force/strength, Reps	-	-	N	agrees
+35396528	A	Acute fatigue and performance	Force/strength, Reps, Velocity	-	-	N	agrees
+36290339	A	Acute fatigue and performance	Force/strength, Reps, Velocity	-	-	N	agrees
+36421616	A	Acute fatigue and performance	EMG, Force/strength	-	-	N	agrees
+33586932	A	Acute fatigue and performance	EMG, RIR/RPE, Reps	-	Force/strength	N	agrees
+33819913	A	Acute fatigue and performance	Soreness/CK	-	-	N	agrees
+32949027	A	Acute fatigue and performance	Force/strength, Reps, Velocity	-	-	N	agrees
+32868675	A	Acute fatigue and performance	EMG, Force/strength, Reps, Velocity	-	-	N	agrees
+32408412	A	Acute fatigue and performance	RIR/RPE, Reps	-	-	N	agrees
+29148630	A	Acute fatigue and performance	Force/strength, Reps	-	-	N	agrees
+42557270	A	Between-session recovery	EMG, RIR/RPE	-	-	N	agrees
+43259953	A	Between-session recovery	Force/strength, Reps, Soreness/CK	-	-	Y	agrees
+42190137	A	Between-session recovery	Force/strength, Reps	-	Velocity	N	agrees
+42487262	A	Between-session recovery	Force/strength	-	-	N	agrees
+43253053	A	Between-session recovery	Force/strength, Soreness/CK, Velocity	-	-	N	agrees
+41875047	A	Between-session recovery	Force/strength, HRV, Soreness/CK, Velocity	-	-	N	agrees
+41743596	A	Between-session recovery	Reps, Soreness/CK	-	Force/strength	N	agrees
+41983698	A	Between-session recovery	Force/strength, Reps	-	-	N	agrees
+42584017	A	Between-session recovery	Force/strength, Reps, Soreness/CK	-	-	Y	agrees
+42401924	A	Between-session recovery	Force/strength, Soreness/CK	-	-	N	agrees
+41843412	A	Between-session recovery	Force/strength, Soreness/CK	-	-	N	agrees
+42690430	A	Between-session recovery	HRV	-	-	Y	agrees
+40845258	A	Between-session recovery	Force/strength, HRV, Reps, Sleep	-	-	N	agrees
+40279650	A	Between-session recovery	Soreness/CK	-	-	N	agrees
+37398966	A	Between-session recovery	Force/strength, HRV, Sleep, Soreness/CK	-	-	N	agrees
+34982021	A	Between-session recovery	Force/strength, Soreness/CK	-	Reps	N	agrees
+35874519	A	Between-session recovery	Force/strength, Reps, Velocity	-	-	N	agrees
+35599912	A	Between-session recovery	Force/strength, Reps, Sleep, Soreness/CK	-	-	N	agrees
+34350481	A	Between-session recovery	EMG, Force/strength	-	-	N	agrees
+33547265	A	Between-session recovery	Force/strength, Reps, Velocity	-	-	N	agrees
+33631736	A	Between-session recovery	Force/strength, Reps, Soreness/CK	-	-	N	agrees
+34237392	A	Between-session recovery	EMG, Force/strength, Reps, Soreness/CK, Velocity	-	-	N	agrees
+32329989	A	Between-session recovery	Force/strength, Reps, Velocity	-	-	N	agrees
+30779596	A	Between-session recovery	Force/strength, Reps, Soreness/CK, Velocity	-	-	N	agrees
+43034269	A	Effort / RIR / autoregulation	RIR/RPE, Reps	-	Force/strength	N	agrees
+43043379	A	Effort / RIR / autoregulation	Force/strength, RIR/RPE, Reps	-	-	N	agrees
+42784046	A	Effort / RIR / autoregulation	Force/strength, RIR/RPE, Reps	-	-	Y	agrees
+43129773	A	Effort / RIR / autoregulation	Force/strength, RIR/RPE, Reps, Velocity	-	-	N	agrees
+42211811	A	Effort / RIR / autoregulation	RIR/RPE, Reps, Velocity	-	-	N	agrees
+42761242	A	Effort / RIR / autoregulation	EMG, RIR/RPE, Reps, Velocity	-	Force/strength	N	agrees
+43095819	A	Effort / RIR / autoregulation	Force/strength, Reps	-	-	Y	agrees
+40153561	A	Effort / RIR / autoregulation	Force/strength, RIR/RPE, Reps, Velocity	-	-	N	agrees
+39962333	A	Effort / RIR / autoregulation	RIR/RPE, Reps, Velocity	-	Force/strength	N	agrees
+39382146	A	Effort / RIR / autoregulation	Force/strength, RIR/RPE, Reps	-	-	N	agrees
+40125884	A	Effort / RIR / autoregulation	Force/strength, RIR/RPE, Reps, Velocity	-	-	N	agrees
+42709701	A	Effort / RIR / autoregulation	Force/strength, RIR/RPE, Reps	-	-	N	agrees
+41210082	A	Effort / RIR / autoregulation	Force/strength, RIR/RPE, Reps, Velocity	-	-	N	agrees
+39787033	A	Effort / RIR / autoregulation	Force/strength, RIR/RPE, Reps, Soreness/CK, Velocity	-	-	N	agrees
+40644671	A	Effort / RIR / autoregulation	Force/strength, RIR/RPE, Reps	-	-	N	agrees
+40902458	A	Effort / RIR / autoregulation	Force/strength, RIR/RPE, Reps, Velocity	-	-	N	agrees
+40249908	A	Effort / RIR / autoregulation	Force/strength, RIR/RPE, Reps	-	-	N	agrees
+37967832	A	Effort / RIR / autoregulation	Force/strength, RIR/RPE, Reps	-	-	N	agrees
+37024107	A	Effort / RIR / autoregulation	Force/strength, RIR/RPE, Reps, Velocity	-	-	N	agrees
+37552530	A	Effort / RIR / autoregulation	Force/strength, RIR/RPE, Reps, Velocity	-	-	N	agrees
+34941608	A	Effort / RIR / autoregulation	Force/strength, RIR/RPE, Reps, Soreness/CK, Velocity	-	-	N	agrees
+33759701	A	Effort / RIR / autoregulation	Force/strength, Reps	RIR/RPE	-	N	agrees
+36135029	A	Effort / RIR / autoregulation	Force/strength, RIR/RPE, Reps	-	-	N	agrees
+34388835	A	Effort / RIR / autoregulation	Force/strength, RIR/RPE, Reps	-	-	N	agrees
+30312197	A	Effort / RIR / autoregulation	Force/strength, RIR/RPE, Reps, Velocity	-	-	N	agrees
+32881842	A	Effort / RIR / autoregulation	Force/strength, RIR/RPE, Reps	-	-	N	agrees
+31045753	A	Effort / RIR / autoregulation	Force/strength, RIR/RPE, Reps, Velocity	-	-	N	agrees
+32586078	A	Effort / RIR / autoregulation	Force/strength, RIR/RPE, Reps	-	-	N	agrees
+28301439	A	Effort / RIR / autoregulation	Force/strength, RIR/RPE, Reps, Velocity	-	-	N	agrees
+41335608	A	Prediction and mathematical models	HRV	-	Velocity	Y	agrees
+38122824	A	Prediction and mathematical models	Force/strength	-	-	N	agrees
+35055755	A	Prediction and mathematical models	Force/strength, RIR/RPE	-	-	N	agrees
+35320776	A	Prediction and mathematical models	-	-	-	N	agrees
+35239054	A	Prediction and mathematical models	-	-	-	N	agrees
+32517992	A	Prediction and mathematical models	Force/strength	-	-	Y	agrees
+22403006	A	Prediction and mathematical models	Force/strength	-	Velocity	N	agrees
+21904231	A	Prediction and mathematical models	Force/strength, Reps	-	-	N	agrees
+18789445	A	Prediction and mathematical models	Velocity	-	-	N	agrees
+18714230	A	Prediction and mathematical models	Force/strength, Reps	-	-	N	agrees
+12436274	A	Prediction and mathematical models	EMG	-	-	N	agrees
+42297625	A	Velocity and repetitions	Force/strength, RIR/RPE, Reps, Velocity	-	-	N	agrees
+41489687	A	Velocity and repetitions	Force/strength, Reps, Velocity	-	-	N	agrees
+42952512	A	Velocity and repetitions	Force/strength, Reps, Velocity	-	-	Y	agrees
+42501973	A	Velocity and repetitions	Reps, Velocity	-	Force/strength	N	agrees
+42507001	A	Velocity and repetitions	Force/strength, Reps, Velocity	-	-	N	agrees
+42945128	A	Velocity and repetitions	Force/strength, Reps, Velocity	-	-	N	agrees
+41700149	A	Velocity and repetitions	Reps	-	Force/strength	N	agrees
+42532495	A	Velocity and repetitions	Force/strength, Velocity	-	-	N	agrees
+42827250	A	Velocity and repetitions	Force/strength, Velocity	-	-	Y	agrees
+42161253	A	Velocity and repetitions	Force/strength, Reps, Velocity	-	-	N	agrees
+43198517	A	Velocity and repetitions	Force/strength, Reps, Velocity	-	-	N	agrees
+42564784	A	Velocity and repetitions	Force/strength, Reps, Velocity	-	-	N	agrees
+41872733	A	Velocity and repetitions	Force/strength, Reps, Velocity	-	-	N	agrees
+42931601	A	Velocity and repetitions	Force/strength, Velocity	-	-	Y	agrees
+42213906	A	Velocity and repetitions	Force/strength, Reps, Velocity	-	-	N	agrees
+42155487	A	Velocity and repetitions	Force/strength, Reps, Velocity	-	-	N	agrees
+41468221	A	Velocity and repetitions	Force/strength, Reps, Velocity	-	-	N	agrees
+42119794	A	Velocity and repetitions	Force/strength, Reps, Velocity	-	-	N	agrees
+40489404	A	Velocity and repetitions	Force/strength, Velocity	-	-	N	agrees
+39495260	A	Velocity and repetitions	Force/strength, Reps	-	-	N	agrees
+40133968	A	Velocity and repetitions	Force/strength, RIR/RPE, Reps, Velocity	-	-	Y	agrees
+40621663	A	Velocity and repetitions	Force/strength, Reps, Velocity	-	-	N	agrees
+40266635	A	Velocity and repetitions	Force/strength, Reps	-	-	N	agrees
+39074242	A	Velocity and repetitions	Force/strength, Reps, Velocity	-	-	N	agrees
+39389570	A	Velocity and repetitions	Force/strength, Reps, Velocity	-	-	N	agrees
+38608716	A	Velocity and repetitions	Reps	-	Force/strength	N	agrees
+35682339	A	Velocity and repetitions	Force/strength, Reps, Velocity	-	-	N	agrees
+35180197	A	Velocity and repetitions	Force/strength, Reps, Velocity	-	-	N	agrees
+35062659	A	Velocity and repetitions	Force/strength, Reps	-	Velocity	N	agrees
+33938720	A	Velocity and repetitions	Force/strength, RIR/RPE, Reps, Velocity	-	-	N	agrees
+35202066	A	Velocity and repetitions	Force/strength, Reps	-	-	N	agrees
+35258681	A	Velocity and repetitions	EMG, Force/strength, Velocity	-	-	N	agrees
+33771947	A	Velocity and repetitions	Force/strength, Reps, Velocity	-	-	N	agrees
+33541232	A	Velocity and repetitions	Force/strength, Reps	-	-	N	agrees
+34769679	A	Velocity and repetitions	Force/strength, Reps, Velocity	-	-	N	agrees
+41711603	A	Within-session rest	Force/strength, Reps	-	-	N	agrees
+42405484	A	Within-session rest	Reps	-	Force/strength	N	agrees
+41507409	A	Within-session rest	Force/strength, Velocity	-	-	Y	agrees
+43194899	A	Within-session rest	Force/strength, Reps	-	-	N	agrees
+40569629	A	Within-session rest	HRV	-	-	N	agrees
+40644659	A	Within-session rest	Force/strength, Reps	-	-	N	agrees
+40325746	A	Within-session rest	Force/strength, RIR/RPE, Reps	-	-	N	agrees
+40360151	A	Within-session rest	RIR/RPE, Reps, Velocity	-	Force/strength	N	agrees
+39652725	A	Within-session rest	Force/strength, Reps	-	-	N	agrees
+39449494	A	Within-session rest	Force/strength, Reps, Velocity	-	-	N	agrees
+39543223	A	Within-session rest	Force/strength	-	-	N	agrees
+39728864	A	Within-session rest	Reps	-	-	N	agrees
+32567492	A	Within-session rest	Force/strength, Reps, Velocity	-	-	N	agrees
+38369845	A	Within-session rest	Reps, Velocity	-	Force/strength	N	agrees
+32569129	A	Within-session rest	Force/strength, Reps, Velocity	-	-	N	agrees
+35295573	A	Within-session rest	RIR/RPE, Soreness/CK	-	Force/strength, Reps	N	agrees
+35607454	A	Within-session rest	RIR/RPE, Reps	-	-	Y	agrees
+36091869	A	Within-session rest	Force/strength, RIR/RPE, Reps	-	-	N	agrees
+34055152	A	Within-session rest	Force/strength, RIR/RPE, Reps	-	-	N	agrees
+34530433	A	Within-session rest	Force/strength, Reps	-	-	N	agrees
+34027921	A	Within-session rest	Force/strength, Reps	-	-	N	agrees
+32108720	A	Within-session rest	Force/strength, Reps	-	-	N	agrees
+33278270	A	Within-session rest	EMG, Force/strength, Reps, Velocity	-	-	N	agrees
+30063554	A	Within-session rest	EMG, Force/strength, RIR/RPE, Reps, Soreness/CK	-	-	N	agrees
+32597616	A	Within-session rest	Force/strength, RIR/RPE, Reps	-	-	N	agrees
+29076963	A	Within-session rest	Force/strength, Reps, Velocity	-	-	N	agrees
+30676141	A	Within-session rest	Force/strength, RIR/RPE, Reps, Velocity	-	EMG	N	agrees
+32009980	A	Within-session rest	Force/strength, Reps	-	-	Y	agrees
+28641044	A	Within-session rest	-	-	-	N	agrees
+26605807	A	Within-session rest	Force/strength, Reps	-	-	N	agrees
+27097306	A	Within-session rest	Force/strength, RIR/RPE, Reps, Soreness/CK	-	-	N	agrees
+24714546	A	Within-session rest	Force/strength, Reps	-	-	N	agrees
+41838387	B	Daily readiness and monitoring	Force/strength, HRV, Reps	-	-	N	agrees
+42371083	B	Daily readiness and monitoring	HRV, Sleep	-	-	N	agrees
+42127360	B	Daily readiness and monitoring	Force/strength	-	Velocity	N	agrees
+41885789	B	Daily readiness and monitoring	Force/strength, HRV, Reps	-	-	N	agrees
+42010281	B	Daily readiness and monitoring	Force/strength, Reps, Velocity	-	-	N	agrees
+42177355	B	Daily readiness and monitoring	Reps, Velocity	-	Force/strength	Y	agrees
+43061232	B	Daily readiness and monitoring	Force/strength, RIR/RPE	-	-	N	agrees
+38957877	B	Daily readiness and monitoring	Force/strength, HRV, Reps	-	-	N	agrees
+39607327	B	Daily readiness and monitoring	Force/strength	-	-	N	agrees
+34747667	B	Daily readiness and monitoring	Force/strength, HRV	-	-	N	agrees
+38132722	B	Daily readiness and monitoring	Force/strength, Reps	-	-	N	agrees
+35389942	B	Daily readiness and monitoring	Force/strength, Reps, Soreness/CK	-	-	N	agrees
+36501148	B	Daily readiness and monitoring	HRV, Reps	-	-	Y	agrees
+35760762	B	Daily readiness and monitoring	Force/strength, HRV	-	-	N	agrees
+35255478	B	Daily readiness and monitoring	Reps, Velocity	-	Force/strength	N	agrees
+33662923	B	Daily readiness and monitoring	Force/strength, Reps, Velocity	-	-	N	agrees
+35822106	B	Daily readiness and monitoring	Force/strength, HRV, Reps, Velocity	-	-	N	agrees
+32282529	B	Daily readiness and monitoring	Force/strength, Reps	-	-	N	agrees
+32871555	B	Daily readiness and monitoring	Force/strength, HRV, Reps	-	-	N	agrees
+41668151	B	Dose / training configuration	Reps	Force/strength	-	N	agrees
+41662339	B	Dose / training configuration	Force/strength	-	-	Y	agrees
+42516346	B	Dose / training configuration	Force/strength, Reps, Soreness/CK	-	-	N	agrees
+41488376	B	Dose / training configuration	EMG, Force/strength, RIR/RPE, Reps, Velocity	-	-	N	agrees
+39481368	B	Dose / training configuration	EMG, Force/strength, Reps, Velocity	-	-	N	agrees
+40566438	B	Dose / training configuration	Force/strength, RIR/RPE, Reps	-	-	N	agrees
+40029149	B	Dose / training configuration	Reps	-	Force/strength	N	agrees
+41356557	B	Dose / training configuration	Force/strength, Reps	-	-	N	agrees
+39501490	B	Dose / training configuration	Force/strength, Reps, Velocity	-	-	N	agrees
+39846645	B	Dose / training configuration	EMG, Force/strength, Reps, Velocity	-	-	N	agrees
+38802885	B	Dose / training configuration	Force/strength, Reps, Velocity	-	-	Y	agrees
+39453247	B	Dose / training configuration	EMG, RIR/RPE, Reps	-	-	N	agrees
+38827426	B	Dose / training configuration	Force/strength, Reps	-	-	N	agrees
+37711707	B	Dose / training configuration	Force/strength	-	-	N	agrees
+35394413	B	Dose / training configuration	HRV, Reps	-	-	N	agrees
+37335582	B	Dose / training configuration	Reps	-	Force/strength	N	agrees
+36165845	B	Dose / training configuration	Force/strength, RIR/RPE, Reps	-	-	N	agrees
+35146569	B	Dose / training configuration	Reps	-	-	N	agrees
+32957077	B	Dose / training configuration	Force/strength, Reps, Velocity	-	-	N	agrees
+32962539	B	Dose / training configuration	RIR/RPE, Reps	-	-	N	agrees
+33846516	B	Dose / training configuration	Force/strength, Reps	-	-	N	agrees
+33946640	B	Dose / training configuration	Reps, Soreness/CK	-	Force/strength	N	agrees
+32260463	B	Dose / training configuration	Reps, Velocity	-	-	N	agrees
+32778913	B	Dose / training configuration	Reps	-	-	N	agrees
+32533243	B	Dose / training configuration	Force/strength, RIR/RPE, Reps, Velocity	-	-	N	agrees
+30988856	B	Dose / training configuration	RIR/RPE, Reps	-	-	N	agrees
+28277430	B	Dose / training configuration	Force/strength, RIR/RPE, Reps, Velocity	-	-	N	agrees
+29017017	B	Dose / training configuration	Force/strength, Reps	-	-	N	agrees
+26957933	B	Dose / training configuration	Force/strength, RIR/RPE, Reps	-	EMG	N	agrees
+26982500	B	Dose / training configuration	HRV	-	-	Y	agrees
+24511353	B	Dose / training configuration	RIR/RPE, Reps	-	-	N	agrees
+23541104	B	Dose / training configuration	Force/strength, RIR/RPE, Reps, Soreness/CK	-	-	N	agrees
+42032773	B	Effort / RIR / autoregulation	Force/strength, RIR/RPE, Velocity	-	-	Y	agrees
+42895560	B	Effort / RIR / autoregulation	EMG, Force/strength, RIR/RPE	-	-	N	agrees
+42488702	B	Effort / RIR / autoregulation	EMG, RIR/RPE	-	-	N	agrees
+40470618	B	Effort / RIR / autoregulation	Force/strength, RIR/RPE, Reps	-	-	N	agrees
+40372111	B	Effort / RIR / autoregulation	EMG, RIR/RPE, Reps	-	Force/strength	N	agrees
+32058357	B	Effort / RIR / autoregulation	Force/strength, RIR/RPE, Reps, Velocity	-	-	N	agrees
+32398634	B	Effort / RIR / autoregulation	EMG, Force/strength, RIR/RPE, Reps	-	-	N	agrees
+35158324	B	Effort / RIR / autoregulation	RIR/RPE, Reps	-	-	N	agrees
+32551869	B	Effort / RIR / autoregulation	Force/strength, RIR/RPE, Reps	-	-	N	agrees
+28796130	B	Effort / RIR / autoregulation	Force/strength, RIR/RPE, Velocity	-	-	N	agrees
+42926216	B	Individual variation / reliability	Force/strength	-	Velocity	Y	agrees
+41562749	B	Individual variation / reliability	Force/strength	-	-	N	agrees
+42267256	B	Individual variation / reliability	Force/strength, Velocity	-	-	N	agrees
+42171484	B	Individual variation / reliability	Force/strength, Reps	-	-	N	agrees
+41334719	B	Individual variation / reliability	Force/strength, Reps	-	-	N	agrees
+42172310	B	Individual variation / reliability	Force/strength, Reps	-	-	N	agrees
+42893326	B	Individual variation / reliability	Force/strength, Velocity	-	-	N	agrees
+42119525	B	Individual variation / reliability	Force/strength	-	-	N	agrees
+42862018	B	Individual variation / reliability	Force/strength, Reps	-	-	N	agrees
+42913125	B	Individual variation / reliability	Force/strength, Reps	-	-	N	agrees
+42998306	B	Individual variation / reliability	EMG, Force/strength, Reps	-	-	N	agrees
+41751521	B	Individual variation / reliability	Force/strength	-	-	Y	agrees
+41512254	B	Individual variation / reliability	Force/strength, Velocity	-	-	N	agrees
+40112869	B	Individual variation / reliability	Force/strength	-	-	N	agrees
+41152981	B	Individual variation / reliability	Force/strength	-	-	N	agrees
+40954225	B	Individual variation / reliability	Force/strength, HRV, Reps	-	-	N	agrees
+41307987	B	Individual variation / reliability	Force/strength, Reps	-	-	N	agrees
+40843815	B	Individual variation / reliability	Force/strength, Reps, Velocity	-	-	N	agrees
+36696264	B	Individual variation / reliability	Force/strength, Soreness/CK	-	-	N	agrees
+35947514	B	Individual variation / reliability	Force/strength, Reps, Velocity	-	-	N	agrees
+35852625	B	Individual variation / reliability	Force/strength, HRV	-	-	N	agrees
+36196336	B	Individual variation / reliability	Force/strength, HRV	-	-	N	agrees
+35333210	B	Individual variation / reliability	Force/strength, RIR/RPE, Reps	-	-	N	agrees
+32282530	B	Individual variation / reliability	Force/strength, Reps, Velocity	-	-	N	agrees
+32459410	B	Individual variation / reliability	Force/strength, Reps, Velocity	-	-	N	agrees
+29742745	B	Individual variation / reliability	Force/strength, Reps, Velocity	-	-	N	agrees
+31136548	B	Individual variation / reliability	Force/strength, Reps, Velocity	-	-	N	agrees
+30544902	B	Individual variation / reliability	Force/strength, Reps	-	-	N	agrees
+41826633	B	Muscle damage and repeated-bout effect	Soreness/CK	-	Force/strength	N	agrees
+42606150	B	Muscle damage and repeated-bout effect	Force/strength, Reps, Soreness/CK	-	Velocity	N	agrees
+42759487	B	Muscle damage and repeated-bout effect	Force/strength, Soreness/CK	-	-	N	agrees
+42422390	B	Muscle damage and repeated-bout effect	Force/strength, Reps, Soreness/CK	-	-	N	agrees
+42029507	B	Muscle damage and repeated-bout effect	Force/strength	-	-	N	agrees
+42516638	B	Muscle damage and repeated-bout effect	Force/strength, Soreness/CK	-	-	N	agrees
+42517164	B	Muscle damage and repeated-bout effect	Force/strength, Reps, Soreness/CK	-	-	N	agrees
+42898315	B	Muscle damage and repeated-bout effect	Force/strength	-	-	N	agrees
+43217667	B	Muscle damage and repeated-bout effect	Force/strength	-	-	N	agrees
+42785719	B	Muscle damage and repeated-bout effect	Force/strength, Reps	-	-	N	agrees
+42824430	B	Muscle damage and repeated-bout effect	Force/strength, Soreness/CK	-	-	N	agrees
+41754227	B	Muscle damage and repeated-bout effect	Force/strength, Soreness/CK	-	-	N	agrees
+42237418	B	Muscle damage and repeated-bout effect	Reps, Soreness/CK	-	Force/strength	Y	agrees
+42043068	B	Muscle damage and repeated-bout effect	Force/strength	-	Soreness/CK	N	agrees
+43200364	B	Muscle damage and repeated-bout effect	Force/strength, Soreness/CK	-	-	N	agrees
+40293721	B	Muscle damage and repeated-bout effect	Force/strength, Reps, Soreness/CK	-	-	N	agrees
+40566571	B	Muscle damage and repeated-bout effect	-	-	-	N	agrees
+40611574	B	Muscle damage and repeated-bout effect	Force/strength, Soreness/CK, Velocity	-	-	N	agrees
+40280182	B	Muscle damage and repeated-bout effect	Force/strength, Reps, Soreness/CK	-	-	N	agrees
+40758594	B	Muscle damage and repeated-bout effect	Force/strength	-	-	N	agrees
+40781899	B	Muscle damage and repeated-bout effect	Force/strength, Reps, Soreness/CK	-	-	N	agrees
+40570898	B	Muscle damage and repeated-bout effect	Reps, Soreness/CK	-	Force/strength	N	agrees
+39084325	B	Muscle damage and repeated-bout effect	Force/strength, Reps, Soreness/CK	-	-	N	agrees
+36567902	B	Muscle damage and repeated-bout effect	Force/strength, Soreness/CK	-	-	N	agrees
+33291066	B	Muscle damage and repeated-bout effect	Force/strength, Soreness/CK	-	-	N	agrees
+29722252	B	Muscle damage and repeated-bout effect	Force/strength, Soreness/CK	-	-	N	agrees
+43220106	B	Muscle involvement and biomechanics	EMG	-	-	N	agrees
+43083339	B	Muscle involvement and biomechanics	Force/strength	-	-	N	agrees
+42644040	B	Muscle involvement and biomechanics	EMG, Force/strength, Reps, Velocity	-	-	N	agrees
+43224545	B	Muscle involvement and biomechanics	EMG, Force/strength	-	-	N	agrees
+42512881	B	Muscle involvement and biomechanics	EMG, Force/strength, Reps	-	-	N	agrees
+42356020	B	Muscle involvement and biomechanics	EMG, Force/strength, Reps	-	-	N	agrees
+42512791	B	Muscle involvement and biomechanics	EMG, Force/strength	-	-	Y	agrees
+41579184	B	Muscle involvement and biomechanics	EMG, Force/strength, Reps	-	-	N	agrees
+43129476	B	Muscle involvement and biomechanics	EMG, Force/strength	-	-	N	agrees
+42464374	B	Muscle involvement and biomechanics	EMG, Reps	-	Force/strength	Y	agrees
+40644676	B	Muscle involvement and biomechanics	EMG, Force/strength	-	-	N	agrees
+41441402	B	Muscle involvement and biomechanics	Force/strength, Velocity	-	-	N	agrees
+40698971	B	Muscle involvement and biomechanics	EMG	-	Force/strength, Reps	N	agrees
+40863751	B	Muscle involvement and biomechanics	EMG	-	Velocity	N	agrees
+41392178	B	Muscle involvement and biomechanics	EMG, Force/strength	-	-	N	agrees
+40593201	B	Muscle involvement and biomechanics	Reps	-	-	N	agrees
+40911540	B	Muscle involvement and biomechanics	EMG	-	-	Y	agrees
+40954655	B	Muscle involvement and biomechanics	Reps	-	-	N	agrees
+40304370	B	Muscle involvement and biomechanics	Reps	-	-	Y	agrees
+40586278	B	Muscle involvement and biomechanics	EMG, Force/strength, Reps	-	-	N	agrees
+41064658	B	Muscle involvement and biomechanics	EMG, Force/strength, Velocity	-	-	N	agrees
+40867012	B	Muscle involvement and biomechanics	EMG, Force/strength	-	-	N	agrees
+38668563	B	Muscle involvement and biomechanics	EMG, Force/strength	-	-	N	agrees
+38513183	B	Muscle involvement and biomechanics	EMG, Force/strength, Reps	-	-	N	agrees
+38689587	B	Muscle involvement and biomechanics	EMG, Force/strength, Reps, Velocity	-	-	N	agrees
+35603722	B	Muscle involvement and biomechanics	EMG, Force/strength, Reps	-	-	N	agrees
+36820703	B	Muscle involvement and biomechanics	EMG, Force/strength	-	-	N	agrees
+35157403	B	Muscle involvement and biomechanics	EMG, Force/strength, Reps	-	-	N	agrees
+36157940	B	Muscle involvement and biomechanics	EMG, Force/strength, Reps	-	-	N	agrees
+36136391	B	Muscle involvement and biomechanics	Force/strength, Reps	-	-	Y	agrees
+36361121	B	Muscle involvement and biomechanics	EMG, Force/strength, Reps, Velocity	-	-	N	agrees
+35645301	B	Muscle involvement and biomechanics	Force/strength, Reps	-	Velocity	N	agrees
+33555823	B	Muscle involvement and biomechanics	EMG, Force/strength, Reps	-	-	N	agrees
+34423289	B	Muscle involvement and biomechanics	Force/strength, Reps	-	-	N	agrees
+33110694	B	Muscle involvement and biomechanics	EMG	-	-	N	agrees
+32941526	B	Muscle involvement and biomechanics	EMG, Force/strength, Reps	-	-	N	agrees
+40656986	B	Prediction and mathematical models	Force/strength	-	-	N	agrees
+34633906	B	Prediction and mathematical models	Force/strength, Velocity	-	-	N	agrees
+33919267	B	Prediction and mathematical models	-	-	-	Y	agrees
+29972090	B	Prediction and mathematical models	-	-	-	N	agrees
+24375009	B	Prediction and mathematical models	-	-	-	N	agrees
+23025339	B	Prediction and mathematical models	-	-	-	N	agrees
+21834398	B	Prediction and mathematical models	-	-	Force/strength	N	agrees
+41820720	B	Recovery measurement validity	Reps	-	Force/strength	Y	agrees
+40120073	B	Recovery measurement validity	Force/strength, Soreness/CK	-	-	N	agrees
+39902309	B	Recovery measurement validity	-	-	-	N	agrees
+39584891	B	Recovery measurement validity	RIR/RPE, Reps, Velocity	-	Force/strength	N	agrees
+39092417	B	Recovery measurement validity	Force/strength	-	-	N	agrees
+38714802	B	Recovery measurement validity	EMG, Force/strength	-	-	Y	agrees
+38266635	B	Recovery measurement validity	Soreness/CK	-	-	N	agrees
+37405890	B	Recovery measurement validity	Force/strength, Soreness/CK	-	-	Y	agrees
+36196511	B	Recovery measurement validity	Soreness/CK	-	-	N	agrees
+36739396	B	Recovery measurement validity	EMG, RIR/RPE, Reps, Velocity	-	Force/strength	N	agrees
+35324650	B	Recovery measurement validity	Reps, Soreness/CK	-	-	N	agrees
+35901723	B	Recovery measurement validity	EMG	-	-	N	agrees
+33818751	B	Recovery measurement validity	EMG, Force/strength	-	-	N	agrees
+33673055	B	Recovery measurement validity	Soreness/CK	-	-	N	agrees
+31337107	B	Recovery measurement validity	EMG	-	-	N	agrees
+31798028	B	Recovery measurement validity	Force/strength	-	-	N	agrees
+29930514	B	Recovery measurement validity	RIR/RPE	-	-	N	agrees
+29238948	B	Recovery measurement validity	Soreness/CK	-	-	N	agrees
+41652502	B	Within-session rest	-	-	-	Y	agrees
+42280432	C	Nutrition and recovery	Force/strength, RIR/RPE, Soreness/CK	-	-	Y	agrees
+41702723	C	Nutrition and recovery	Force/strength, HRV, Reps, Velocity	-	-	N	agrees
+42214492	C	Nutrition and recovery	-	-	-	Y	agrees
+43092893	C	Nutrition and recovery	Force/strength	-	Velocity	Y	agrees
+40854076	C	Nutrition and recovery	Force/strength, Soreness/CK	-	-	N	agrees
+43104578	C	Nutrition and recovery	Force/strength, RIR/RPE, Reps	-	-	Y	agrees
+43247347	C	Nutrition and recovery	Force/strength, Reps	-	-	N	agrees
+42356347	C	Nutrition and recovery	Force/strength, Reps	-	-	Y	agrees
+43176604	C	Nutrition and recovery	-	-	-	N	agrees
+42099260	C	Nutrition and recovery	Force/strength, RIR/RPE, Reps, Sleep	-	-	N	agrees
+43030237	C	Nutrition and recovery	Force/strength	-	-	Y	agrees
+41316585	C	Nutrition and recovery	Reps	-	-	N	agrees
+38931241	C	Nutrition and recovery	Force/strength	-	-	N	agrees
+36913480	C	Nutrition and recovery	-	-	-	N	agrees
+32740291	C	Nutrition and recovery	Force/strength, RIR/RPE, Reps	-	-	N	agrees
+35081094	C	Nutrition and recovery	-	-	-	N	agrees
+34024532	C	Nutrition and recovery	RIR/RPE, Soreness/CK	-	-	N	agrees
+32599716	C	Nutrition and recovery	Force/strength, Reps	-	-	N	agrees
+33261645	C	Nutrition and recovery	Force/strength, Reps	-	-	N	agrees
+32784847	C	Nutrition and recovery	Soreness/CK	-	-	N	agrees
+31125326	C	Nutrition and recovery	Force/strength, Reps	-	-	N	agrees
+42926218	C	Sleep and circadian context	Sleep, Soreness/CK	-	-	N	agrees
+42438854	C	Sleep and circadian context	Force/strength, HRV, Reps, Sleep	-	-	N	agrees
+42700960	C	Sleep and circadian context	Force/strength, Reps, Sleep	-	-	N	agrees
+42413910	C	Sleep and circadian context	HRV, Sleep, Soreness/CK	-	-	N	agrees
+41900490	C	Sleep and circadian context	Force/strength, Sleep, Velocity	-	-	N	agrees
+41762273	C	Sleep and circadian context	Sleep	-	-	Y	agrees
+43174889	C	Sleep and circadian context	Force/strength, Sleep	-	-	N	agrees
+41231202	C	Sleep and circadian context	Force/strength	-	-	N	agrees
+40478455	C	Sleep and circadian context	EMG, Force/strength, Reps, Velocity	-	-	Y	agrees
+40791062	C	Sleep and circadian context	Force/strength, Reps, Sleep, Velocity	-	-	N	agrees
+40539259	C	Sleep and circadian context	Force/strength, Reps, Sleep	-	-	N	agrees
+41515221	C	Sleep and circadian context	Force/strength, Sleep	-	-	N	agrees
+39628468	C	Sleep and circadian context	Force/strength, Reps, Sleep	-	-	N	agrees
+32379244	C	Sleep and circadian context	Force/strength, Reps, Sleep	-	-	N	agrees
+32811763	C	Sleep and circadian context	Force/strength, Sleep	-	-	N	agrees
+33795917	C	Sleep and circadian context	Force/strength, HRV, Reps, Sleep	-	-	N	agrees
+32633217	C	Sleep and circadian context	Force/strength, RIR/RPE, Reps, Velocity	-	-	N	agrees
+32698256	C	Sleep and circadian context	Force/strength, Sleep, Soreness/CK	-	-	N	agrees
+30626222	C	Sleep and circadian context	Force/strength, RIR/RPE, Reps, Sleep, Velocity	-	-	N	agrees
+29875682	C	Sleep and circadian context	Force/strength	-	-	N	agrees
+42608015	C	Training frequency / adaptation	Force/strength	-	Velocity	N	agrees
+42086214	C	Training frequency / adaptation	Force/strength, RIR/RPE, Soreness/CK	-	-	N	agrees
+40888935	C	Training frequency / adaptation	Force/strength, Reps	-	-	N	agrees
+41393334	C	Training frequency / adaptation	Force/strength, Reps	-	-	Y	agrees
+40801377	C	Training frequency / adaptation	Force/strength	-	Velocity	N	agrees
+39937825	C	Training frequency / adaptation	Force/strength, Velocity	-	-	Y	agrees
+40239226	C	Training frequency / adaptation	Force/strength	-	-	N	agrees
+40316894	C	Training frequency / adaptation	Force/strength, Velocity	-	-	N	agrees
+38809477	C	Training frequency / adaptation	EMG, Force/strength, Reps	-	-	Y	agrees
+38441691	C	Training frequency / adaptation	Force/strength	-	-	Y	agrees
+38382056	C	Training frequency / adaptation	Force/strength	-	-	N	agrees
+38689579	C	Training frequency / adaptation	Force/strength	-	Velocity	N	agrees
+35319001	C	Training frequency / adaptation	Force/strength	-	-	N	agrees
+35719226	C	Training frequency / adaptation	EMG, Force/strength, Reps	-	-	N	agrees
+33217726	C	Training frequency / adaptation	Force/strength, Reps	-	-	N	agrees
+33643706	C	Training frequency / adaptation	Force/strength, RIR/RPE, Reps	-	-	Y	agrees
+34027917	C	Training frequency / adaptation	EMG, Force/strength, Reps	-	-	N	agrees
+33867497	C	Training frequency / adaptation	Force/strength	-	-	N	agrees
+33279660	C	Training frequency / adaptation	Force/strength	-	-	N	agrees
+32509134	C	Training frequency / adaptation	Force/strength, Reps	-	-	N	agrees
+29528962	C	Training frequency / adaptation	Force/strength, Reps	-	-	N	agrees
+29777475	C	Training frequency / adaptation	Force/strength, Reps	-	-	N	agrees
+30991013	C	Training frequency / adaptation	Force/strength, Reps	-	-	N	agrees

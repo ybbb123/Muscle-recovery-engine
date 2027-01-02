@@ -88,12 +88,16 @@ export function step({ nodes, lines, tall }, heat) {
       dy = b.y - a.y;
     const far = Math.hypot(dx, dy) || 1;
     // Busy points pull each line less, so they do not collapse into a knot.
+    // Normalize each endpoint independently. A large topic can now have
+    // hundreds of leaves, each with a single spring. Sum bounded pulls.
     const busy = Math.min(a.near.size, b.near.size);
     const pull = (((far - (hub ? 46 : 92)) / far) * heat * 0.3) / busy;
-    a.vx += dx * pull;
-    a.vy += dy * pull;
-    b.vx -= dx * pull;
-    b.vy -= dy * pull;
+    const left = pull * Math.min(1, (6 * busy) / a.near.size);
+    const right = pull * Math.min(1, (6 * busy) / b.near.size);
+    a.vx += dx * left;
+    a.vy += dy * left;
+    b.vx -= dx * right;
+    b.vy -= dy * right;
   }
   for (const n of nodes) {
     n.vx *= 0.62;

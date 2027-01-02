@@ -741,46 +741,156 @@ dialog {
   }
 }
 
-/* Recovery list: headings sit in the same columns as their numbers */
+.forecastNote {
+  color: var(--muted);
+  font-size: 12px;
+  margin: 3px 0 10px;
+}
+/* Keep headings aligned when the card sits beside the anatomy or in a sheet. */
+#recovery,
+#content:has(.recoveryHead) {
+  container-type: inline-size;
+}
 .recoveryHead,
 .recoveryLine {
-  grid-template-columns:
-    38px minmax(86px, 1.25fr) minmax(45px, 1.3fr)
-    60px 76px 14px;
+  grid-template-columns: 38px minmax(80px, 1fr) minmax(
+      36px,
+      1fr
+    ) 62px 56px 68px 14px;
+  gap: 10px;
+  font-variant-numeric: tabular-nums;
 }
 .recoveryHead {
   display: grid;
-  gap: 12px;
-  margin-top: 6px;
+  margin-top: 9px;
   white-space: nowrap;
-}
-.recoveryHead span {
-  justify-self: end;
+  text-align: right;
 }
 .recoveryHead span:first-child {
-  grid-column: -4;
+  grid-column: -5;
 }
-@media (max-width: 1100px) {
+.recoveryHead span:nth-child(2) {
+  text-align: center;
+}
+.verdict {
+  justify-self: center;
+  padding: 4px 9px;
+  border-radius: 7px;
+  font-size: 12px;
+  font-weight: 700;
+  background: var(--note);
+  color: var(--ink);
+}
+.verdict[data-role="ready"] {
+  background: var(--goodfaint);
+  color: var(--ongood);
+}
+.verdict[data-role="wait"] {
+  background: var(--warm);
+  color: var(--onwarm);
+}
+.recoveryLine .when {
+  color: var(--ink);
+}
+.recoveryLine .who {
+  overflow-wrap: anywhere;
+}
+.recoveryLine .who small {
+  font-variant-numeric: tabular-nums;
+}
+@container (max-width: 435px) {
   .recoveryHead,
   .recoveryLine {
-    gap: 7px;
-  }
-}
-@media (max-width: 480px) {
-  .recoveryHead,
-  .recoveryLine {
-    grid-template-columns:
-      33px minmax(76px, 1.4fr) minmax(28px, 1fr)
-      58px 73px 12px;
-  }
-}
-@media (max-width: 380px) {
-  .recoveryHead,
-  .recoveryLine {
-    grid-template-columns: 33px 1fr 58px 73px 12px;
+    grid-template-columns: 32px minmax(68px, 1fr) 59px 53px 64px 15px;
+    gap: 5px;
   }
   .recoveryLine .track {
     display: none;
+  }
+  .recoveryLine .thumb {
+    height: 32px;
+    width: 32px;
+  }
+  .recoveryHead {
+    font-size: 10px;
+  }
+}
+@container (max-width: 322px) {
+  .recoveryHead,
+  .recoveryLine {
+    grid-template-columns: minmax(60px, 1fr) 53px 50px 57px 0;
+    gap: 4px;
+  }
+  .recoveryLine .thumb,
+  .recoveryLine .icon {
+    display: none;
+  }
+  .recoveryHead {
+    font-size: 9.5px;
+  }
+}
+.trajectory {
+  background: var(--hush);
+  border: 1px solid var(--edge);
+  border-radius: 14px;
+  padding: 14px;
+  margin-top: 16px;
+}
+.trajectory svg {
+  display: block;
+  width: 100%;
+  margin: 5px 0 0;
+}
+.trajectory input[type="range"] {
+  width: 100%;
+  min-height: 32px;
+  padding: 0;
+  accent-color: var(--good);
+  cursor: ew-resize;
+}
+.trajectory output {
+  display: block;
+  font-weight: 680;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+.trajectory label {
+  display: block;
+  margin-top: 12px;
+}
+.trajectory select {
+  width: 100%;
+  margin-top: 5px;
+}
+.trajectory .line span {
+  color: var(--muted);
+}
+.recovered .trajectory .line {
+  justify-content: space-between;
+  margin-bottom: 0;
+}
+.trajectory .horizon {
+  font-size: 11px;
+  margin: -4px 0 8px;
+}
+.reason summary {
+  cursor: pointer;
+  padding: 14px 0 0;
+  font-weight: 650;
+  font-size: 13px;
+}
+.recovered .line.scale {
+  justify-content: space-between;
+}
+.recovered .level {
+  flex-shrink: 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .recoveryLine .track i {
+    transition: opacity 180ms;
+  }
+  .recoveryLine:hover .track i {
+    opacity: 0.85;
   }
 }
 

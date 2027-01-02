@@ -13,7 +13,7 @@ export const topics = {
   food: ["Sleep and food", "Not used in forecasts."],
   models: ["Fatigue and recovery models", "The maths we considered."],
   moves: ["Exercises and anatomy", "Which muscles a lift works."],
-  data: ["Datasets", "Open study data we tested or reviewed."],
+  data: ["Datasets", "Repository records and study data. Check file licences before reuse."],
   logs: [
     "Training logs",
     "Public workout logs, one presumed lifter each. Some state no licence, so check before reusing them.",
@@ -29,12 +29,12 @@ export const uses = {
   out: "Not used",
   own: "Our work",
 };
-const glyphs = { data: "table", logs: "table", code: "code" };
+
 
 export function find(list, text, topic, use) {
   const words = text.toLowerCase().trim().split(/\s+/);
   return list.filter((s) => {
-    const all = [s.title, s.by, s.where, s.year, s.note]
+    const all = [s.title, s.by, s.where, s.year, s.note, s.id, s.doi, s.audit, ...(s.screens ?? [])]
       .join(" ")
       .toLowerCase();
     return (
@@ -67,12 +67,13 @@ export async function sources({ el, note, modal, content }) {
   }
   function links(parent, s) {
     const box = el(parent, "div", null, "sourceLinks");
-    const name = s.abstract
+    const name = s.topic === "data" ? "Open dataset" : s.abstract
       ? "Read summary"
       : s.doi || /pmc\.ncbi|doi\.org|arxiv/.test(s.url)
         ? "Read paper"
         : "Open page";
     link(box, name, s.url, "open");
+    if (s.article) link(box, "Full text", s.article, "open");
     if (s.pdf) link(box, "Download PDF", s.pdf, "download");
     if (s.data) link(box, s.data[0], s.data[1], "table");
   }
@@ -80,25 +81,35 @@ export async function sources({ el, note, modal, content }) {
     modal(s.title);
     note(content, detail(s));
     links(content, s);
-    const image = el(content, "img", null, "sourcePage");
+    note(content, s.note);
+    if (s.retracted) el(content, "b", "Retracted", "sourceAlert");
+    artwork(content, s, true);
+  }
+  function artwork(parent, s, large) {
+    const box = el(parent, "div", null, large ? "sourcePage" : "sourceMini");
+    function cover() {
+      box.replaceChildren();
+      box.classList.add("citationCover");
+      el(box, "span", "Citation");
+      el(box, "strong", s.title);
+      el(box, "small", [s.by, s.year].filter(Boolean).join(" · ") || topics[s.topic][0]);
+      if (large) note(parent, "Citation preview only. Use the source link to open the original.");
+    }
+    if (!s.preview) return cover();
+    const image = el(box, "img");
+    image.alt = large ? "First page of the paper" : "";
+    if (!large) image.loading = "lazy";
+    image.onerror = cover;
+    if (large) image.onload = () =>
+      note(parent, "First page, unchanged, shared under " + s.licence + ".");
     image.src = "/" + s.preview;
-    image.alt = "First page of the paper";
-    note(content, "First page, unchanged, shared under " + s.licence + ".");
   }
   function card(parent, s) {
     const item = el(parent, "article", null, "source");
-    if (s.preview) {
-      const open = el(item, "button", null, "sourceThumb");
-      open.setAttribute("aria-label", "Preview " + s.title);
-      open.onclick = () => preview(s);
-      const image = el(open, "img");
-      image.loading = "lazy";
-      image.alt = "";
-      image.src = "/" + s.preview;
-    } else
-      el(item, "div", null, "sourceThumb").append(
-        icon(glyphs[s.topic] || "paper"),
-      );
+    const thumb = el(item, "button", null, "sourceThumb");
+    thumb.setAttribute("aria-label", "Preview " + s.title);
+    thumb.onclick = () => preview(s);
+    artwork(thumb, s, false);
     const body = el(item, "div");
     el(body, "h3", s.title);
     el(body, "div", detail(s), "sourceBy");
@@ -106,6 +117,8 @@ export async function sources({ el, note, modal, content }) {
     note(body, s.note);
     const tags = el(body, "div", null, "sourceTags");
     el(tags, "span", uses[s.use]).dataset.use = s.use;
+    for (const screen of s.screens ?? []) el(tags, "span", screen);
+    if (s.audit) el(tags, "span", s.audit);
     if (s.licence) el(tags, "span", s.licence);
     links(body, s);
     const near = net.byId.get(s.id).near.size - 1;
@@ -141,10 +154,11 @@ export async function sources({ el, note, modal, content }) {
     if (s) {
       el(info, "div", detail(s), "sourceBy");
       if (s.retracted) el(info, "b", "Retracted", "sourceAlert");
+      if (s.audit) note(info, s.audit);
       note(info, s.note);
       links(info, s);
-      if (s.preview) {
-        const open = el(info, "button", "Preview first page", "border");
+      {
+        const open = el(info, "button", s.preview ? "Preview first page" : "Preview citation", "border");
         open.onclick = () => preview(s);
       }
     } else note(info, topics[node.hub][1]);
@@ -202,8 +216,9 @@ export async function sources({ el, note, modal, content }) {
   addEventListener("hashchange", () => full(false));
 
   function show() {
+    const screen = $("sourceScreen").value;
     const found = find(
-      list,
+      screen ? list.filter(s => s.screens?.includes(screen)) : list,
       $("sourceSearch").value,
       $("sourceTopic").value,
       $("sourceUse").value,
@@ -230,6 +245,7 @@ export async function sources({ el, note, modal, content }) {
   }
   $("sourceSearch").oninput = show;
   $("sourceTopic").onchange = show;
+  $("sourceScreen").onchange = show;
   $("sourceUse").onchange = show;
   show();
 }

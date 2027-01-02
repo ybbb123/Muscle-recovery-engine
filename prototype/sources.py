@@ -50,8 +50,12 @@ def get(url, tries=4, size=-1):
 
 
 def summaries(db, ids):
-    found = json.loads(get(f"{NCBI}{db}&id={','.join(ids)}"))["result"]
-    return {i: found[i] for i in ids}
+    records = {}
+    for start in range(0, len(ids), 75):
+        batch = ids[start : start + 75]
+        found = json.loads(get(f"{NCBI}{db}&id={','.join(batch)}"))["result"]
+        records.update({i: found[i] for i in batch})
+    return records
 
 
 def byline(people):
@@ -114,6 +118,7 @@ def files(item):
 
 def citations(ids):
     """Pairs of listed papers where the first cites the second."""
+    allowed = set(ids)
     pairs = set()
     for i in range(0, len(ids), 100):
         for row in json.loads(get(CITES + ",".join(ids[i : i + 100])))["data"]:
@@ -121,7 +126,7 @@ def citations(ids):
             pairs |= {(this, str(x)) for x in row["references"] or []}
             pairs |= {(str(x), this) for x in row["cited_by"] or []}
     return sorted(
-        [f"pmid:{a}", f"pmid:{b}"] for a, b in pairs if a != b and {a, b} <= set(ids)
+        [f"pmid:{a}", f"pmid:{b}"] for a, b in pairs if a != b and {a, b} <= allowed
     )
 
 
@@ -236,7 +241,10 @@ def main():
     sources = json.loads(LIST.read_text())
     pubmed = [s["id"][5:] for s in sources if s["id"].startswith("pmid:")]
     central = [s["id"][3:] for s in sources if s["id"].startswith("PMC")]
-    records = {f"pmid:{k}": v for k, v in summaries("pubmed", pubmed).items()}
+    # Screened records already carry audited metadata. Rebuild their citation
+    # edges, but avoid overwriting fields or fetching hundreds of previews.
+    enrich = [r["id"][5:] for r in sources if r["id"].startswith("pmid:") and not r.get("title")]
+    records = {f"pmid:{k}": v for k, v in summaries("pubmed", enrich).items()}
     records |= {f"PMC{k}": v for k, v in summaries("pmc", central).items()}
     filled = [
         paper(s, records[s["id"]]) if s["id"] in records else (s, None) for s in sources

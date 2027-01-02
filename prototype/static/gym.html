@@ -106,14 +106,19 @@
               <div id="tip" hidden></div>
             </div>
             <div class="mapBase line">
-              <select id="metric" aria-label="Map mode">
-                <option selected>Recovery now</option>
-                <option>Involvement</option>
-                <option>Last trained</option>
-                <option>Lift history</option>
-              </select>
+              <div class="mapPicker">
+                <select id="metric" aria-label="Map mode">
+                  <option selected>Recovery now</option>
+                  <option>Involvement</option>
+                  <option>Last trained</option>
+                  <option>Data coverage</option>
+                </select>
+                <button id="coverageInfo" class="plain" data-icon="info"
+                  aria-label="About data coverage" aria-haspopup="dialog" hidden></button>
+              </div>
               <div id="legend"></div>
             </div>
+            <p id="demoMapNote" hidden>Demo colours are fixed examples. Muscle details show live estimates.</p>
           </section>
           <aside>
             <section class="recovery">
@@ -126,6 +131,7 @@
                   aria-label="How recovery is estimated"
                 ></button>
               </div>
+              <div class="forecastNote">Experimental · Target ≥90% of normal strength</div>
               <div id="recovery"></div>
               <button class="plain arrow" id="allRecovery">
                 View all recovery<i data-icon="right"></i>
@@ -265,25 +271,30 @@
         <section class="reading">
           <h2>How recovery is estimated</h2>
           <p>
-            Forma looks at when you last worked a muscle and at how strong
-            people were at that point in published studies. Recovered is the
-            middle forecast of strength as a share of normal. The likely range
-            held 82% of results in tests on studies it had not seen. Chance ready
-            is the chance that strength is back to at least 90% of normal.
+            Recovered estimates maximal strength as a percentage of normal.
+            The range aims to cover 80% of results. It can extend above 100%.
+            Trainable means strength is at least 90% of normal. Yes means
+            a better than even chance of meeting that target. No means the
+            opposite. Exactly 50% is even odds.
           </p>
           <p>
-            Muscles you trained in the four weeks before use studies of usual
-            training. Others use studies of unfamiliar or damaging exercise,
-            where strength takes days to return. If your journal is too short to
-            tell, the two are mixed.
+            Confidence estimates the chance the displayed answer is correct.
+            A 25% chance of meeting the target means No with 75% confidence.
+            These study estimates can be wrong, especially for unfamiliar work.
+            They cannot tell you whether training is safe.
           </p>
           <p>
-            These are odds for people in studies, not a measurement of your
-            muscle. A day after usual training 90% of people were ready, and the
-            exact hour added little, so Forma shows 90% from then on. That is
-            too high after very hard sessions, such as ten sets of ten. Studies
-            found no clear difference between women and men. Forma cannot see
-            soreness, sleep, illness or injury.
+            Forma uses the lowest probability from sessions in the past week.
+            Prior work for the same muscle within four weeks counts as familiar.
+            After a longer recorded gap, Forma uses studies of unfamiliar work.
+            Without a previous record it mixes the two curves equally. These are
+            assumptions. Missing workouts can change the result.
+          </p>
+          <p>
+            After familiar training the probability stays at 90% from day one,
+            estimated separately from the strength range. The first day is
+            interpolated. Shared study curves cannot measure individual muscles
+            or account for workout volume, pain or injury.
           </p>
         </section>
         <section class="reading">
@@ -303,7 +314,7 @@
             varies.
           </p>
           <p>
-            The map shows lift history by region. Early means three to five
+            The Data coverage map shows how much usable training data each muscle has. Early means three to five
             matching first sets. Established means at least six comparable sets.
             Neither measures muscle recovery. We found no reliable gain from
             adding time since training or recent workload to the baseline.
@@ -326,12 +337,17 @@
             <input
               id="sourceSearch"
               type="search"
-              placeholder="Search titles, authors or notes"
+              placeholder="Search titles, authors, notes or DOI"
               aria-label="Search sources"
             /><select id="sourceTopic" aria-label="Filter by topic">
               <option value="">All topics</option></select
             ><select id="sourceUse" aria-label="Filter by use">
               <option value="">Any use</option></select
+            ><select id="sourceScreen" aria-label="Filter by research screen">
+              <option value="">All searches</option>
+              <option>Workbook papers</option>
+              <option>Workbook datasets</option>
+              <option>Earlier screen</option></select
             ><span id="sourceCount" role="status"></span>
           </div>
           <div id="sourceGraph" aria-label="Graph of all sources" role="group">

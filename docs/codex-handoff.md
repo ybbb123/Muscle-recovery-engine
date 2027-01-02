@@ -1,5 +1,19 @@
 # Current local build
 
+## Full-text replay
+
+See the [two-search audit](replication-audit/README.md). The rest correction and interval rounding candidates were withheld. Do not reuse the additional calf, knee, meal or cooling records as unseen tests.
+
+## Trainability update · 2 January 2027
+
+Read the [scorecard](trainability/README.md) before further model work. The shared engine now labels Yes or No using the unrounded chance of at least 90% of normal strength. Forecasts, timeline and map use the same side-specific records. The four-week rule and work assigned to helper muscles remain assumptions. Do not pool the new leg press test into another independent comparison. The unknown-history estimate was poorly calibrated. No replacement curve, personal adjustment or input from lifestyle reports passed the deployment criteria.
+
+Compared with b1b33f0, the original recovery curves, pooled reports, recovery follow-up, wider reports and three controlled comparison files reproduced byte for byte. No journal migration. To revert the interface, restore the matching static recovery, trajectory, studio, controls, gym and atlas modules with their templates and tests as a unit from the earlier revision. The earlier revision has no trajectory module. Retain the research evidence.
+
+Verification uses Node 24 and Python 3.12. Use the optional longitudinal requirements with OMP_NUM_THREADS=1 and POLARS_MAX_THREADS=4 for the full session and duration suites. Headless Playwright checked the local demo, keyboard scrubbing, theme contrast, responsive layout, media loading and control feedback. Phone viewport emulation does not establish hardware performance. The source library entry for the new study is a link to the paper and data.
+
+## Earlier context
+
 Read the [engine plan](engine-plan.md) first, then the [every-set comparison](session/README.md) behind it. The app forecasts later sets with [session.js](../prototype/static/session.js) and records optional rest. For studied lifts to failure it uses the [pooled engine](pooled/README.md#in-the-app), the only forecast that uses rest. The map and **Recovery now** use the [recovery forecast](recovery/README.md), built from studies of strength on the days after training.
 
 Start with the [personal estimator and fresh tests](personal/README.md). Version 2 uses a load-based personal reference. There is no recovery adjustment. Read the [subsequent median comparison](median/README.md). Two new public logs with RPE and workout clocks produced one loss and one tie for the full-history median. A [second replication](median/extension/README.md) found a small win and a tie that did not survive restoring unrated history. See the [load eligibility audit](median/support/README.md) for the corrected retrospective checks. The [controlled curl and bench tests](median/controlled/README.md) are order-only. The regression that worked well in curls struggled on the timestamped logs. Keep v2. Reserve fresh lifters with prospective effort targets for confirmation. All previously scored files, including the date-only comparison, are now development data only.

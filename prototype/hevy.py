@@ -130,6 +130,9 @@ def page(data, key):
     kind, number = data["kind"], data["page"]
     if type(number) is not int or not 1 <= number <= 1000:
         raise ValueError("Bad page")
+    if kind == "count":
+        body, _ = get("/v1/workouts/count", key)
+        return {"total": body["workout_count"]}
     if kind == "workouts":
         body, now = get("/v1/workouts", key, page=number, pageSize=10)
         rows = [workout(w) for w in body["workouts"]]

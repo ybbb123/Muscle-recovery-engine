@@ -20,6 +20,7 @@ export async function refresh(
   const since = () =>
     new Date((state.watermark ?? clock ?? started) - overlap).toISOString();
   const skipped = new Map();
+  const snapshot = new Set();
   function take(event) {
     try {
       sync(draft, event, templates);
@@ -50,7 +51,13 @@ export async function refresh(
         throw Error("Hevy changed while syncing. Try again in a minute.");
       count = response.page_count;
       for (const event of rows) {
-        if (kind === "workouts") take(event);
+        if (kind === "workouts") {
+          const id = "hevy:" + event.id;
+          if (!event.id || snapshot.has(id))
+            throw Error("Incomplete or duplicate workout page. Retry the import.");
+          snapshot.add(id);
+          take(event);
+        }
         else if (event.type === "updated" && event.workout) take(event.workout);
         else if (event.type === "deleted" && event.id)
           take({
@@ -63,10 +70,21 @@ export async function refresh(
     }
   }
   if (state.watermark == null) {
-    // The account replaces a file import, which has no lasting workout ids.
+    await scan("workouts");
+    // Only an independently counted snapshot can remove old account rows.
+    // A missing first page can otherwise masquerade as an empty account.
+    const stale = Object.keys(state.feed).filter(
+      id => !state.feed[id].file && !state.feed[id].deleted && !snapshot.has(id),
+    );
+    const replacingFile = Object.values(state.feed).some(r => r.file);
+    if (stale.length || replacingFile) {
+      const { total } = await fetchPage({ kind: "count", page: 1 });
+      if (total !== snapshot.size || (replacingFile && total === skipped.size))
+        throw Error("Could not verify the replacement history. Your previous import is unchanged.");
+      for (const id of stale) delete draft.feed[id];
+    }
     for (const [id, row] of Object.entries(draft.feed))
       if (row.file) delete draft.feed[id];
-    await scan("workouts");
   }
   for (let pass = 0; pass < 3; pass++) {
     const before = JSON.stringify(draft.feed);
@@ -83,6 +101,9 @@ const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
 // Put a finished sync into the journal as it is now. Workouts, answers and
 // forecasts added while the sync ran are kept.
 export function merge(s, before, after) {
+  const matches = state => s.watermark === state.watermark && same(s.feed, state.feed);
+  if (!matches(before) && !matches(after))
+    throw Error("The imported history changed during sync. Please retry.");
   const fresh = new Set(
     Object.keys(after.feed).filter(
       (id) => !same(before.feed[id], after.feed[id]),
@@ -108,6 +129,8 @@ export function changes(before, after) {
     else if (old && !old.deleted) out.updated++;
     else out.added++;
   }
+  for (const [id, old] of Object.entries(before.feed))
+    if (!old.deleted && !old.file && !after.feed[id]) out.removed++;
   return out;
 }
 

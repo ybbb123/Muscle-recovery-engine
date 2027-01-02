@@ -12,7 +12,7 @@ dependencies = ["numpy>=1.26,<3"]
 description = "Offline reference engine for resistance training research"
 
 [project.optional-dependencies]
-replication = ["numpy==2.3.5", "scipy==1.17.0", "openpyxl==3.1.5"]
+replication = ["numpy==2.3.5", "scipy==1.17.0", "openpyxl==3.1.5", "pypdf==7.4.2"]
 
 [project.scripts]
 recovery = "recovery.__main__:main"

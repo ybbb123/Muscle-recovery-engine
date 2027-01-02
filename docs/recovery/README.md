@@ -47,18 +47,12 @@ All three changes were made after seeing the scores. [The later check](../recove
 
 ## How the app uses it
 
-- **Used to the work** means the muscle was trained in the four weeks before the session. If the journal goes back four weeks without that muscle, the unfamiliar studies apply. If the journal is too short to tell, the two studied curves are mixed half and half, without the 90%. Four weeks is an assumption.
-- **Nothing is called ready within a day.** Only hours 0 and 24 were measured, so the line between them is untested.
-- **Several sessions in a week:** the least ready one counts. Effects are not added up, although [one study](../pooled/README.md#recovery-between-days) suggests repeated hard sessions can add up.
-- **Helper muscles** count as fully trained, which errs on the cautious side.
-- **Sets, load and effort are not used.** No study here shows how to scale recovery by them.
-- The app rounds the chance to the nearest 5% and never shows more than 100% recovered.
+See [the trainability decision and independent check](../trainability/README.md). In the [leg press study](https://pmc.ncbi.nlm.nih.gov/articles/PMC11061633/), missing individual history led to substantial underconfidence.
 
-| Chance ready | Shown as |
-|---|---|
-| Under 50%, or under 24 hours | Recovering |
-| 50 to 75% | Partly ready |
-| 75% or more | Likely ready |
+- The table above shows the chance of meeting the target. The app now displays the more probable answer and confidence in that answer. If the chance is 24%, it shows No with 76% confidence. An exact tie shows Even odds. No first-day waiting rule applies. Estimates between 0 and 24 hours are interpolations.
+- Prior work for the same muscle and side within four weeks counts as familiar. A longer recorded gap counts as unfamiliar. Without an earlier record, the two original curves are mixed equally. An unrelated muscle no longer establishes a gap.
+- The least likely session in the last seven days determines the forecast. The outlook recomputes the limiting session at each future hour. Helper muscles still count as fully trained. No validated adjustment exists here for sets, load or effort.
+- The interface preserves estimates above 100% and the uncertainty range. The training-history preview changes only the outlook. The measured endpoint is strength, and the mapping to individual regions is indirect.
 
 ## Limits
 

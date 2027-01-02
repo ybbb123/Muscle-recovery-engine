@@ -158,7 +158,8 @@ export function atlas(svg, select) {
         path.dataset.region = group.id;
         path.dataset.face = face;
         path.dataset.side = (face === "front") === mirrored ? "L" : "R";
-        path.onclick = () => select(index, face);
+        path.onclick = () =>
+          select(index, face, path.dataset.side === "L" ? "left" : "right");
         // Listeners, because the page sets its own handlers for the label.
         const on = (type, act) => path.addEventListener(type, act);
         on("pointerenter", (e) => {

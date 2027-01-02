@@ -2,7 +2,7 @@
 
 Plan and sources: docs/recovery-check/protocol.md. Never commit the output.
 Usage: python -m experiments.recovery_check FOLDER
-Needs pdftotext (Poppler) for one paper's supplement.
+Needs pdftotext (Poppler) or pypdf 7.4.2 for one paper's supplement.
 """
 
 import csv
@@ -47,7 +47,7 @@ def velocity(folder):
                 yield ["velocity", "seen", r[1], sex, arm, test, 24, before, day, ""]
 
 
-def table(text):
+def table(text, *, split=70, wrapped=15):
     """Before and after each squat test, by person. Layout fixed by the file's hash."""
     part = text[text.index("Table S7") :]
     part = part[: part.index("Table S8. A")].replace("−", "-")
@@ -59,12 +59,12 @@ def table(text):
         if len(found) < 16:
             continue
         person, *rest = found
-        placebo = [v for end, v in rest if end < 70]
-        if rest[0][0] > 15:  # the first number wrapped onto other lines
+        placebo = [v for end, v in rest if end < split]
+        if rest[0][0] > wrapped:  # the first number wrapped onto other lines
             placebo.insert(0, placebo[0] - placebo[1])
         for arm, cells in (
             ("placebo", placebo),
-            ("cannabidiol", [v for end, v in rest if end >= 70]),
+            ("cannabidiol", [v for end, v in rest if end >= split]),
         ):
             for k in range(0, len(cells) - 1, 3):
                 before, now, *change = cells[k : k + 3]
@@ -78,10 +78,22 @@ def squat(folder):
     with ZipFile(folder / "squat.zip") as z:
         pdf = next(z.read(n) for n in z.namelist() if n.endswith(".pdf"))
     run = ["pdftotext", "-layout", "-", "-"]
-    text = subprocess.run(
-        run, input=pdf, capture_output=True, check=True
-    ).stdout.decode()
-    for person, arm, hours, before, now in table(text):
+    try:
+        text = subprocess.run(
+            run, input=pdf, capture_output=True, check=True
+        ).stdout.decode()
+        measurements = table(text)
+    except FileNotFoundError:
+        from pypdf import PdfReader
+
+        # Layout coordinates differ between renderers on this pinned PDF.
+        pages = PdfReader(BytesIO(pdf)).pages
+        text = "\n".join(p.extract_text(extraction_mode="layout") for p in pages)
+        measurements = table(text, split=81, wrapped=19)
+    measurements = list(measurements)
+    if len(measurements) != 95 or len({r[:3] for r in measurements}) != 95:
+        raise ValueError("Check column alignment in squat Table S7")
+    for person, arm, hours, before, now in measurements:
         yield ["squat", "usual", person, "", arm, "1RM squat", hours, before, now, ""]
 
 

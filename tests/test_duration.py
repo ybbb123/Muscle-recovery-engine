@@ -57,7 +57,12 @@ class DurationTests(unittest.TestCase):
             return self.matrix(self.design(raw).filter(select), self.columns)
 
         np.testing.assert_equal(x(self.raw), x(altered.reverse()))
-        np.testing.assert_equal(x(self.raw), x(self.raw.filter(select)))
+        full, prefix = x(self.raw), x(self.raw.filter(select))
+        # Polars can use different exp kernels for a short tail. Keep all
+        # other features (including both inputs to exp) bitwise identical.
+        j = self.columns.index("discounted")
+        np.testing.assert_equal(np.delete(full, j, 1), np.delete(prefix, j, 1))
+        np.testing.assert_array_max_ulp(full[:, j], prefix[:, j], maxulp=2)
 
     def test_exact_prefix_and_same_load(self):
         result = self.design(self.raw)
