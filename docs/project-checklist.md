@@ -46,8 +46,8 @@ Status checked against the code and docs on 2026-12-29. The original item wordin
 
 - [x] Define tracker-agnostic input interface. Evidence: [JSON and CSV contract](phase-07-engine.md#interchange-contract), read by the [manual importer](../recovery/manual.py).
 - [x] Build synthetic fixtures for engineering tests. Evidence: [engine examples](../examples/simulation.json) and the [demo journal](../prototype/static/fixture.js).
-- [ ] Add Hevy API adapter once core engine is mature. Remaining: only an [offline transport](../prototype/static/imports.js) with simulated data. No live access.
-- [ ] Map Hevy exercise templates to muscle schema. Remaining: the import accepts a template lookup, but only the demo's three IDs are supplied.
+- [x] Add Hevy API adapter once core engine is mature. [Sync with a personal key or an export file](studio/README.md#hevy), tested against a stand-in server. Not yet run on a live account. Access for other people needs Hevy's approval.
+- [x] Map Hevy exercise templates to muscle schema. [Matched by title](../prototype/static/hevy-exercises.js), then by Hevy's muscle group, then by hand in the app. Independent review of the matches remains open.
 - [ ] Sync sets, reps, weights and available RPE. Remaining: simulated imports only.
 - [ ] Add optional sleep, soreness and performance feedback. Remaining: performance feedback works. There are no sleep or soreness inputs.
 - [ ] Protect credentials and personal data. Remaining: data stays local and private files are [ignored by Git](../.gitignore). Browser storage is unencrypted, and token storage is not built.

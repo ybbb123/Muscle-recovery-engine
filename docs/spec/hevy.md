@@ -1,5 +1,7 @@
 # Hevy Labs · Integration and submission contract
 
+**What is built (1 January 2027).** The local app syncs the owner's own account with their personal API key, or reads Hevy's CSV export. [Terms §1](https://developers.hevy.com/terms) exempt personal keys that only access the account that made them. [hevy.py](../../prototype/hevy.py) holds the key in `~/.config/forma/hevy.json`, outside the repository, and only reads. It never hands the key to the page. [How the app uses it](../studio/README.md#hevy). **Everything below still applies before anyone else can connect**: OAuth, Hevy Pro, review after 10 accounts, and limits on using Hevy data for models. The personal model in the app falls under those limits too, so it must be reviewed before a public release.
+
 **Optional provider path.** The [manual contract](prediction.md) stands alone. The following competition plan is conditional. The audit verified the public schema and synthetic fixtures only. No connection is needed to log or study independent manual data.
 
 Checked 19 December 2026. This is an engineering reading of the public rules. Recheck immediately before accepting terms, connecting users or submitting. No app registered, terms accepted, user records retrieved, judge slots consumed or submission made.

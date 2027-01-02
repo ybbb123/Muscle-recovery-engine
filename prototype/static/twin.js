@@ -1,5 +1,6 @@
 // Conditional first-set reference. Only completed comparable work updates it.
-import { comparable, first, kg, reconcile } from "./journal.js";
+import { DOUBT } from "./effort.js";
+import { LOGGED, comparable, firsts, kg, reconcile, worth } from "./journal.js";
 import { local, mean, median, predict } from "./personal.js";
 
 export const hour = 3600000;
@@ -12,34 +13,58 @@ export function snapshot(state, now) {
     .map((r) => [r]);
   const { visible, linked, pending } = reconcile({ ...state, sessions });
   if (pending.length) return null;
-  return visible.filter(
-    (r) => r.origin === "manual" && !linked.has(r.id) && r.at < now,
-  );
+  return visible.filter((r) => !linked.has(r.id) && r.at < now);
 }
 
+// Lifts to offer. A Hevy lift appears once, at its latest weight, if it was
+// trained in the three months before the last workout.
+const current = 90 * 24 * hour;
 export function targets(state, now) {
-  const out = [];
-  for (const row of snapshot(state, now) ?? []) {
-    const r = first(row);
-    if (!comparable(r, r)) continue;
-    const prior = out.find((t) => comparable(r, t));
-    if (prior) prior.n++;
-    else {
+  const out = [],
+    hevy = new Map();
+  const rows = snapshot(state, now) ?? [];
+  const last = Math.max(...rows.map((r) => r.at));
+  for (const row of rows)
+    for (const r of firsts(row)) {
+      if (!comparable(r, r)) continue;
       const { move, setup, basis, side, unit, load, rir } = r;
-      out.push({ move, setup, basis, side, unit, load, rir, n: 1 });
+      if (basis === LOGGED) {
+        // Rows run from newest to oldest.
+        const prior = hevy.get(setup);
+        if (prior) prior.n++;
+        else if (last - row.at <= current)
+          hevy.set(setup, {
+            move,
+            custom: setup,
+            setup,
+            basis,
+            side,
+            unit,
+            load,
+            rir: null,
+            n: 1,
+          });
+        continue;
+      }
+      const prior = out.find((t) => comparable(r, t));
+      if (prior) prior.n++;
+      else out.push({ move, setup, basis, side, unit, load, rir, n: 1 });
     }
-  }
-  return out.sort((a, b) => b.n - a.n);
+  return [...out, ...hevy.values()].sort((a, b) => b.n - a.n);
 }
 
 function history(rows, t) {
   const matches = [];
   for (const row of rows) {
-    const r = first(row);
-    if (!r || !comparable(r, { ...t, load: r.load, unit: r.unit })) continue;
+    const r = firsts(row).find(
+      (x) => x && comparable(x, { ...t, load: x.load, unit: x.unit }),
+    );
+    if (!r) continue;
     matches.push({
       load: kg(r),
       y: r.reps,
+      worth: worth(r, t),
+      rated: r.rir != null,
       at: row.at,
       saved: row.saved,
       source: [row.id, row.rev],
@@ -89,13 +114,18 @@ export function learn(state, t, _db, now = Date.now()) {
     load = kg(t);
   const exact = samples.filter((s) => same(s.load, load));
   if (exact.length < 3 && !supported(samples, load)) return null;
-  const baseline = median(
-    (exact.length >= 3 ? exact : samples).map((s) => s.y),
-  );
+  const middle = (rows) => {
+    const at = rows.filter((s) => same(s.load, load));
+    return median((at.length >= 3 ? at : rows).map((s) => s.y));
+  };
+  const baseline = middle(samples);
+  const point = (rows) => (n >= 6 ? predict(rows, load) : middle(rows));
   // Cache only within this reconstruction. Earlier as-of snapshots can have
   // different revisions, including values no longer in today's last 40.
   const prefixes = new Map();
   function before(at) {
+    // A synced workout counts from when it was done, not when it arrived.
+    if (t.basis === LOGGED) return samples.filter((s) => s.at < at);
     if (!prefixes.has(at)) {
       const prefix = snapshot(state, at - 1);
       prefixes.set(at, prefix ? history(prefix, t) : []);
@@ -159,8 +189,14 @@ export function learn(state, t, _db, now = Date.now()) {
         width: mean(intervals.map((c) => c.band[1] - c.band[0])),
       }
     : null;
-  const estimate = n >= 6 ? predict(samples, load) : baseline;
-  const radius = radiusAt(samples);
+  // Past sets move to the planned effort here only, so the checks above always
+  // score the plain rule.
+  const estimate = point(samples.map((s) => ({ ...s, y: s.worth })));
+  // A forecast moved by RPE is less certain, so its range widens.
+  const shift = estimate - point(samples);
+  const spreadNow = radiusAt(samples);
+  const radius =
+    spreadNow == null ? null : spreadNow + DOUBT * Math.abs(shift);
   const method =
     n < 6
       ? "Median"
@@ -192,6 +228,8 @@ export function learn(state, t, _db, now = Date.now()) {
     calibration,
     checks: checks.length,
     outsideRange,
+    shift,
+    rated: samples.slice(-6).filter((s) => s.rated).length,
     forecast,
     observations: samples
       .slice(-12)

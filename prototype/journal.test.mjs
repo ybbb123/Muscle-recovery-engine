@@ -184,10 +184,10 @@ test("paginated sync is atomic, uses deltas, deduplicates and refuses unstable p
           page_count: 1,
           events: [{ type: "deleted", id: "w1", deleted_at: iso(110) }],
         };
-  const a = await refresh(s, mock, mapping, 200000);
+  const { state: a } = await refresh(s, mock, mapping, 200000);
   assert.equal(reconcile(a).visible.length, 1);
   assert.deepEqual(s, empty());
-  const b = await refresh(
+  const { state: b } = await refresh(
     a,
     async (req) => {
       assert.equal(req.since, iso(140000));

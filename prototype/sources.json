@@ -460,6 +460,23 @@
     "note": "Review of 12 groups of studies. People had about one more rep left than they thought."
   },
   {
+    "id": "pmid:30747900",
+    "topic": "effort",
+    "use": "read",
+    "note": "Squats to failure. Guesses of the reps left missed by about 2 reps near failure and 5 reps far from it."
+  },
+  {
+    "id": "doi:10.1080/10833196.2025.2564026",
+    "topic": "effort",
+    "use": "read",
+    "note": "Review of 26 studies. People judge the reps left better near failure, with heavier loads and in shorter sets.",
+    "title": "Factors influencing the accuracy of the repetition in reserve scale in resistance training: a systematic review",
+    "by": "Russo et al.",
+    "year": 2025,
+    "where": "Physical Therapy Reviews",
+    "url": "https://doi.org/10.1080/10833196.2025.2564026"
+  },
+  {
     "id": "pmid:35247203",
     "topic": "effort",
     "use": "read",

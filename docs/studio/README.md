@@ -12,11 +12,23 @@
 3. Open **Exercises** and search for a movement. Use play, pause, speed and scrubbing. In supported entries switch between roles. The animated figure uses colours already present in the source video. The adjacent atlas uses the project's provisional links. The two can disagree.
 4. For personal use, choose **Demo journal → Switch to my journal**. Choose **Log first set**. Use a consistent movement name, equipment, setup description, side, weight basis and effort. RIR means the planned number of repetitions in reserve. Mark “Target effort” only if that instruction ended the set. Count-only reports still inform involvement. Use **Training log** to edit, repeat or delete.
 5. For an independent later check, use **Details → Lock a forecast** before warm-up. **Model** shows the lock. Log the planned workout within one hour on either side of its start, or mark it skipped. Only the first eligible new manual entry in the window is evaluated. Changes in setup, effort and capped attempts stay separate. Revisions preserve issued values and exclude affected scores. Deleting a source removes dependent locks. A lock beyond 72 hours saves only the matched median.
-6. Use **Settings** to back up, restore or erase the current journal. The app saves unencrypted browser-local data under the loopback origin, with a 3.9 MB journal limit. Backups contain personal data. Store privately. There is no cloud sync, cross-device recovery or production identity system. Browser clocks, backfills and editable backups make this a personal experiment. The Hevy example is simulated. Do not use it as a live importer.
+6. Use **Settings** to back up, restore or erase the current journal. The app saves unencrypted browser-local data under the loopback origin, with a 3.9 MB journal limit. Backups contain personal data. Store privately. There is no cloud sync, cross-device recovery or production identity system. Browser clocks, backfills and editable backups make this a personal experiment. The Hevy example in the demo journal is simulated. Your own journal uses the [real link](#hevy).
 
 7. While logging, choose **＋ Set** to see the expected reps for the next set. It appears after six comparable workouts and uses your [usual drop](../session/README.md) from the last set. For presses, squats and knee extensions with **Target RIR** 0, it appears from the first session, gives a range, and uses **Rest (min)**. Until you type a rest, it assumes the last one you logged. [How that works](../pooled/README.md#in-the-app).
 
 8. **Sources** lists every study, dataset and project behind the engine, with links, downloads and first-page previews where the licence allows. A graph shows which papers cite each other ([NIH iCite](https://icite.od.nih.gov/) data, PubMed papers only) and which of our results link to each source. A paper linked from any document here joins by itself, under **Just added**, the next time the local server starts. Give it a topic, a use and a note in [sources.json](../../prototype/sources.json). Datasets and projects are added there by hand. The server contacts PubMed, PubMed Central and iCite only when the list is out of date. [sources.py](../../prototype/sources.py) does the same without the server. Graph colours for light and dark are variables in [sources.css](../../prototype/static/sources.css).
+
+## Hevy
+
+Open **Training log → Connect Hevy** in your own journal.
+
+- **Account.** Needs Hevy Pro. Paste a key from [Hevy](https://developers.hevy.com/api-key). Forma then syncs when you open it, when you return to it, and every ten minutes. Edits and deletions follow. The key sits in a private file on your computer (`~/.config/forma/hevy.json`), is never shown again, and is used only to read.
+- **File.** Works with free Hevy. Export your workouts in the Hevy app and choose the file. Each import replaces the last.
+- **Exercises.** Titles are matched to Forma's library, then to Hevy's muscle group. Anything left appears under **Match your exercises**.
+- **What is used.** Every set counts towards muscle load and recovery. The first work set of each exercise feeds the rep forecast, and later sets give the expected drop. Lifts are compared only under the same Hevy title. A workout logged in both places is offered for review.
+- **RPE.** Choose **Planned effort** to say how hard the next set will be. Only then do your logged ratings move the forecast, and the range widens. [Why not every time](../effort/README.md).
+- **Training log.** Each workout appears as in Hevy: title, start, length, notes, supersets, and every set with its weight, reps, time, distance and RPE.
+- **Limits.** Photos and your profile are not read. A journal holds about 2,000 workouts. Everything synced is removed when you disconnect, and Hevy itself is never changed.
 
 ## What changed and why
 
@@ -24,7 +36,7 @@ The [browser and Node estimator](../../prototype/static/twin.js) uses the [same 
 
 ### From workout to forecast
 
-- Select manual revisions known at the forecast time. Exclude future, linked and imported records. Pending overlaps block forecasting. A training example must start with a normal first working set stopped at the declared target. Ignore simultaneous ambiguous matches.
+- Select manual revisions known at the forecast time. Exclude future and linked records. Lifts from Hevy are forecast separately, from Hevy records only. Pending overlaps block forecasting. A training example must start with a normal first working set stopped at the declared target. Ignore simultaneous ambiguous matches.
 - After three exact matches the median is available. With six comparable observations the baseline uses the last result for repeats or the median of the three closest loads among the last six for weight changes. Within a setup the estimator converts pounds to kilograms. Weights beyond the observed range receive no new prediction.
 - Recheck up to 40 later results against earlier records. Backfills cannot create forecasts before their receipt. The 80th percentile of five or more prior absolute errors gives a descriptive range. Zero-width bands are withheld. Old locks keep their estimates and version.
 - Lift history maps the availability of forecasts for primary movements. Other lifts, timing and planned work add no adjustment. The [two-log challenge](../personal/README.md) explains the exclusions and the absence of usable effort ratings.
