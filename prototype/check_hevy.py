@@ -193,7 +193,10 @@ def main():
             for mode in ("dark", "light"):
                 page.emulate_media(color_scheme=mode)
                 expect(page.locator("html")).to_have_attribute("data-theme", mode)
-                expect(page.locator("html")).not_to_have_class("repaint")
+                # Colours fade between modes, so read them once they have settled.
+                page.evaluate(
+                    "Promise.allSettled(document.getAnimations().map(a=>a.finished))"
+                )
                 page.screenshot(path=OUT / f"{screen}-{mode}.png")
                 assert not (faint := page.evaluate(FAINT)), (screen, mode, faint)
 
