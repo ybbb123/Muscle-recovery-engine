@@ -2,7 +2,10 @@
 
 # Text whose contrast with the surface behind it is below WCAG AA.
 FAINT = """()=>{
-  const parse=c=>{const n=c.match(/[\\d.]+/g).map(Number);return n.length<4?[...n,1]:n};
+  // color-mix() computes to color(srgb r g b), with channels from 0 to 1.
+  const parse=c=>{const n=c.match(/[\\d.]+(?:e-?\\d+)?/g).map(Number);
+    if(c.startsWith('color(srgb '))for(const i of [0,1,2])n[i]*=255;
+    return n.length<4?[...n,1]:n};
   const over=(a,b)=>[0,1,2].map(i=>a[i]*a[3]+b[i]*(1-a[3])).concat(1);
   const lum=c=>c.slice(0,3).map(v=>(v/=255)<=.04045?v/12.92:((v+.055)/1.055)**2.4)
     .reduce((n,v,i)=>n+v*[.2126,.7152,.0722][i],0);
