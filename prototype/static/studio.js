@@ -1093,13 +1093,15 @@ export function studio({
     models.forEach((p, i) => {
       if (p) learnMore(ts[i], p, el(accuracy, "div", null, "record"));
     });
-    return (id, side) =>
-      signal(
-        (probes.get(id) || []).filter(
-          (p) => p.t.side === "both" || p.t.side === side,
-        ),
-      );
+    return known;
   }
+  // What the map knows about one side of a muscle.
+  const known = (id, side) =>
+    signal(
+      (current.probes.get(id) || []).filter(
+        (p) => p.t.side === "both" || p.t.side === side,
+      ),
+    );
   const tip = $("tip");
   function onMap(id, side) {
     const f = current.forecasts[side][id];
@@ -1117,16 +1119,17 @@ export function studio({
     path.onpointermove = (e) => {
       if (e.pointerType === "touch" || $("sheet").open) return;
       const rect = $("stage").getBoundingClientRect(),
-        id = path.dataset.region;
+        id = path.dataset.region,
+        side = path.dataset.side === "L" ? "left" : "right";
       tip.hidden = false;
       const entries = current.range.groups[id] || [];
       tip.textContent =
         area(id) +
         " · " +
         ($("metric").value === "Recovery now"
-          ? onMap(id, path.dataset.side === "L" ? "left" : "right")
+          ? onMap(id, side)
           : $("metric").value === "Data coverage"
-            ? signal(current.probes.get(id) || [])
+            ? known(id, side)
             : setText(total(entries)));
       tip.style.left =
         Math.min(rect.width - tip.offsetWidth - 5, e.clientX - rect.left + 12) +

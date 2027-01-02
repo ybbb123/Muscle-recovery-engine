@@ -950,4 +950,4 @@ aside {
   background: var(--tone);
 }
 
-.verdict[data-role="partial"] { background: color-mix(in srgb, var(--tone) 30%, var(--paper, white)); }
+.verdict[data-role="partial"] { background: color-mix(in srgb, var(--tone) 30%, var(--card)); }
