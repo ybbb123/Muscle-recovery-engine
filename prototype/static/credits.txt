@@ -16,8 +16,8 @@ Independent anatomy review pending.
 
 Exercise catalogue and 3D studies
 Catalogue names, aliases, equipment and units selected from the pinned Tenset snapshot.
-Role hypotheses and three carry entries added locally. 298 MP4 loops unchanged. See loops.json for IDs.
-Exercise records, movement data, body.glb, posters and MP4 loops from
+Role hypotheses and three carry entries added locally.
+Exercise records, movement data, equipment shapes and body.glb from
 Tenset © 2026 Vladyslav Okuskov. Licensed under CC BY 4.0.
 https://github.com/vladokuskov/tenset/tree/1b6b6b046a91b71f819d3a78652b57800d68b792
 https://github.com/vladokuskov/tenset/blob/1b6b6b046a91b71f819d3a78652b57800d68b792/ATTRIBUTION.md
@@ -37,8 +37,13 @@ Manrope variable typeface · The Manrope Project Authors
 SIL Open Font License 1.1 · see manrope-OFL.txt
 https://github.com/google/fonts/tree/main/ofl/manrope
 
-At playback the optional role filter desaturates the other colour in the original
-Tenset animation. The interactive map uses separate provisional exercise links.
+Moving clay figure in the exercise library
+clay.bin, kit.bin, move-*.bin and move-*.webp · Scripts in prototype/artwork/exercises. Licensed under CC BY 4.0.
+The figure is the one in the muscle coverage chart, credited above to human-muscle-rig, BodyParts3D, Tenset and MakeHuman.
+Changes: fitted to the Tenset skeleton, inner thighs smoothed, simplified, and drawn live in the browser.
+Movements, skin weights, corrective shapes and equipment come from Tenset, credited above.
+Changes: resampled and compressed, new cameras, materials and lighting. Muscle colours follow this project's
+provisional roles, or Tenset's exercise records where the project has none. No endorsement implied.
 
 transfer.csv · Derived analysis of changes in knee strength (aggregates only)
 Macgregor & Hunter 2018 https://doi.org/10.1371/journal.pone.0195051.s001

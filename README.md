@@ -48,7 +48,7 @@ Open [Forma](http://127.0.0.1:8765/). Start with the synthetic journal. Switch *
 
 - Explore 23 muscle regions from the front or back. Switch between last trained, involvement and lift history.
 - Forecast your next first working set, preview planned volume and involvement, and lock a prediction before training. Compare errors against personal baselines.
-- Browse 303 exercises, 232 provisional mappings and 298 movement clips. Isolate primary and secondary colours in supported exercises.
+- Browse 303 exercises, 232 provisional mappings and 298 movements performed by a clay figure that you can turn. Isolate primary and secondary muscles in supported exercises.
 - Inspect what transferred between two independent knee-strength studies under **Model**. This experiment cannot establish the accuracy of the gym model.
 
 [Guide, scientific boundaries and reproduction](docs/studio/README.md) · [Phone](docs/studio/phone.png) · [Animation player](docs/studio/movement.png) · [Simulator](docs/studio/simulation.png) · [Asset notices](prototype/static/credits.txt)

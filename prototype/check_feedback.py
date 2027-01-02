@@ -193,7 +193,12 @@ def main():
         expect(page.locator(".tile")).to_have_count(24)
         expect(page.locator(".tile").first).to_have_attribute("data-kept", "yes")
         page.locator(".tile").first.click()
+        # The clay figure turns with the arrow keys, and one button turns it back.
+        expect(page.locator(".stage.live")).to_be_visible(timeout=30000)
+        page.locator(".stage").press("ArrowRight")
         dialog("Exercise player")
+        click("Reset the view")
+        expect(page.locator(".turnBack")).to_be_hidden()
         close.click()
         go("Model")
         press_all(page, "Model", "#model")

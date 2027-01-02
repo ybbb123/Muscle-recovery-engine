@@ -158,13 +158,13 @@ with sync_playwright() as pw:
     for name in ("Lat Pulldown", "Incline Dumbbell Press", "Barbell Romanian Deadlift"):
         page.locator("#search").fill(name)
         page.locator(".tile").first.click()
-        v = page.locator("#sheet video")
+        place = page.get_by_label("Movement position")
         expect(page.locator("#title")).to_have_text(name)
+        expect(page.locator(".stage.live")).to_be_visible(timeout=20000)
+        start = place.input_value()
         click("Play")
-        assert v.evaluate("v=>new Promise(resolve=>{v.ontimeupdate=()=>{if(v.currentTime>.15)resolve(true)};setTimeout(()=>resolve(false),2500)})")
-        assert v.evaluate("v=>v.videoWidth") == 480
+        expect(place).not_to_have_value(start, timeout=20000)
         click("Primary")
-        expect(page.locator("#sheet canvas")).to_be_visible()
         expect(page.locator(".movement [data-role=secondary].logged")).to_have_count(0)
         click("Pause")
         click("Secondary")
