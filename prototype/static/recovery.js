@@ -6,6 +6,8 @@ import { hour } from "./twin.js";
 
 export const ready = 90; // percent of normal strength
 export const knots = [0, 24, 48, 72, 168];
+// From a day after usual training, one chance fits better than one that climbs.
+export const steady = 0.9;
 export const shown = 7 * 24; // hours shown after a session
 // Muscles are protected from unfamiliar work for weeks. Four is an assumption.
 const familiar = 28 * 24 * hour;
@@ -34,13 +36,22 @@ export function above(values, line) {
   const part = (line - values[i - 1]) / (values[i] - values[i - 1]);
   return 1 - (i - 1 + part) / (values.length - 1);
 }
-export function forecast(kind, hours, tables = curves) {
+// What the studies' percentiles say alone. The research scripts score this.
+export function curve(kind, hours, tables = curves) {
   const values = spread(tables[kind], hours);
   return {
     estimate: quantile(values, 0.5),
     range: [quantile(values, 0.1), quantile(values, 0.9)],
     chance: above(values, ready),
   };
+}
+// What the app shows. Within the first day the chance climbs to the steady one.
+export function forecast(kind, hours, tables = curves) {
+  const f = curve(kind, hours, tables);
+  if (kind !== "usual") return f;
+  const start = above(tables.usual[0], ready);
+  const part = Math.min(Math.max(hours, 0) / 24, 1);
+  return { ...f, chance: start + part * (steady - start) };
 }
 
 // A muscle counts as used to training if it worked in the four weeks before.
@@ -58,7 +69,8 @@ export const level = (f) =>
       : "ready";
 
 // Every muscle worked in the last week, from the journal's visible workouts.
-// The session with the lowest chance counts. Sessions are not added together.
+// The session with the lowest chance counts, or the latest of equals. Sessions
+// are not added together.
 // side is "left" or "right", or empty for both.
 export function recovery(rows, db, now, side) {
   const began = Math.min(...rows.map((r) => r.at));
@@ -75,7 +87,13 @@ export function recovery(rows, db, now, side) {
       const earlier = mine.filter((e) => e.row.at < entry.row.at);
       const kind = familiarity(entry, earlier, began);
       const f = { ...forecast(kind, hours), kind, hours, entry };
-      if (!out[id] || f.chance < out[id].chance) out[id] = f;
+      const least = out[id];
+      if (
+        !least ||
+        f.chance < least.chance ||
+        (f.chance === least.chance && hours < least.hours)
+      )
+        out[id] = f;
     }
     if (out[id]) out[id].level = level(out[id]);
   }

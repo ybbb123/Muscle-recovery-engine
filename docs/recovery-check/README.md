@@ -56,7 +56,7 @@ Ordinary sets recovered much faster than the forecast. Biceps after lowering rep
 
 **Adding these studies to the curves is not recommended** under the planned rule. Error fell slightly for usual training, from 0.095 to 0.084. It rose slightly for unfamiliar work, from 0.237 to 0.241, and the range moved further from 80%.
 
-Two changes look worthwhile. Neither is made here:
+Two changes look worthwhile. The first has [since been made](../recovery/README.md#what-changed-after-the-plan):
 
 1. After usual training, show one fixed chance of about 90% from 24 hours on, instead of a curve that climbs from 77 to 88%. This would need a lower figure for very high volume, which the studies do not settle.
 2. After unfamiliar work, separate ordinary sets from lowering-only work. One file is too little to fit the first, so this needs more data.
