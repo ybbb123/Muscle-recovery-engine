@@ -1530,7 +1530,11 @@ $("settings").onclick = () => {
           "Replace journal",
         )
       )
-        change((s) => Object.assign(s, check), "Backup restored.");
+        change((s) => {
+          Object.assign(s, check);
+          // A backup holds no Hevy workouts, so the next sync fetches them all.
+          delete s.watermark;
+        }, "Backup restored.");
     } catch (e) {
       fail(e);
     } finally {
@@ -1561,6 +1565,7 @@ $("settings").onclick = () => {
             end_time: new Date(r.at + 1000).toISOString(),
             exercises: r.items.map((i, index) => ({
               index,
+              title: label(i),
               exercise_template_id: i.move,
               sets: Array.from({ length: work(i) }, (_, index) => ({
                 index,
@@ -1568,7 +1573,7 @@ $("settings").onclick = () => {
               })),
             })),
           },
-          { 401: 401, 501: 501, 303: 303 },
+          (x) => ({ move: x.exercise_template_id }),
         );
       }, "Simulated import added."),
     );

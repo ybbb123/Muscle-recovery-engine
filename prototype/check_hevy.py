@@ -338,6 +338,20 @@ def main():
         assert Hevy.asked[-1][1]["since"]
         click("Close")
 
+        # A backup leaves Hevy workouts out, so they must return after a restore.
+        kept = {i for i, r in feed()["feed"].items() if not r["deleted"]}
+        click("Settings")
+        with page.expect_download() as download:
+            click("Export journal")
+        page.get_by_label("Backup file").set_input_files(download.value.path())
+        click("Replace journal")
+        expect(page.locator("#saved")).to_contain_text("Backup restored.")
+        assert feed()["feed"] == {}
+        page.get_by_role("link", name="Training log", exact=True).first.click()
+        click("Sync now")
+        expect(page.locator("#saved")).to_contain_text("23 workouts added")
+        assert {i for i, r in feed()["feed"].items() if not r["deleted"]} == kept
+
         # Revoked, then disconnected.
         page.get_by_role("link", name="Training log", exact=True).first.click()
         Hevy.workouts, real = [], Hevy.workouts

@@ -266,6 +266,9 @@ with sync_playwright() as pw:
     expect(page.locator("#history")).to_contain_text("model error")
     click("Settings")
     click("Simulate delayed import")
+    expect(page.locator("body")).not_to_contain_text("Unmapped exercise")
+    assert page.evaluate("""JSON.parse(localStorage['forma.journal.v1.sample'])
+        .feed['hevy:demo'].items.map(i => i.move)""") == [401, 404, 501]
     click("Same · keep manual")
     page.reload()
     # The delayed import was a leg session. It cannot invalidate a bench baseline.
@@ -410,6 +413,28 @@ with sync_playwright() as pw:
     page.screenshot(path=OUT / "next-failure.png")
     click("Close")
     click("Discard changes")
+    # A lift logged on one side only informs that side of the map and its label.
+    page.evaluate("""async () => {
+      const { empty, save } = await import("/journal.js");
+      const s = empty();
+      for (const day of [9, 6, 3]) {
+        const at = Date.now() - day * 86400000;
+        save(s, { id: "left-" + day, origin: "manual", at, items: [{
+          move: 101, side: "left", unit: "kg", basis: "total", setup: "One side",
+          sets: [{ kind: "normal", load: 20, reps: 8, rir: 2, reason: "target" }],
+        }] }, at);
+      }
+      localStorage["forma.journal.v1.mine"] = JSON.stringify(s);
+    }""")
+    page.reload()
+    go("Overview")
+    page.set_viewport_size({"width": 1280, "height": 860})
+    page.locator("#metric").select_option(label="Data coverage")
+    for side, role, text in (("L", "uncertain", "Early"), ("R", "missing", "No baseline")):
+        chest = page.locator(f'#atlas [data-region="pectoralis_major"][data-side="{side}"]')
+        expect(chest).to_have_attribute("data-role", role)
+        chest.hover()
+        expect(page.locator("#tip")).to_have_text("Chest · " + text)
     assert not errors, errors
     print("journal passed")
     browser.close()
