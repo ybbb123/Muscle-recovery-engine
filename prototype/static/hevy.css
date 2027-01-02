@@ -1,0 +1,157 @@
+/* The Hevy strip above the training log, and its panel. */
+#hevy {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+#hevy[hidden] {
+  display: none;
+}
+#hevy b {
+  font-size: 16px;
+}
+#hevy p {
+  margin: 2px 0 0;
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+#hevy[data-state="trouble"] p {
+  color: var(--hot);
+}
+#hevy .stack,
+.matchLine .stack {
+  display: flex;
+  flex: none;
+  margin: 0;
+}
+#content .hevyCard {
+  padding: 0 0 18px;
+  border: solid var(--edge);
+  border-width: 0 0 1px;
+  border-radius: 0;
+  margin: 0 0 18px;
+}
+#content .hevyCard:last-child {
+  border: 0;
+  margin: 0;
+  padding: 0;
+}
+#content .hevyCard h3 {
+  margin: 0 0 4px;
+}
+.hevyCard > p {
+  margin: 4px 0 0;
+  line-height: 1.5;
+}
+.hevyCard > a {
+  display: inline-block;
+  margin-top: 8px;
+  font-weight: 650;
+}
+.hevyCard > label {
+  margin-bottom: 0;
+}
+.keyForm {
+  display: flex;
+  align-items: flex-end;
+  gap: 10px;
+  margin-top: 12px;
+}
+.keyForm label {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+}
+.hevyCard .keyError {
+  color: var(--hot);
+}
+.keyError:empty {
+  display: none;
+}
+.matchLine {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 10px 0;
+  border-top: 1px solid var(--edge);
+}
+.hevyCard > p + .matchLine {
+  margin-top: 12px;
+}
+.matchLine p {
+  margin: 0;
+}
+#forecast .later {
+  margin: 10px 0 0;
+}
+#forecast .effort + p {
+  margin: 4px 0 0;
+}
+@media (max-width: 520px) {
+  #hevy {
+    flex-wrap: wrap;
+  }
+}
+
+/* A synced workout in the training log. */
+#log .said {
+  font-weight: 500;
+  padding-left: 10px;
+  border-left: 2px solid var(--edge);
+  white-space: pre-line;
+}
+#log .record > div:first-child {
+  flex: 1;
+  min-width: 0;
+}
+#log .synced {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
+  gap: 22px 32px;
+  margin-top: 12px;
+}
+#log .lift {
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+  margin: 0;
+}
+#log .lift b {
+  display: inline;
+  margin: 0;
+  font-weight: 700;
+}
+.pair {
+  margin-left: 8px;
+  color: var(--hot);
+  font-size: 12px;
+  font-weight: 650;
+}
+.setList {
+  padding: 0;
+  margin: 6px 0 0;
+  list-style: none;
+  font-size: 13px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+.setList li {
+  display: grid;
+  grid-template-columns: 66px 1fr auto;
+  gap: 10px;
+  padding: 6px 0;
+  border-bottom: 1px solid var(--edge);
+}
+.setList li:last-child {
+  border: 0;
+}
+.setList span:first-child,
+.setList span:last-child,
+.setList [data-kind="warmup"] {
+  color: var(--muted);
+}

@@ -2,7 +2,7 @@
 // Usage: node experiments/recovery.mjs docs/recovery artifacts/local/pooled
 import { readFileSync, writeFileSync } from "node:fs";
 import { mean } from "../prototype/static/personal.js";
-import { forecast, knots, ready } from "../prototype/static/recovery.js";
+import { curve, forecast, knots, ready } from "../prototype/static/recovery.js";
 import { files, gap, group, table } from "./pooled.mjs";
 import { csv } from "./rest.mjs";
 
@@ -79,7 +79,7 @@ export function leaveOut(people, groups, weigh) {
     const later = train.filter((r) => r.hours && r.hours <= 72);
     const anyone = share(later), alike = share(later.filter((r) => r.kind === test[0].kind));
     for (const r of test.filter((r) => r.hours)) {
-      const f = forecast(r.kind, r.hours, tables), u = forecast("unknown", r.hours, tables);
+      const f = curve(r.kind, r.hours, tables), u = curve("unknown", r.hours, tables);
       const was = +(r.actual >= ready);
       const inside = (x) => +(r.actual >= x.range[0] && r.actual <= x.range[1]);
       out.push({ ...r, was, chance: f.chance, curve: (f.chance - was) ** 2, same: (anyone - was) ** 2,
@@ -155,7 +155,7 @@ if (process.argv[1] === import.meta.filename) {
   save("groups", [...group(groups, (r) => r.study)].flatMap(([study, g]) => {
     const t = build(people, groups.filter((r) => r.study !== study), "person");
     return [...group(g, (r) => `${r.people} ${r.hours}`).values()].map((m) => {
-      const f = forecast(m[0].kind, m[0].hours, t), y = mean(m.map((r) => r.percent));
+      const f = curve(m[0].kind, m[0].hours, t), y = mean(m.map((r) => r.percent));
       return { study, people: m[0].people, sex: m[0].sex ?? "mixed", kind: m[0].kind, hours: m[0].hours, average: y, low: f.range[0], high: f.range[1], inside: +(y >= f.range[0] && y <= f.range[1]) };
     });
   }));

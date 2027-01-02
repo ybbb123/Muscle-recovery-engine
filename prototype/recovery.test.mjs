@@ -6,12 +6,14 @@ import { percentiles, strengthGroups } from "../experiments/recovery.mjs";
 import curves from "./static/recovery-curves.js";
 import {
   above,
+  curve,
   forecast,
   knots,
   level,
   quantile,
   recovery,
   spread,
+  steady,
   wait,
 } from "./static/recovery.js";
 import { hour } from "./static/twin.js";
@@ -116,6 +118,23 @@ test("The least ready session decides", () => {
   const out = recovery([row(30), row(60), row(60 + weeks(6))], db, now).chest;
   assert.equal(out.hours, 60);
   assert.equal(out.kind, "unfamiliar");
+});
+
+test("The chance is steady from a day after usual training", () => {
+  for (const h of [24, 48, 72, 168])
+    assert.equal(forecast("usual", h).chance, steady);
+  assert.equal(forecast("usual", 0).chance, curve("usual", 0).chance);
+  assert.ok(forecast("usual", 12).chance < steady);
+  // Strength, its range and the other kinds still follow the studies.
+  assert.deepEqual(forecast("usual", 48).range, curve("usual", 48).range);
+  for (const kind of ["unfamiliar", "unknown"])
+    assert.deepEqual(forecast(kind, 48), curve(kind, 48));
+});
+
+test("The latest of two equally ready sessions is shown", () => {
+  const rows = [row(30), row(100), row(100 + weeks(1))];
+  for (const r of [rows, [...rows].reverse()])
+    assert.equal(recovery(r, db, now).chest.hours, 30);
 });
 
 test("Nothing is called ready within a day", () => {

@@ -4,6 +4,9 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <title>Forma · Muscle Recovery Engine</title>
+    <meta name="theme-color" content="#ffffff" />
+    <!-- Blocks on purpose, so the page never flashes the wrong mode. -->
+    <script src="/theme.js"></script>
     <link rel="icon" href="/mark.svg" />
     <link
       rel="preload"
@@ -12,10 +15,12 @@
       type="font/ttf"
       crossorigin
     />
+    <link rel="stylesheet" href="/theme.css" />
     <link rel="stylesheet" href="/gym.css" />
     <link rel="stylesheet" href="/studio.css" />
     <link rel="stylesheet" href="/sources.css" />
     <link rel="stylesheet" href="/controls.css" />
+    <link rel="stylesheet" href="/hevy.css" />
     <link rel="stylesheet" href="/feedback.css" />
   </head>
   <body>
@@ -32,6 +37,7 @@
           <a href="#sources" data-icon="paper">Sources</a>
         </nav>
         <div class="account">
+          <button id="theme" class="plain iconOnly"></button>
           <button
             id="settings"
             aria-label="Settings"
@@ -168,7 +174,10 @@
           <button id="scenario">Compare involvement</button>
         </section>
       </div>
-      <div id="journal" class="page" hidden><section id="log"></section></div>
+      <div id="journal" class="page" hidden>
+        <section id="hevy" aria-label="Hevy" hidden></section>
+        <section id="log"></section>
+      </div>
       <div id="exercises" class="page" hidden>
         <section class="library">
           <div class="filters">
@@ -270,9 +279,10 @@
           </p>
           <p>
             These are odds for people in studies, not a measurement of your
-            muscle. After usual training most people are close to normal within
-            a day, so the exact hour adds little and the chance errs low. One
-            small study found women recovered much more slowly. Forma cannot see
+            muscle. A day after usual training 90% of people were ready, and the
+            exact hour added little, so Forma shows 90% from then on. That is
+            too high after very hard sessions, such as ten sets of ten. Studies
+            found no clear difference between women and men. Forma cannot see
             soreness, sleep, illness or injury.
           </p>
         </section>
@@ -323,6 +333,39 @@
             ><select id="sourceUse" aria-label="Filter by use">
               <option value="">Any use</option></select
             ><span id="sourceCount" role="status"></span>
+          </div>
+          <div id="sourceGraph" aria-label="Graph of all sources" role="group">
+            <div class="graphStage">
+              <canvas
+                aria-label="Each dot is a source. Lines show which papers cite each other and which sources our results link to. Use the links button on a source in the list below to read its connections."
+                role="img"
+              ></canvas>
+              <div class="graphTools">
+                <button
+                  data-icon="plus"
+                  data-graph="in"
+                  aria-label="Zoom in"
+                ></button>
+                <button
+                  data-icon="minus"
+                  data-graph="out"
+                  aria-label="Zoom out"
+                ></button>
+                <button
+                  data-icon="reset"
+                  data-graph="reset"
+                  aria-label="Reset the graph"
+                ></button>
+                <button
+                  data-icon="expand"
+                  data-graph="full"
+                  aria-label="Full screen"
+                  aria-pressed="false"
+                ></button>
+              </div>
+              <div class="graphKey"></div>
+            </div>
+            <div class="graphInfo"></div>
           </div>
           <div id="sourceList"></div>
         </section>

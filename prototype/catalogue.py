@@ -1,4 +1,4 @@
-"""Rebuild the local name index and available example loops from the pinned source.
+"""Rebuild the local name index from the pinned source.
 Only name metadata is reused. Our partial, qualitative movement hypotheses live below.
 """
 
@@ -139,7 +139,6 @@ def build(path):
     if hashlib.sha256(path.read_bytes()).hexdigest() != PIN:
         raise ValueError("Wrong archive")
     records = []
-    clips = set()
     with tarfile.open(path) as source:
         for file in source:
             if not file.isfile():
@@ -162,13 +161,6 @@ def build(path):
                 }
                 entry.update(links.get(i, {}))
                 records.append(entry)
-            if "/public/media/loops/" in file.name and file.name.endswith(".mp4"):
-                code = Path(file.name).name.split("-")[0]
-                if code.isdecimal():
-                    clips.add(int(code))
-                    (OUT / f"demo-{code}.mp4").write_bytes(
-                        source.extractfile(file).read()
-                    )
     assert len({r["id"] for r in records}) == len(records) == 300
     for i, name in enumerate(["Farmer carry", "Suitcase carry", "Overhead carry"], 1):
         records.append(
@@ -182,8 +174,6 @@ def build(path):
                 "laterality": "unknown",
             }
         )
-    assert len(clips) == 298 and clips <= {r["id"] for r in records}
-    (OUT / "loops.json").write_text(json.dumps(sorted(clips)) + "\n")
     (OUT / "catalogue.json").write_text(
         json.dumps(records, ensure_ascii=False, indent=2) + "\n"
     )

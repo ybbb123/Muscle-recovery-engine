@@ -48,7 +48,7 @@ Open [Forma](http://127.0.0.1:8765/). Start with the synthetic journal. Switch *
 
 - Explore 23 muscle regions from the front or back. Switch between last trained, involvement and lift history.
 - Forecast your next first working set, preview planned volume and involvement, and lock a prediction before training. Compare errors against personal baselines.
-- Browse 303 exercises, 232 provisional mappings and 298 movement clips. Isolate primary and secondary colours in supported exercises.
+- Browse 303 exercises, 232 provisional mappings and 298 movements performed by a clay figure that you can turn. Isolate primary and secondary muscles in supported exercises.
 - Inspect what transferred between two independent knee-strength studies under **Model**. This experiment cannot establish the accuracy of the gym model.
 
 [Guide, scientific boundaries and reproduction](docs/studio/README.md) · [Phone](docs/studio/phone.png) · [Animation player](docs/studio/movement.png) · [Simulator](docs/studio/simulation.png) · [Asset notices](prototype/static/credits.txt)
@@ -102,11 +102,11 @@ The first example returns a historical baseline of eight reps. The second uses s
 
 ## Current status
 
-Forma is a local research build. Its everyday endpoint is a comparable first working set at a planned load and stopping rule. Manual history is sufficient. Hevy is optional and excluded from training and evaluation. Standardised tests remain a separate path.
+Forma is a local research build. Its everyday endpoint is a comparable first working set at a planned load and stopping rule. Manual history is sufficient. You can also [sync your own Hevy account](docs/studio/README.md#hevy) or import its export file. Synced workouts feed your own forecasts on your computer and are never used to fit or evaluate the shared model. Standardised tests remain a separate path.
 
 Earlier benchmarks cover 53 people across three recovery studies and a separate 26-person study of repeated sets. The fit20 analysis adds routine supervised machine training. General gym accuracy remains unverified. Report exercise involvement separately from measured performance. Individual muscle recovery percentages remain unsupported.
 
-Prospective validation, production deployment and live integrations remain open. Prior research and proposed equations are starting points to independently verify, not fixed specifications.
+Prospective validation, production deployment and integrations for other people remain open. Prior research and proposed equations are starting points to independently verify, not fixed specifications.
 
 ## Development
 

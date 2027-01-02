@@ -44,7 +44,7 @@
   height: 122px;
   padding: 0;
   overflow: hidden;
-  color: #8a8f97;
+  color: var(--dim);
   background: var(--faint);
   border: 1px solid var(--edge);
   border-radius: 7px;
@@ -72,17 +72,17 @@ button.sourceThumb:hover {
   padding: 2px 8px;
   border-radius: 6px;
   background: var(--faint);
-  color: #52565c;
+  color: var(--soft);
   font-size: 11.5px;
   font-weight: 680;
 }
 .sourceTags [data-use="fit"] {
-  background: #fce5da;
-  color: #97310f;
+  background: var(--warm);
+  color: var(--onwarm);
 }
 .sourceTags [data-use="test"] {
-  background: #dff0ee;
-  color: #1f6159;
+  background: var(--goodfaint);
+  color: var(--ongood);
 }
 .sourceAlert {
   display: inline-block;
@@ -135,5 +135,219 @@ button.sourceThumb:hover {
   .sourceThumb {
     width: 62px;
     height: 82px;
+  }
+}
+.sourceLinks .plain {
+  padding: 0;
+  background: none;
+}
+
+/* The graph. Swap its colours here: the picture, panel and buttons all follow.
+   --graph-halo sets how much the points glow, from 0 to 1, and
+   --graph-strength how firm the lines are. */
+#sourceGraph {
+  --graph-back: #fff8f6;
+  --graph-text: #2b1740;
+  --graph-quiet: #665673;
+  --graph-ring: #2b1740;
+  --graph-line: #b19db8;
+  --graph-lit: #e8345f;
+  --graph-halo: 0.55;
+  --graph-strength: 1.85;
+  --dot-fit: #e8345f;
+  --dot-test: #7d4fd0;
+  --dot-read: #b39ce4;
+  --dot-out: #ddd5e2;
+  --dot-own: #2b1740;
+}
+:root[data-theme="dark"] #sourceGraph {
+  --graph-back: #1b1128;
+  --graph-text: #fbf1ff;
+  --graph-quiet: #bcb2c3;
+  --graph-ring: #fbf1ff;
+  --graph-line: #a890c0;
+  --graph-lit: #ff4f78;
+  --graph-halo: 1;
+  --graph-strength: 1.2;
+  --dot-fit: #ff4f78;
+  --dot-test: #a683f7;
+  --dot-read: #6b50a6;
+  --dot-out: #43385a;
+  --dot-own: #fbf1ff;
+}
+#sourceGraph {
+  --graph-panel: color-mix(in srgb, var(--graph-back), var(--graph-text) 3%);
+  --graph-control: color-mix(in srgb, var(--graph-back), var(--graph-text) 6%);
+  --graph-edge: color-mix(in srgb, var(--graph-back), var(--graph-text) 13%);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 310px;
+  height: 640px;
+  overflow: hidden;
+  color: var(--graph-text);
+  background:
+    radial-gradient(
+      circle at 36% 46%,
+      color-mix(in srgb, var(--graph-back), var(--dot-read) 11%),
+      transparent 62%
+    ),
+    var(--graph-back);
+  border: 1px solid var(--graph-edge);
+  border-radius: 16px;
+}
+#sourceGraph.full {
+  position: fixed;
+  inset: 0;
+  z-index: 5;
+  height: 100dvh;
+  border: 0;
+  border-radius: 0;
+}
+.graphStage {
+  position: relative;
+  min-width: 0;
+  min-height: 0;
+}
+.graphStage canvas {
+  display: block;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  cursor: grab;
+  /* One finger still scrolls the page past the graph. Two fingers zoom. */
+  touch-action: pan-y;
+}
+.full canvas {
+  touch-action: none;
+}
+.graphTools {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  display: grid;
+  gap: 6px;
+}
+#sourceGraph button:not(.sourceLink) {
+  color: var(--graph-text);
+  background: var(--graph-control);
+  border-color: var(--graph-edge);
+}
+.graphTools button {
+  width: 38px;
+  min-height: 38px;
+  padding: 0;
+}
+#sourceGraph button:not(.sourceLink):hover {
+  background: color-mix(in srgb, var(--graph-control), var(--graph-text) 9%);
+  border-color: color-mix(in srgb, var(--graph-edge), var(--graph-text) 22%);
+}
+#sourceGraph button:not(.sourceLink):active {
+  background: color-mix(in srgb, var(--graph-control), var(--graph-text) 18%);
+}
+.graphKey {
+  position: absolute;
+  left: 10px;
+  bottom: 10px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+  padding: 5px 9px;
+  color: var(--graph-quiet);
+  background: color-mix(in srgb, var(--graph-back) 82%, transparent);
+  border-radius: 10px;
+  font-size: 12px;
+  pointer-events: none;
+}
+#sourceGraph [data-use]::before {
+  content: "";
+  display: inline-block;
+  flex-shrink: 0;
+  width: 9px;
+  height: 9px;
+  margin-right: 6px;
+  border-radius: 50%;
+  background: var(--dot);
+}
+#sourceGraph [data-use="fit"] {
+  --dot: var(--dot-fit);
+}
+#sourceGraph [data-use="test"] {
+  --dot: var(--dot-test);
+}
+#sourceGraph [data-use="read"] {
+  --dot: var(--dot-read);
+}
+#sourceGraph [data-use="out"] {
+  --dot: var(--dot-out);
+}
+#sourceGraph [data-use="own"] {
+  --dot: var(--dot-own);
+}
+.graphInfo {
+  padding: 20px;
+  overflow: auto;
+  overflow-wrap: anywhere;
+  background: var(--graph-panel);
+  border-left: 1px solid var(--graph-edge);
+  scrollbar-width: thin;
+  scrollbar-color: var(--graph-edge) transparent;
+}
+.graphInfo h3 {
+  margin: 0 0 4px;
+  font-size: 16px;
+  line-height: 1.35;
+}
+.graphInfo h4 {
+  margin: 16px 0 7px;
+  color: var(--graph-quiet);
+  font-size: 12px;
+}
+.graphInfo p,
+.graphInfo .sourceBy {
+  color: var(--graph-quiet);
+}
+.graphInfo .sourceLink,
+.graphInfo .sourceLink:hover {
+  color: color-mix(in srgb, var(--graph-lit), var(--graph-text) 25%);
+}
+.graphInfo .sourceLink:active {
+  color: var(--graph-text);
+}
+.graphNear {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.graphNear button {
+  gap: 0;
+  min-height: 30px;
+  padding: 4px 10px;
+  font-size: 12px;
+  text-align: left;
+}
+.graphInfo > button {
+  margin-top: 8px;
+}
+@media (max-width: 1000px) {
+  #sourceGraph {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: 460px auto;
+    height: auto;
+  }
+  #sourceGraph.full {
+    grid-template-rows: minmax(0, 1fr) auto;
+  }
+  .graphInfo {
+    max-height: 300px;
+    padding: 16px;
+    border-left: 0;
+    border-top: 1px solid var(--graph-edge);
+  }
+  .full .graphInfo {
+    max-height: 38dvh;
+  }
+  /* A row leaves the points free on a narrow picture. */
+  .graphTools {
+    grid-auto-flow: column;
   }
 }

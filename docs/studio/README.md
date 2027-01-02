@@ -9,14 +9,28 @@
 1. **Recovery now** lists the least ready muscles first. Each row shows the likely strength as a share of normal, its range and the chance of being ready. Choose a muscle on the list or the map for the reasons behind it.
 1. The demo has 72 scripted workouts across three targets. In **Performance forecast**, choose a lift and inspect recent results with the pointer or arrow keys. The final point is the next estimate. The horizontal axis counts visits.
 2. Use **Simulate workout** to preview the proposed volume and muscle involvement. You can set the interval before a later test. No rep difference is attributed to the plan. Nothing is saved.
-3. Open **Exercises** and search for a movement. Use play, pause, speed and scrubbing. In supported entries switch between roles. The animated figure uses colours already present in the source video. The adjacent atlas uses the project's provisional links. The two can disagree.
+3. Open **Exercises** and point at a tile to see the movement, or open it. Use play, pause, speed and scrubbing, and drag the clay figure to turn it. In supported entries switch between roles. The moving figure and the adjacent map both use the project's provisional roles. For entries without roles, the moving figure uses the muscle groups in Tenset's exercise record.
 4. For personal use, choose **Demo journal → Switch to my journal**. Choose **Log first set**. Use a consistent movement name, equipment, setup description, side, weight basis and effort. RIR means the planned number of repetitions in reserve. Mark “Target effort” only if that instruction ended the set. Count-only reports still inform involvement. Use **Training log** to edit, repeat or delete.
 5. For an independent later check, use **Details → Lock a forecast** before warm-up. **Model** shows the lock. Log the planned workout within one hour on either side of its start, or mark it skipped. Only the first eligible new manual entry in the window is evaluated. Changes in setup, effort and capped attempts stay separate. Revisions preserve issued values and exclude affected scores. Deleting a source removes dependent locks. A lock beyond 72 hours saves only the matched median.
-6. Use **Settings** to back up, restore or erase the current journal. The app saves unencrypted browser-local data under the loopback origin, with a 3.9 MB journal limit. Backups contain personal data. Store privately. There is no cloud sync, cross-device recovery or production identity system. Browser clocks, backfills and editable backups make this a personal experiment. The Hevy example is simulated. Do not use it as a live importer.
+6. Use **Settings** to back up, restore or erase the current journal. The app saves unencrypted browser-local data under the loopback origin, with a 3.9 MB journal limit. Backups contain personal data. Store privately. There is no cloud sync, cross-device recovery or production identity system. Browser clocks, backfills and editable backups make this a personal experiment. The Hevy example in the demo journal is simulated. Your own journal uses the [real link](#hevy).
 
 7. While logging, choose **＋ Set** to see the expected reps for the next set. It appears after six comparable workouts and uses your [usual drop](../session/README.md) from the last set. For presses, squats and knee extensions with **Target RIR** 0, it appears from the first session, gives a range, and uses **Rest (min)**. Until you type a rest, it assumes the last one you logged. [How that works](../pooled/README.md#in-the-app).
 
-8. **Sources** lists every study, dataset and project behind the engine, with links, downloads and first-page previews where the licence allows. To add one, edit [sources.json](../../prototype/sources.json) and run [sources.py](../../prototype/sources.py).
+8. **Sources** lists every study, dataset and project behind the engine, with links, downloads and first-page previews where the licence allows. A graph shows which papers cite each other ([NIH iCite](https://icite.od.nih.gov/) data, PubMed papers only) and which of our results link to each source. A paper linked from any document here joins by itself, under **Just added**, the next time the local server starts. Give it a topic, a use and a note in [sources.json](../../prototype/sources.json). Datasets and projects are added there by hand. The server contacts PubMed, PubMed Central and iCite only when the list is out of date. [sources.py](../../prototype/sources.py) does the same without the server. Graph colours for light and dark are variables in [sources.css](../../prototype/static/sources.css).
+
+9. The sun or moon button at the top switches between light and dark mode. Until you choose, Forma follows your device. **Settings → Appearance** has all three choices. Every colour that differs between modes is in [theme.css](../../prototype/static/theme.css), so new screens should use its names instead of fixed colours.
+
+## Hevy
+
+Open **Training log → Connect Hevy** in your own journal.
+
+- **Account.** Needs Hevy Pro. Paste a key from [Hevy](https://developers.hevy.com/api-key). Forma then syncs when you open it, when you return to it, and every ten minutes. Edits and deletions follow. The key sits in a private file on your computer (`~/.config/forma/hevy.json`), is never shown again, and is used only to read.
+- **File.** Works with free Hevy. Export your workouts in the Hevy app and choose the file. Each import replaces the last.
+- **Exercises.** Titles are matched to Forma's library, then to Hevy's muscle group. Anything left appears under **Match your exercises**.
+- **What is used.** Every set counts towards muscle load and recovery. The first work set of each exercise feeds the rep forecast, and later sets give the expected drop. Lifts are compared only under the same Hevy title. A workout logged in both places is offered for review.
+- **RPE.** Choose **Planned effort** to say how hard the next set will be. Only then do your logged ratings move the forecast, and the range widens. [Why not every time](../effort/README.md).
+- **Training log.** Each workout appears as in Hevy: title, start, length, notes, supersets, and every set with its weight, reps, time, distance and RPE.
+- **Limits.** Photos and your profile are not read. A journal holds about 2,000 workouts. Everything synced is removed when you disconnect, and Hevy itself is never changed.
 
 ## What changed and why
 
@@ -24,7 +38,7 @@ The [browser and Node estimator](../../prototype/static/twin.js) uses the [same 
 
 ### From workout to forecast
 
-- Select manual revisions known at the forecast time. Exclude future, linked and imported records. Pending overlaps block forecasting. A training example must start with a normal first working set stopped at the declared target. Ignore simultaneous ambiguous matches.
+- Select manual revisions known at the forecast time. Exclude future and linked records. Lifts from Hevy are forecast separately, from Hevy records only. Pending overlaps block forecasting. A training example must start with a normal first working set stopped at the declared target. Ignore simultaneous ambiguous matches.
 - After three exact matches the median is available. With six comparable observations the baseline uses the last result for repeats or the median of the three closest loads among the last six for weight changes. Within a setup the estimator converts pounds to kilograms. Weights beyond the observed range receive no new prediction.
 - Recheck up to 40 later results against earlier records. Backfills cannot create forecasts before their receipt. The 80th percentile of five or more prior absolute errors gives a descriptive range. Zero-width bands are withheld. Old locks keep their estimates and version.
 - Lift history maps the availability of forecasts for primary movements. Other lifts, timing and planned work add no adjustment. The [two-log challenge](../personal/README.md) explains the exclusions and the absence of usable effort ratings.
@@ -61,6 +75,7 @@ python experiments/transfer.py artifacts/local/replication > artifacts/local/tra
 cmp prototype/static/transfer.csv artifacts/local/transfer.csv
 python prototype/check_journal.py
 python prototype/check_feedback.py
+python prototype/check_theme.py
 python prototype/check_media.py
 ```
 
@@ -68,7 +83,7 @@ The [existing repeated-session analysis](../pilot/README.md) also reproduced byt
 
 ## Visual provenance and checks
 
-[Credit notices](../../prototype/static/credits.txt) · [Tenset pinned attribution](https://github.com/vladokuskov/tenset/blob/1b6b6b046a91b71f819d3a78652b57800d68b792/ATTRIBUTION.md) · [Rebuild script](../../prototype/catalogue.py). The archive hash is verified before copying descriptive metadata and 298 unchanged CC BY 4.0 MP4 files. No Tenset runtime code was added. Browser role isolation desaturates one colour using a hue heuristic. Compression and overlaps can cause misclassification. The atlas paths and labels are separate. Unsupported video APIs fall back to native playback and the atlas. Anatomy, role accuracy and exercise technique require independent review.
+[Credit notices](../../prototype/static/credits.txt) · [Tenset pinned attribution](https://github.com/vladokuskov/tenset/blob/1b6b6b046a91b71f819d3a78652b57800d68b792/ATTRIBUTION.md) · [Rebuild script](../../prototype/catalogue.py). The archive hash is verified before copying descriptive metadata. The 298 movements are converted from Tenset's CC BY 4.0 motion data and drawn live with WebGL 2 on the project's clay figure. [The steps are here](../../prototype/artwork/exercises/README.md). No Tenset runtime code was added. The muscle areas on the moving figure and the atlas contours are made separately. Browsers without WebGL 2 show a still picture. Anatomy, role accuracy and exercise technique require independent review.
 
 Manrope is self-hosted with [SIL OFL 1.1](../../prototype/static/manrope-OFL.txt), [upstream variable TTF](https://github.com/google/fonts/tree/main/ofl/manrope), SHA-256 3ae11c49db0455a3cc33e37d380f20fdb8c7f8b41dc07625c177e3d87a9d6ae6. This does not select a project licence.
 

@@ -1,8 +1,10 @@
 import { icon } from "./icons.js";
 import { anatomy } from "./atlas.js";
 import { learn, targets, hour, signal } from "./twin.js";
-import { project } from "./journal.js";
+import { LOGGED, project } from "./journal.js";
+import { ahead } from "./session.js";
 import { enter, still } from "./feedback.js";
+import { tile } from "./motion.js";
 import { ready, recovery, wait } from "./recovery.js";
 
 const $ = (id) => document.getElementById(id);
@@ -67,12 +69,12 @@ function chart(parent, p, next, show) {
   const line = history.map((h, i) => x(i) + "," + y(h.y)).join(" ");
   draw("polygon", {
     points: line + " " + x(n - 1) + ",115 " + x(0) + ",115",
-    fill: "#fff1e9",
+    fill: "var(--peach)",
   });
   draw("polyline", {
     points: line,
     fill: "none",
-    stroke: "#ef4d22",
+    stroke: "var(--trace)",
     "stroke-width": 2.4,
     "stroke-linejoin": "round",
   });
@@ -81,8 +83,8 @@ function chart(parent, p, next, show) {
       cx: x(i),
       cy: y(points[i]),
       r: 3.5,
-      stroke: "#ef4d22",
-      fill: "white",
+      stroke: "var(--trace)",
+      fill: "var(--card)",
       "stroke-width": 1.8,
     });
   if (next.band)
@@ -99,11 +101,11 @@ function chart(parent, p, next, show) {
     y1: y(points[n - 1]),
     x2: x(n),
     y2: y(points[n]),
-    stroke: "#697079",
+    stroke: "var(--next)",
     "stroke-dasharray": "4 3",
     "stroke-width": 1.7,
   });
-  draw("circle", { cx: x(n), cy: y(points[n]), r: 4, fill: "#24272c" });
+  draw("circle", { cx: x(n), cy: y(points[n]), r: 4, fill: "var(--ink)" });
   const date = (i) =>
     new Date(history[i].at).toLocaleDateString("en-US", {
       month: "short",
@@ -119,8 +121,8 @@ function chart(parent, p, next, show) {
   const marker = draw("circle", {
     class: "marker",
     r: 6,
-    fill: "#ef4d22",
-    stroke: "white",
+    fill: "var(--trace)",
+    stroke: "var(--card)",
     "stroke-width": 2,
   });
   let selected = n;
@@ -186,20 +188,6 @@ export function studio({
   plan,
 }) {
   const list = [...db.values()];
-  const previews = new IntersectionObserver(
-    (entries) => {
-      for (const { target: v, isIntersecting } of entries) {
-        if (isIntersecting) {
-          if (!v.hasAttribute("src")) v.src = v.dataset.clip;
-        } else if (v.hasAttribute("src")) {
-          v.pause();
-          v.removeAttribute("src");
-          v.load();
-        }
-      }
-    },
-    { rootMargin: "400px" },
-  );
   let selected = 0,
     limit = 12,
     page = "",
@@ -212,13 +200,28 @@ export function studio({
     model: "Model & evidence",
     sources: "Research sources",
   };
-  const name = (t) => db.get(t.move).name;
+  const fromHevy = (t) => t.basis === LOGGED;
+  const name = (t) =>
+    fromHevy(t) ? t.setup : (db.get(t.move)?.name ?? t.custom);
   const desc = (t) =>
-    t.load + " " + t.unit + " " + t.basis + " · " + t.rir + " RIR";
+    fromHevy(t)
+      ? t.load + " " + t.unit + " · from Hevy"
+      : t.load + " " + t.unit + " " + t.basis + " · " + t.rir + " RIR";
   const title = (t) =>
-    name(t) + " · " + desc(t) + " · " + t.setup + " · " + t.side;
+    fromHevy(t)
+      ? name(t) + " · " + desc(t)
+      : name(t) + " · " + desc(t) + " · " + t.setup + " · " + t.side;
+  // The effort planned for the next set of a Hevy lift, kept for this visit.
+  const planned = new Map();
+  const efforts = {
+    "": "Usual effort",
+    0: "RPE 10 · nothing left",
+    1: "RPE 9 · 1 rep left",
+    2: "RPE 8 · 2 reps left",
+    3: "RPE 7 · 3 reps left",
+  };
+  const plural = (n, word) => n + " " + word + (n === 1 ? "" : "s");
 
-  const gif = (id) => "/demo-" + id + ".mp4";
   function route() {
     const dest = location.hash.slice(1);
     page = Object.hasOwn(pages, dest) ? dest : "overview";
@@ -232,10 +235,7 @@ export function studio({
     $("heading").textContent = pages[page];
     document.title = pages[page] + " · Forma";
     if (page === "exercises") library();
-    else {
-      previews.disconnect();
-      $("shelf").replaceChildren();
-    }
+    else $("shelf").replaceChildren();
     if (page === "overview" && current) {
       ranking($("ranking"));
       recoveries($("recovery"));
@@ -261,24 +261,11 @@ export function studio({
     );
     $("results").textContent = found.length + " exercises";
     const shelf = $("shelf");
-    if (!more) {
-      previews.disconnect();
-      shelf.replaceChildren();
-    }
+    if (!more) shelf.replaceChildren();
     for (const m of found.slice(shelf.children.length, limit)) {
       const b = button(shelf, null, () => info(m), "tile");
       if (clips.has(m.id)) {
-        const v = el(b, "video");
-        v.muted = true;
-        v.playsInline = true;
-        v.preload = "metadata";
-        v.loop = true;
-        v.dataset.clip = gif(m.id) + "#t=0.1";
-        previews.observe(v);
-        if (!still()) {
-          b.onmouseenter = b.onfocus = () => v.play().catch(() => {});
-          b.onmouseleave = b.onblur = () => v.pause();
-        }
+        tile(b, m, clips.get(m.id));
         b.append(icon("play"));
       } else el(b, "span", "Log only", "noClip");
       el(b, "b", m.name);
@@ -326,7 +313,10 @@ export function studio({
   }
   function learnMore(t, p, parent) {
     el(parent, "b", name(t));
-    note(parent, desc(t) + " · " + t.setup + " · " + t.side);
+    note(
+      parent,
+      fromHevy(t) ? desc(t) : desc(t) + " · " + t.setup + " · " + t.side,
+    );
     note(parent, p.n + " comparable workouts · " + p.exact + " at this weight");
     if (p.outsideRange)
       note(
@@ -379,11 +369,46 @@ export function studio({
     node.classList.toggle("fresh", node.dataset.shown !== signature);
     node.dataset.shown = signature;
   }
+  // The forecast for a lift at the effort chosen for it.
+  function model(i) {
+    const { ts, models, state, now } = current,
+      t = ts[i];
+    return t && planned.has(t.setup)
+      ? learn(state, { ...t, rir: planned.get(t.setup) }, db, now)
+      : models[i];
+  }
+  function effort(parent, p, t) {
+    const pick = el(parent, "select", null, "lift effort");
+    pick.setAttribute("aria-label", "Planned effort");
+    for (const [k, text] of Object.entries(efforts))
+      pick.add(new Option(text, k));
+    pick.value = planned.get(t.setup) ?? "";
+    pick.onchange = () => {
+      if (pick.value === "") planned.delete(t.setup);
+      else planned.set(t.setup, +pick.value);
+      forecast();
+      $("forecast").querySelector(".effort").focus();
+    };
+    if (!planned.has(t.setup)) return;
+    const size = dec(Math.abs(p.shift));
+    note(
+      parent,
+      !p.rated
+        ? "Your recent sets have no RPE, so this is the forecast at your usual effort."
+        : +size
+          ? "Your logged RPE moves this " +
+            (p.shift > 0 ? "up " : "down ") +
+            size +
+            (size === "1" ? " rep" : " reps") +
+            ". RPE is a feeling, so the range is wider."
+          : "Your logged RPE already matches this effort.",
+    );
+  }
   function forecast() {
-    const { ts, models, now } = current;
+    const { ts, now } = current;
     const f = $("forecast"),
       t = ts[selected],
-      p = models[selected];
+      p = model(selected);
     renew(f, t ? title(t) + (p?.n ?? t.n) : "");
     f.replaceChildren();
     if (!t) {
@@ -401,7 +426,7 @@ export function studio({
       picker.add(
         new Option(
           name(x) +
-            (ts.filter((j) => j.move === x.move).length > 1
+            (!fromHevy(x) && ts.filter((j) => j.move === x.move).length > 1
               ? " · " + desc(x) + " · " + x.setup + " · " + x.side
               : ""),
           i,
@@ -417,10 +442,15 @@ export function studio({
     if (!p) {
       note(
         f,
-        t.n +
-          " of 3 comparable first sets logged. Repeat this setup to establish a baseline.",
+        fromHevy(t)
+          ? "Synced from " +
+              plural(t.n, "workout") +
+              ". A forecast needs three at this weight, or six with weights on both sides of it."
+          : t.n +
+              " of 3 comparable first sets logged. Repeat this setup to establish a baseline.",
       );
-      button(f, "Repeat first set", () => addTarget(t));
+      if (!fromHevy(t))
+        button(f, "Repeat first set", () => addTarget(t));
       return;
     }
     const summary = el(f, "div", null, "prediction");
@@ -446,6 +476,17 @@ export function studio({
           ? point.band.join("–") + " rep range"
           : "Range pending";
     });
+    if (fromHevy(t)) {
+      const later = ahead(current.state, t, point.estimate, now);
+      if (later.length)
+        note(
+          f,
+          "Then about " +
+            later.map((n) => Math.round(n)).join(", ") +
+            " on your next sets, if each goes as forecast.",
+        ).className = "later";
+      effort(f, p, t);
+    }
     f.append(base);
     const b = button(
       base,
@@ -456,25 +497,31 @@ export function studio({
     b.append(icon("right"));
   }
   $("forecastInfo").onclick = () => {
-    const { ts, models } = current,
-      t = ts[selected],
-      p = models[selected];
+    const t = current.ts[selected],
+      p = model(selected);
     modal("First-set forecast");
     if (p) learnMore(t, p, content);
     note(
       content,
       "With six comparable sets, the estimator repeats your last result at the same weight. For a new weight within your range, it takes median reps from the three closest loads in your last six sets. With fewer sets, it uses the median at this weight. Rep ranges use past errors, including estimates at weights outside your previous range.",
     );
+    if (t && fromHevy(t))
+      note(
+        content,
+        "This uses the first work set of " +
+          name(t) +
+          " in each synced workout. Your logged RPE changes the forecast only when you plan a different effort. In tests on two public logs, adjusting for RPE every time made forecasts worse.",
+      );
     const foot = el(content, "div", null, "foot");
     if (t) {
       if (p)
         button(
           foot,
           p.exact >= 3 ? "Lock a forecast" : "Preview a weight",
-          () => plan({ ...t }),
+          () => plan({ ...t, rir: planned.get(t.setup) ?? t.rir }),
           "strong",
         );
-      button(foot, "Log this setup", () => addTarget(t));
+      if (!fromHevy(t)) button(foot, "Log this setup", () => addTarget(t));
     }
     button(foot, "How it works", () => {
       $("sheet").close();
@@ -913,7 +960,9 @@ export function studio({
   };
   function render({ state, range, now, mode, active, visible, pending }) {
     const previous = current?.mode === mode ? current.ts[selected] : null;
-    const ts = targets(state, now).filter((t) => db.has(t.move));
+    const ts = targets(state, now).filter(
+      (t) => fromHevy(t) || db.has(t.move),
+    );
     selected = Math.max(
       0,
       ts.findIndex((t) => previous && title(t) === title(previous)),
@@ -923,7 +972,7 @@ export function studio({
     ts.forEach((t, i) => {
       const p = models[i];
       if (!p) return;
-      for (const id of db.get(t.move).primary || []) {
+      for (const id of db.get(t.move)?.primary || []) {
         if (!probes.has(id)) probes.set(id, []);
         probes.get(id).push({ ...p.forecast(now), n: p.n, t });
       }
@@ -980,9 +1029,9 @@ export function studio({
       );
   }
   const tip = $("tip");
-  function onMap(id, side) {
-    const f = recovery(current.visible, db, current.now, side)[id];
-    if (current.paused || !f) return levels.none;
+  function onMap(id) {
+    const f = current.recovery[id];
+    if (!f) return levels.none;
     return percent(f.estimate) + "% recovered · " + odds(f) + " chance ready";
   }
   for (const path of $("atlas").querySelectorAll("path")) {
@@ -991,23 +1040,14 @@ export function studio({
       const rect = $("stage").getBoundingClientRect(),
         id = path.dataset.region;
       tip.hidden = false;
-      const side = path.dataset.side === "L" ? "left" : "right";
-      const entries = (current.range.groups[id] || []).filter(
-        (r) => !["left", "right"].includes(r.item.side) || r.item.side === side,
-      );
+      const entries = current.range.groups[id] || [];
       tip.textContent =
         area(id) +
         " · " +
-        side +
-        " · " +
         ($("metric").value === "Recovery now"
-          ? onMap(id, side)
+          ? onMap(id)
           : $("metric").value === "Lift history"
-            ? signal(
-                (current.probes.get(id) || []).filter(
-                  (p) => p.t.side === "both" || p.t.side === side,
-                ),
-              )
+            ? signal(current.probes.get(id) || [])
             : setText(total(entries)));
       tip.style.left =
         Math.min(rect.width - tip.offsetWidth - 5, e.clientX - rect.left + 12) +

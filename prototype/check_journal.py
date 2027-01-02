@@ -1,10 +1,12 @@
 """Headless checks against a running localhost study. Uses isolated storage."""
 
+import json
 from pathlib import Path
 
 from playwright.sync_api import expect, sync_playwright
 
 OUT = Path("artifacts/local/studio")
+LISTED = len(json.loads(Path("prototype/sources.json").read_text()))
 OUT.mkdir(exist_ok=True, parents=True)
 with sync_playwright() as pw:
     browser = pw.chromium.launch(headless=True)
@@ -84,7 +86,7 @@ with sync_playwright() as pw:
     page.locator(".plot").press("End")
     expect(page.locator(".prediction")).to_contain_text("reps next set")
     go("Sources")
-    expect(page.locator("#sourceCount")).to_have_text("205 sources")
+    expect(page.locator("#sourceCount")).to_have_text(f"{LISTED} sources")
     for width in (320, 768, 390):
         page.set_viewport_size({"width": width, "height": 844})
         fits()
@@ -92,6 +94,19 @@ with sync_playwright() as pw:
     page.wait_for_function("document.querySelector('.sourcePage').naturalWidth > 0")
     fits()
     click("Close")
+    # A source in the list opens in the graph, and its neighbours can be walked.
+    info = page.locator(".graphInfo")
+    page.locator(".source .plain").first.click()
+    expect(info.locator(".graphNear button").first).to_be_visible()
+    first = info.locator("h3").inner_text()
+    info.locator(".graphNear button").first.click()
+    expect(info.locator("h3")).not_to_have_text(first)
+    click("Full screen")
+    fits()
+    page.keyboard.press("Escape")
+    expect(page.locator("#sourceGraph")).not_to_have_class("full")
+    click("Reset the graph")
+    expect(info).to_contain_text("How the sources connect")
     page.locator("#sourceSearch").fill("estimating repetitions in reserve")
     expect(page.locator("#sourceCount")).to_have_text("1 source")
     expect(page.locator(".source")).to_contain_text("Retracted")
@@ -143,13 +158,13 @@ with sync_playwright() as pw:
     for name in ("Lat Pulldown", "Incline Dumbbell Press", "Barbell Romanian Deadlift"):
         page.locator("#search").fill(name)
         page.locator(".tile").first.click()
-        v = page.locator("#sheet video")
+        place = page.get_by_label("Movement position")
         expect(page.locator("#title")).to_have_text(name)
+        expect(page.locator(".stage.live")).to_be_visible(timeout=20000)
+        start = place.input_value()
         click("Play")
-        assert v.evaluate("v=>new Promise(resolve=>{v.ontimeupdate=()=>{if(v.currentTime>.15)resolve(true)};setTimeout(()=>resolve(false),2500)})")
-        assert v.evaluate("v=>v.videoWidth") == 480
+        expect(place).not_to_have_value(start, timeout=20000)
         click("Primary")
-        expect(page.locator("#sheet canvas")).to_be_visible()
         expect(page.locator(".movement [data-role=secondary].logged")).to_have_count(0)
         click("Pause")
         click("Secondary")

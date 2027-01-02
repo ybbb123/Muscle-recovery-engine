@@ -4,6 +4,7 @@ import test from "node:test";
 
 // icons.js draws into the page as it loads, so give it an empty one.
 globalThis.document = { querySelectorAll: () => [] };
+const { network, step } = await import("./static/graph.js");
 const { find, topics, uses } = await import("./static/sources.js");
 const read = (name) =>
   JSON.parse(readFileSync(new URL(name, import.meta.url), "utf8"));
@@ -48,4 +49,33 @@ test("search combines words, topic and use", () => {
   assert.ok(find(list, "", "sets", "fit").every((s) => s.topic === "sets"));
   assert.equal(find(list, "", "", "").length, list.length);
   assert.equal(find(list, "no such paper", "", "").length, 0);
+});
+
+test("links join listed sources, and every source is in the graph", () => {
+  const links = read("./static/links.json");
+  const ids = new Set(list.map((s) => s.id));
+  for (const [a, b] of [...links.cites, ...links.uses])
+    assert.ok(ids.has(a) && ids.has(b) && a !== b, a + " " + b);
+  // Our results are the only sources that "use" others.
+  assert.ok(links.uses.every(([a]) => a.startsWith("own:")));
+  const net = network(list, topics, links);
+  assert.ok(list.every((s) => net.byId.get(s.id).near.size > 0));
+  for (let i = 0; i < 200; i++) step(net, 0.985 ** i);
+  assert.ok(net.nodes.every((n) => Math.hypot(n.x, n.y) < 5000));
+});
+
+test("a source with no links yet still appears under its topic", () => {
+  const extra = {
+    id: "pmid:1",
+    topic: "food",
+    use: "read",
+    title: "New",
+    by: "A",
+  };
+  const net = network([extra], topics, {
+    cites: [["pmid:1", "gone"]],
+    uses: [],
+  });
+  assert.equal(net.lines.length, 1);
+  assert.equal(net.nodes.length, 2);
 });

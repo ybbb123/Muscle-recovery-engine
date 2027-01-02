@@ -2,7 +2,7 @@
 // docs/pooled/README.md for sets to failure.
 // A visit is the ordered working sets of one exercise in one workout. A set
 // without a usable result is null, so later sets keep their position.
-import { kg } from "./journal.js";
+import { LOGGED, kg } from "./journal.js";
 import { EPLEY, fit, oneRep, options, pooled, replay } from "./fatigue.js";
 import { median, predict } from "./personal.js";
 import { snapshot, supported } from "./twin.js";
@@ -206,4 +206,33 @@ export function follow(state, draft, item, j, now = Date.now(), action) {
   )
     return null;
   return nextSet(visits, today, load);
+}
+
+// The rest of an exercise at one weight, before it starts, from synced workouts.
+// Each set assumes the one before went as forecast.
+export function ahead(state, t, first, now = Date.now()) {
+  if (t.basis !== LOGGED) return [];
+  const visits = (snapshot(state, now) ?? [])
+    .flatMap((row) => {
+      const matches = row.items.filter((i) => i.setup === t.setup && i.sets);
+      return row.origin === "hevy" && matches.length === 1 ? matches : [];
+    })
+    .map((item) =>
+      working(item).map((s) =>
+        ["normal", "failure"].includes(s.kind) && s.load > 0 && s.reps > 0
+          ? { load: s.load, y: s.reps }
+          : null,
+      ),
+    )
+    .filter((v) => v[0])
+    .reverse();
+  if (visits.length < 6) return [];
+  const usual = median(visits.slice(-6).map((v) => v.length));
+  const today = [{ load: t.load, y: first }];
+  while (today.length < Math.min(usual, 8)) {
+    const next = nextSet(visits, today, t.load);
+    if (!next) break;
+    today.push({ load: t.load, y: next.estimate });
+  }
+  return today.slice(1).map((s) => s.y);
 }
